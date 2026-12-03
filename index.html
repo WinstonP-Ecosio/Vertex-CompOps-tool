@@ -100,7 +100,7 @@
         font-weight: 700;
       }
       main {
-        max-width: 1440px;
+        max-width: 1280px;
         margin: auto;
       }
       .warning {
@@ -1825,7 +1825,10 @@
         if (step > 0) {
           step--;
           draw();
-          document.querySelector(".intro").scrollIntoView({ block: "start" });
+          window.scrollTo({
+            top: Math.max(0, $("question").getBoundingClientRect().top + window.scrollY - 24),
+            behavior: "smooth",
+          });
         }
       };
       $("next").onclick = () => {
@@ -1833,7 +1836,10 @@
         if (step < steps.length - 1) {
           step++;
           draw();
-          document.querySelector(".intro").scrollIntoView({ block: "start" });
+          window.scrollTo({
+            top: Math.max(0, $("question").getBoundingClientRect().top + window.scrollY - 24),
+            behavior: "smooth",
+          });
         } else showResults();
       };
       $("preview").onclick = () => {
