@@ -1794,7 +1794,7 @@
         let percent = Math.round((step / steps.length) * 100);
         $("progress").setAttribute("aria-valuenow", percent);
         $("bar").style.width = percent + "%";
-        let number = `<div class="question-num">Step ${String(step + 1).padStart(2, "0")} / ${String(steps.length).padStart(2, "0")}</div>`;
+        let number = "";
         if (current.type === "single") {
           $("question").innerHTML =
             `${number}<h2 class="question-title">${esc(q.title)}</h2><p class="hint">${esc(q.hint)}</p><div class="options" role="group" aria-label="${esc(q.title)}">${q.options.map((o, i) => `<button class="option" data-index="${i}" aria-pressed="${answers[q.id] === o}"><span>${esc(o)}</span><span class="radio" aria-hidden="true"></span></button>`).join("")}</div>`;
