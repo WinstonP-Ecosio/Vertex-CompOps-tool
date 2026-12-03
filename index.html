@@ -3,11 +3,49 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="description" content="Vertex CompOps Index diagnostic" />
-    <title>CompOps-tool Index | Vertex</title>
+    <title>CompOps Index | Vertex</title>
     <style>
-      /* Design tokens and global styles */
+  
+
+    @font-face {
+    font-family: "Kyoto";
+    src: url("http://ecosio.com/app/uploads/vertex-fonts/PPKyoto-Medium.woff2")
+      format("woff2");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "Sharp Sans";
+    src: url("http://ecosio.com/app/uploads/vertex-fonts/SharpSans-Medium.woff2")
+      format("woff2");
+    font-weight: 400 500;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "Sharp Sans";
+    src: url("http://ecosio.com/app/uploads/vertex-fonts/SharpSans-SemiBold.woff2")
+      format("woff2");
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "Sharp Sans";
+    src: url("http://ecosio.com/app/uploads/vertex-fonts/SharpSans-Bold.woff2")
+      format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+  }
+
       :root {
+        --font-kyoto: "Kyoto", Georgia, "Times New Roman", serif;
+        --font-sharp-sans: "Sharp Sans", "Helvetica Neue", Arial, sans-serif;
         --ink: #3e002a;
         --deep: #28001b;
         --purple: #e156ff;
@@ -25,7 +63,7 @@
         margin: 0;
         background: var(--paper);
         color: var(--ink);
-        font-family: Arial, sans-serif;
+        font-family: var(--font-sharp-sans);
       }
       button {
         font: inherit;
@@ -46,12 +84,14 @@
         gap: 20px;
       }
       .brand {
-        font-weight: 700;
-        font-size: 24px;
-        letter-spacing: -0.04em;
+        display: inline-flex;
+        align-items: center;
+        flex: 0 0 auto;
       }
-      .brand span {
-        color: var(--purple);
+      .brand-logo {
+        display: block;
+        width: clamp(135px, 14vw, 120px);
+        height: auto;
       }
       .header-label {
         font-size: 12px;
@@ -60,7 +100,7 @@
         font-weight: 700;
       }
       main {
-        max-width: 1280px;
+        max-width: 1440px;
         margin: auto;
       }
       .warning {
@@ -111,8 +151,26 @@
       p {
         margin-top: 0;
       }
+      /* Typography */
+      h1,
+      h2 {
+        font-family: "Kyoto", Georgia, serif;
+      }
+
+      body,
+      h3,
+      h4,
+      h5,
+      h6,
+      p,
+      button,
+      input,
+      select,
+      textarea {
+        font-family: "Sharp Sans", Arial, sans-serif;
+      }
       .intro h1 {
-        font-family: Georgia, serif;
+        font-family: var(--font-kyoto);
         font-weight: 400;
         font-size: clamp(42px, 5vw, 72px);
         letter-spacing: -0.045em;
@@ -173,8 +231,15 @@
         background: var(--teal);
         transition: width 0.2s;
       }
+      .question-num {
+        color: var(--teal);
+        font-weight: bold;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.13em;
+      }
       .question-title {
-        font-family: Georgia, serif;
+        font-family: var(--font-kyoto);
         font-weight: 400;
         font-size: clamp(30px, 3.1vw, 44px);
         line-height: 1.15;
@@ -287,9 +352,10 @@
         padding-bottom: 30px;
       }
       .results h1 {
-        font:
-          400 clamp(38px, 5vw, 62px)/1.05 Georgia,
-          serif;
+        font-family: var(--font-kyoto);
+        font-size: clamp(38px, 5vw, 62px);
+        font-weight: 400;
+        line-height: 1.05;
         letter-spacing: -0.04em;
         margin: 12px 0;
       }
@@ -310,9 +376,10 @@
         font-weight: bold;
       }
       .section h2 {
-        font:
-          400 clamp(28px, 3vw, 38px)/1.1 Georgia,
-          serif;
+        font-family: var(--font-kyoto);
+        font-size: clamp(28px, 3vw, 38px);
+        font-weight: 400;
+        line-height: 1.1;
         letter-spacing: -0.025em;
         margin: 10px 0 20px;
       }
@@ -339,9 +406,9 @@
         gap: 28px;
       }
       .rank-big {
-        font:
-          400 52px Georgia,
-          serif;
+        font-family: var(--font-sharp-sans);
+        font-size: 52px;
+        font-weight: 400;
       }
       .rank-sub {
         font-size: 14px;
@@ -375,9 +442,9 @@
         min-height: 40px;
       }
       .rating {
-        font:
-          400 38px Georgia,
-          serif;
+        font-family: var(--font-sharp-sans);
+        font-size: 38px;
+        font-weight: 400;
       }
       .badge {
         display: inline-block;
@@ -402,9 +469,9 @@
       .two .card h3 {
         min-height: 0;
         margin: 0 0 14px;
-        font:
-          400 25px Georgia,
-          serif;
+        font-family: var(--font-sharp-sans);
+        font-size: 25px;
+        font-weight: 400;
       }
       .two .card p,
       .risk p,
@@ -427,9 +494,9 @@
       .risk h3 {
         min-height: 0;
         margin: 10px 0;
-        font:
-          400 25px Georgia,
-          serif;
+        font-family: var(--font-sharp-sans);
+        font-size: 25px;
+        font-weight: 400;
       }
       .risk ul {
         padding-left: 20px;
@@ -746,7 +813,7 @@
         }
       }
 
-      /* Shared questionnaire layout */
+      /* A shared, full-width introduction is retained on every questionnaire step. */
       .layout,
       .layout.matrix-mode {
         display: block;
@@ -962,6 +1029,29 @@
           padding-left: 0;
         }
       }
+      .percentile-panel {
+        width: min(260px, 40%);
+      }
+      .percentile-track {
+        height: 8px;
+        background: rgba(255, 255, 255, 0.22);
+        margin-top: 14px;
+        overflow: hidden;
+        border-radius: 4px;
+      }
+      .percentile-track span {
+        display: block;
+        background: var(--mint);
+        height: 100%;
+        width: 0;
+      }
+      .percentile-ends {
+        display: flex;
+        justify-content: space-between;
+        font-size: 11px;
+        color: #e9dbe5;
+        margin-top: 7px;
+      }
       .risk {
         padding: 0;
       }
@@ -982,9 +1072,10 @@
         outline-offset: -3px;
       }
       .risk-title {
-        font:
-          400 23px/1.2 Georgia,
-          serif;
+        font-family: var(--font-sharp-sans);
+        font-size: 23px;
+        font-weight: 400;
+        line-height: 1.2;
         flex: 1;
       }
       .risk-chevron {
@@ -1005,6 +1096,9 @@
         margin-top: 8px;
       }
       @media (max-width: 520px) {
+        .percentile-panel {
+          width: 100%;
+        }
         .risk summary {
           display: grid;
           grid-template-columns: 1fr auto;
@@ -1028,6 +1122,13 @@
         .risk-content {
           padding: 0 17px 20px;
         }
+      }
+      .percentile-panel .rank-big {
+        font-size: 27px;
+        line-height: 1.1;
+      }
+      .percentile-panel .rank-sub {
+        margin-top: 4px;
       }
       .grade-A .rating,
       .grade-A .badge {
@@ -1088,9 +1189,10 @@
         border-radius: 8px;
         background: #edf8f5;
         color: #075f58;
-        font:
-          700 14px/1 Arial,
-          sans-serif;
+        font-family: var(--font-sharp-sans);
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 1;
         letter-spacing: 0.03em;
       }
       .heading-text {
@@ -1107,7 +1209,7 @@
         }
       }
 
-      /* Results scorecard */
+      /* Scorecard cards: consistent, centered metric labels and results. */
       #dimensions .card {
         display: flex;
         flex-direction: column;
@@ -1124,9 +1226,10 @@
         margin: 0 0 18px;
         padding: 0 0 15px;
         border-bottom: 1px solid var(--line);
-        font:
-          400 20px/1.2 Georgia,
-          serif;
+        font-family: var(--font-sharp-sans);
+        font-size: 20px;
+        font-weight: 400;
+        line-height: 1.2;
         letter-spacing: -0.015em;
       }
       #dimensions .rating {
@@ -1151,166 +1254,22 @@
           font-size: 40px;
         }
       }
-
-      /* Results details and actions */
-      .header-shortcut[hidden] {
-        display: none;
-      }
-      .rank-inner {
-        align-items: center;
-      }
-      .rank-score {
-        text-align: right;
-      }
-      .rank-score strong {
-        display: block;
-        font:
-          400 32px Georgia,
-          serif;
-      }
-      .rank-score span {
-        font-size: 12px;
-        color: #e9dbe5;
-      }
-      .where-rank {
-        display: grid;
-        grid-template-columns: auto 1fr;
-        align-items: center;
-        gap: 12px;
-        margin-top: 18px;
-        padding-top: 18px;
-        border-top: 1px solid rgba(255, 255, 255, 0.22);
-      }
-      .where-rank-label {
-        display: inline-block;
-        padding: 7px 10px;
-        border-radius: 3px;
-        background: var(--mint);
-        color: var(--ink);
-        font-size: 11px;
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        white-space: nowrap;
-      }
-      .where-rank-text {
-        color: #fff;
-        font-size: 14px;
-        line-height: 1.45;
-      }
-      .guidance-grid {
-        display: grid;
-        gap: 12px;
-        margin-top: 16px;
-      }
-      .guidance-card {
-        border-left: 5px solid #c06b15;
-        background: #fff8ed;
-        padding: 20px 22px;
-      }
-      .guidance-card h3 {
-        margin: 0 0 8px;
-        font:
-          400 21px Georgia,
-          serif;
-        min-height: 0;
-      }
-      .guidance-card p {
-        margin: 0;
-        color: #40353e;
-        font-size: 14px;
-        line-height: 1.6;
-      }
-      .empty-state {
-        border-left: 5px solid var(--teal);
-      }
-      .result-actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-      }
-      .save-note {
-        font-size: 12px;
-        color: var(--muted);
-        margin-top: 10px;
-      }
-      .sr-only {
-        position: absolute !important;
-        width: 1px;
-        height: 1px;
-        padding: 0;
-        margin: -1px;
-        overflow: hidden;
-        clip: rect(0, 0, 0, 0);
-        white-space: nowrap;
-        border: 0;
-      }
-      .error-banner {
-        display: none;
-        background: #fee8e2;
-        color: #812b1f;
-        padding: 12px 18px;
-        margin: 0 0 18px;
-        border-left: 4px solid #b33d2e;
-        font-size: 14px;
-      }
-      .error-banner.active {
-        display: block;
-      }
-      @media (max-width: 520px) {
-        .rank-score {
-          text-align: left;
-        }
-        .where-rank {
-          grid-template-columns: 1fr;
-          gap: 9px;
-        }
-        .where-rank-label {
-          justify-self: start;
-        }
-        .result-actions {
-          width: 100%;
-        }
-        .result-actions .btn {
-          flex: 1;
-        }
-        .guidance-card {
-          padding: 17px;
-        }
-      }
-      @media print {
-        header,
-        .warning,
-        #questionnaire,
-        .result-actions,
-        .cohorts {
-          display: none !important;
-        }
-        .results {
-          display: block !important;
-          padding: 0;
-        }
-        .section {
-          break-inside: avoid;
-        }
-        .risk {
-          break-inside: avoid;
-        }
-        .table-wrap {
-          overflow: visible;
-        }
-        .footer {
-          margin-top: 24px;
-        }
-      }
     </style>
   </head>
   <body>
     <header>
-      <div class="brand" aria-label="Vertex">Vertex - Cool logo <span>.</span></div>
+      <div class="brand">
+        <img
+          class="brand-logo"
+          src="https://ecosio.com/app/uploads/2026/12/vertex_wordmark_gradient_rgb_mauvemagic-3.svg"
+          alt="Vertex"
+          width="2048"
+          height="423"
+        />
+      </div>
       <div class="header-actions">
         <div class="header-label">The CompOps™ Index</div>
-        <button class="header-shortcut" id="preview" hidden>Load sample →</button>
+        <button class="header-shortcut" id="preview">View results →</button>
       </div>
     </header>
     <main>
@@ -1338,86 +1297,80 @@
             >
               <div id="bar"></div>
             </div>
-            <div class="error-banner" id="errorBanner" role="alert"></div>
-            <div id="question" aria-live="polite"></div>
+            <div id="question"></div>
             <div class="nav">
               <button class="btn secondary" id="back">Back</button
               ><button class="btn" id="next" disabled>Continue →</button>
             </div>
             <p class="privacy">
-              Your answers stay in this browser session; no data is sent to any server.
+              Your answers stay in this browser session; no data is sent or saved.
             </p>
           </div>
         </section>
       </div>
-      <section class="results" id="results" tabindex="-1" aria-labelledby="resultsTitle">
+      <section class="results" id="results" tabindex="-1">
         <div class="results-head">
-          <div>
-            <h1 id="resultsTitle">Your CompOps snapshot</h1>
-            <p>
-              Results are calculated in your browser from the assessment logic and benchmark data.
-            </p>
-          </div>
-          <div class="result-actions">
-            <button class="btn secondary" id="edit">← Edit answers</button
-            ><button class="btn secondary" id="print">Print results</button
-            ><button class="btn secondary" id="restart">Start over</button>
-          </div>
+          <div><h1>Your CompOps snapshot</h1></div>
+          <button class="btn secondary" id="edit">← Edit answers</button>
         </div>
         <section class="section">
           <h2>
-            <span class="heading-number">01</span
-            ><span class="heading-text">Your tier ranking</span>
+            <span class="heading-number">01</span>
+            <span class="heading-text">Your tier ranking</span>
           </h2>
           <div class="card rank-card">
             <div class="rank-inner">
-              <div>
-                <div class="rank-big" id="tier">—</div>
-                <div class="rank-sub">Overall tier</div>
-              </div>
-              <div class="rank-score">
-                <strong id="overallScore">—</strong><span>Overall score / 100</span>
+              <div><div class="rank-big" id="tier">—</div></div>
+              <div class="percentile-panel">
+                <div class="rank-big" id="percentile">—</div>
+                <div class="rank-sub">Percentile</div>
+                <div
+                  class="percentile-track"
+                  id="percentileTrack"
+                  role="progressbar"
+                  aria-label="Percentile"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                >
+                  <span id="percentileFill"></span>
+                </div>
+                <div class="percentile-ends" aria-hidden="true"><span>0</span><span>100</span></div>
               </div>
             </div>
-            <div class="scale" id="tierScale">
+            <div class="scale">
               <span>Low</span><span>Mid-low</span><span>Mid-high</span><span>High</span>
-            </div>
-            <div class="where-rank">
-              <span class="where-rank-label">Where you rank</span
-              ><span class="where-rank-text" id="whereRank">—</span>
             </div>
           </div>
         </section>
         <section class="section">
           <h2>
-            <span class="heading-number">02</span
-            ><span class="heading-text">Your efficiency scorecard</span>
+            <span class="heading-number">02</span>
+            <span class="heading-text">Your efficiency scorecard</span>
           </h2>
           <div class="grid" id="dimensions"></div>
           <p class="legend">
             <strong>Rating scale:</strong> A · Leading &nbsp; / &nbsp; B · Advanced &nbsp; / &nbsp;
             C · Developing &nbsp; / &nbsp; D · Foundational &nbsp; / &nbsp; E · Critical
           </p>
-          <div class="guidance-grid" id="guidance"></div>
         </section>
         <section class="section">
           <h2>
-            <span class="heading-number">03</span
-            ><span class="heading-text">Your main risk areas</span>
+            <span class="heading-number">03</span>
+            <span class="heading-text">Your main risk areas</span>
           </h2>
           <div id="risk"></div>
         </section>
         <section class="section">
           <h2>
-            <span class="heading-number">04</span
-            ><span class="heading-text">Your potential blind spots</span>
+            <span class="heading-number">04</span>
+            <span class="heading-text">Your potential blind spots</span>
           </h2>
           <div class="two" id="blindspots"></div>
         </section>
         <section class="section">
           <h2>
-            <span class="heading-number">05</span
-            ><span class="heading-text">Your answers in context</span>
+            <span class="heading-number">05</span>
+            <span class="heading-text">Your answers in context</span>
           </h2>
           <p class="comparison-intro">See how many of those surveyed had the same responses.</p>
           <div class="cohorts" id="cohorts"></div>
@@ -1430,2536 +1383,365 @@
                   <th id="cohortHeading">All enterprises</th>
                 </tr>
               </thead>
-              <tbody id="answersTable"></tbody>
+              <tbody id="answers"></tbody>
             </table>
           </div>
         </section>
-        <div class="footer">
-          CompOps™ Index · All calculations run locally in this browser. Benchmark percentages are
-          static survey data supplied with the assessment model.
-        </div>
       </section>
     </main>
-    <!-- Assessment content, scoring rules, benchmarks, and percentile copy -->
-    <script id="compops-config" type="application/json">
-      {
-        "questions": [
-          {
-            "id": "region",
-            "title": "Region",
-            "hint": "Choose one answer.",
-            "options": ["Europe", "United States of America"]
-          },
-          {
-            "id": "revenue",
-            "title": "Annual Revenue (USD)",
-            "hint": "Choose one answer.",
-            "options": ["$250M-$499M", "$500M-$999M", "$1B+"]
-          },
-          {
-            "id": "role",
-            "title": "Your job role",
-            "hint": "Choose one answer.",
-            "options": ["Finance", "Tax", "IT"]
-          },
-          {
-            "id": "level",
-            "title": "Your job level",
-            "hint": "Choose one answer.",
-            "options": ["C-Suite", "C-Minus-1", "Manager"]
-          },
-          {
-            "id": "detection",
-            "title": "When indirect tax errors are identified, who or what most often identifies them?",
-            "hint": "Choose one answer.",
-            "options": [
-              "An AI system monitoring transactions continuously",
-              "An automated rule-based control not built into the ERP or tax engine",
-              "An automated rule-control built into the ERP or tax engine",
-              "A person conducting scheduled review",
-              "An internal person noticing incidentally",
-              "An external party identifying it (auditor, tax authority, customer, or vendor)",
-              "Don't know / Not applicable"
-            ]
-          },
-          {
-            "id": "q8",
-            "title": "How often is indirect tax and compliance discussed at the board or executive-committee level at your organisation?",
-            "hint": "Choose one answer.",
-            "options": [
-              "It's a standing item, reviewed on a regular cadence",
-              "It's discussed periodically, as part of broader finance or risk updates",
-              "It comes up only when a specific problem or event arises",
-              "It is rarely or never discussed at that level",
-              "Not sure / I don't have visibility into the board agenda / Not applicable"
-            ]
-          },
-          {
-            "id": "q9",
-            "title": "Based on your experience so far, how much measurable value has your organisation realised from AI in indirect tax and compliance workflows?",
-            "hint": "Choose one answer.",
-            "options": [
-              "No measurable value yet",
-              "Limited/unclear value",
-              "Moderate value in specific areas",
-              "Significant value across multiple workflows",
-              "Transformational impact on how work is done",
-              "Don’t Know/ Not Sure"
-            ]
-          },
-          {
-            "id": "q12",
-            "title": "A named executive owner accountable for AI in indirect tax and compliance",
-            "hint": "Please indicate whether each of the following is in place at your organisation today.",
-            "options": ["Yes", "No", "In progress", "Don't know"]
-          },
-          {
-            "id": "q13",
-            "title": "A dedicated budget for AI in indirect tax and compliance",
-            "hint": "Please indicate whether each of the following is in place at your organisation today.",
-            "options": ["Yes", "No", "In progress", "Don't know"]
-          },
-          {
-            "id": "q16",
-            "title": "A written AI policy that specifically covers indirect tax and compliance workflows",
-            "hint": "Please indicate whether each of the following governance practices is in place.",
-            "options": ["Yes", "No", "In progress", "Don't know"]
-          },
-          {
-            "id": "q17",
-            "title": "Defined human-approval thresholds by risk tier",
-            "hint": "Please indicate whether each of the following governance practices is in place.",
-            "options": ["Yes", "No", "In progress", "Don't know"]
-          },
-          {
-            "id": "q18",
-            "title": "Audit logging of all actions taken by AI in these workflows",
-            "hint": "Please indicate whether each of the following governance practices is in place.",
-            "options": ["Yes", "No", "In progress", "Don't know"]
-          },
-          {
-            "id": "q19",
-            "title": "Pre-deployment model or vendor risk review",
-            "hint": "Please indicate whether each of the following governance practices is in place.",
-            "options": ["Yes", "No", "In progress", "Don't know"]
-          },
-          {
-            "id": "q20",
-            "title": "Post-deployment monitoring of AI accuracy",
-            "hint": "Please indicate whether each of the following governance practices is in place.",
-            "options": ["Yes", "No", "In progress", "Don't know"]
-          },
-          {
-            "id": "q21",
-            "title": "A documented escalation path for AI error",
-            "hint": "Please indicate whether each of the following governance practices is in place.",
-            "options": ["Yes", "No", "In progress", "Don't know"]
-          },
-          {
-            "id": "q22",
-            "title": "An EU AI Act readiness assessment covering these workflows",
-            "hint": "Please indicate whether each of the following governance practices is in place.",
-            "options": ["Yes", "No", "In progress", "Don't know"]
-          },
-          {
-            "id": "q23",
-            "title": "A standing cross-functional Tax, IT and Finance forum with a defined cadence",
-            "hint": "Please indicate whether each of the following governance practices is in place.",
-            "options": ["Yes", "No", "In progress", "Don't know"]
-          },
-          {
-            "id": "q26",
-            "title": "Setup & product classification",
-            "hint": "For each step of the compliance process below, please indicate your current AI agent deployment status.",
-            "options": [
-              "Live & scaling",
-              "Live in production",
-              "In implementation",
-              "Piloting",
-              "Not active",
-              "Not sure"
-            ]
-          },
-          {
-            "id": "q27",
-            "title": "Ongoing configuration maintenance",
-            "hint": "For each step of the compliance process below, please indicate your current AI agent deployment status.",
-            "options": [
-              "Live & scaling",
-              "Live in production",
-              "In implementation",
-              "Piloting",
-              "Not active",
-              "Not sure"
-            ]
-          },
-          {
-            "id": "q28",
-            "title": "Exemption certificate management",
-            "hint": "For each step of the compliance process below, please indicate your current AI agent deployment status.",
-            "options": [
-              "Live & scaling",
-              "Live in production",
-              "In implementation",
-              "Piloting",
-              "Not active",
-              "Not sure"
-            ]
-          },
-          {
-            "id": "q29",
-            "title": "Data quality & reconciliation",
-            "hint": "For each step of the compliance process below, please indicate your current AI agent deployment status.",
-            "options": [
-              "Live & scaling",
-              "Live in production",
-              "In implementation",
-              "Piloting",
-              "Not active",
-              "Not sure"
-            ]
-          },
-          {
-            "id": "q30",
-            "title": "Returns preparation & filing",
-            "hint": "For each step of the compliance process below, please indicate your current AI agent deployment status.",
-            "options": [
-              "Live & scaling",
-              "Live in production",
-              "In implementation",
-              "Piloting",
-              "Not active",
-              "Not sure"
-            ]
-          },
-          {
-            "id": "q31",
-            "title": "Notice & audit response",
-            "hint": "For each step of the compliance process below, please indicate your current AI agent deployment status.",
-            "options": [
-              "Live & scaling",
-              "Live in production",
-              "In implementation",
-              "Piloting",
-              "Not active",
-              "Not sure"
-            ]
-          },
-          {
-            "id": "q34",
-            "title": "Monitoring regulatory changes",
-            "hint": "Which of the following indirect tax compliance activities do you use AI agents for today?",
-            "options": [
-              "Do not use AI for this",
-              "Use AI for parts of this",
-              "Use AI for most of this",
-              "An AI agent handles this entirely"
-            ]
-          },
-          {
-            "id": "q35",
-            "title": "Identifying compliance risks",
-            "hint": "Which of the following indirect tax compliance activities do you use AI agents for today?",
-            "options": [
-              "Do not use AI for this",
-              "Use AI for parts of this",
-              "Use AI for most of this",
-              "An AI agent handles this entirely"
-            ]
-          },
-          {
-            "id": "q36",
-            "title": "Detecting anomalies or exceptions",
-            "hint": "Which of the following indirect tax compliance activities do you use AI agents for today?",
-            "options": [
-              "Do not use AI for this",
-              "Use AI for parts of this",
-              "Use AI for most of this",
-              "An AI agent handles this entirely"
-            ]
-          },
-          {
-            "id": "q37",
-            "title": "Preparing filings",
-            "hint": "Which of the following indirect tax compliance activities do you use AI agents for today?",
-            "options": [
-              "Do not use AI for this",
-              "Use AI for parts of this",
-              "Use AI for most of this",
-              "An AI agent handles this entirely"
-            ]
-          },
-          {
-            "id": "q38",
-            "title": "Maintaining tax rules and configurations",
-            "hint": "Which of the following indirect tax compliance activities do you use AI agents for today?",
-            "options": [
-              "Do not use AI for this",
-              "Use AI for parts of this",
-              "Use AI for most of this",
-              "An AI agent handles this entirely"
-            ]
-          },
-          {
-            "id": "q39",
-            "title": "Managing exemption certificates",
-            "hint": "Which of the following indirect tax compliance activities do you use AI agents for today?",
-            "options": [
-              "Do not use AI for this",
-              "Use AI for parts of this",
-              "Use AI for most of this",
-              "An AI agent handles this entirely"
-            ]
-          },
-          {
-            "id": "q40",
-            "title": "Responding to notices",
-            "hint": "Which of the following indirect tax compliance activities do you use AI agents for today?",
-            "options": [
-              "Do not use AI for this",
-              "Use AI for parts of this",
-              "Use AI for most of this",
-              "An AI agent handles this entirely"
-            ]
-          },
-          {
-            "id": "q41",
-            "title": "Preparing audit documentation",
-            "hint": "Which of the following indirect tax compliance activities do you use AI agents for today?",
-            "options": [
-              "Do not use AI for this",
-              "Use AI for parts of this",
-              "Use AI for most of this",
-              "An AI agent handles this entirely"
-            ]
-          },
-          {
-            "id": "q42",
-            "title": "Gathering supporting evidence",
-            "hint": "Which of the following indirect tax compliance activities do you use AI agents for today?",
-            "options": [
-              "Do not use AI for this",
-              "Use AI for parts of this",
-              "Use AI for most of this",
-              "An AI agent handles this entirely"
-            ]
-          },
-          {
-            "id": "q43",
-            "title": "Coordinating activities across systems",
-            "hint": "Which of the following indirect tax compliance activities do you use AI agents for today?",
-            "options": [
-              "Do not use AI for this",
-              "Use AI for parts of this",
-              "Use AI for most of this",
-              "An AI agent handles this entirely"
-            ]
-          },
-          {
-            "id": "q44",
-            "title": "Routing tasks and approvals",
-            "hint": "Which of the following indirect tax compliance activities do you use AI agents for today?",
-            "options": [
-              "Do not use AI for this",
-              "Use AI for parts of this",
-              "Use AI for most of this",
-              "An AI agent handles this entirely"
-            ]
-          },
-          {
-            "id": "q45",
-            "title": "Monitoring compliance controls",
-            "hint": "Which of the following indirect tax compliance activities do you use AI agents for today?",
-            "options": [
-              "Do not use AI for this",
-              "Use AI for parts of this",
-              "Use AI for most of this",
-              "An AI agent handles this entirely"
-            ]
-          }
-        ],
-        "weights": {
-          "detection": 12.5,
-          "q8": 12.5,
-          "q9": 12.5,
-          "q12": 6.25,
-          "q13": 6.25,
-          "q16": 1.5625,
-          "q17": 1.5625,
-          "q18": 1.5625,
-          "q19": 1.5625,
-          "q20": 1.5625,
-          "q21": 1.5625,
-          "q22": 1.5625,
-          "q23": 1.5625,
-          "q26": 3.125,
-          "q27": 3.125,
-          "q28": 3.125,
-          "q29": 3.125,
-          "q30": 3.125,
-          "q31": 3.125,
-          "q34": 1.5625,
-          "q35": 1.5625,
-          "q36": 1.5625,
-          "q37": 1.5625,
-          "q38": 1.5625,
-          "q39": 1.5625,
-          "q40": 1.5625,
-          "q41": 1.5625,
-          "q42": 1.5625,
-          "q43": 1.5625,
-          "q44": 1.5625,
-          "q45": 1.5625
-        },
-        "scoring": {
-          "detection": {
-            "0": 100.0,
-            "1": 85.0,
-            "2": 70.0,
-            "3": 55.0,
-            "4": 40.0,
-            "5": 0.0,
-            "6": 15.0
-          },
-          "q8": { "0": 100.0, "1": 66.67, "2": 33.33, "3": 0.0, "4": 15.0 },
-          "q9": { "0": 0.0, "1": 25.0, "2": 50.0, "3": 75.0, "4": 100.0, "5": 15.0 },
-          "q12": { "0": 100.0, "1": 0.0, "2": 25.0, "3": 15.0 },
-          "q13": { "0": 100.0, "1": 0.0, "2": 25.0, "3": 15.0 },
-          "q16": { "0": 100.0, "1": 0.0, "2": 25.0, "3": 15.0 },
-          "q17": { "0": 100.0, "1": 0.0, "2": 25.0, "3": 15.0 },
-          "q18": { "0": 100.0, "1": 0.0, "2": 25.0, "3": 15.0 },
-          "q19": { "0": 100.0, "1": 0.0, "2": 25.0, "3": 15.0 },
-          "q20": { "0": 100.0, "1": 0.0, "2": 25.0, "3": 15.0 },
-          "q21": { "0": 100.0, "1": 0.0, "2": 25.0, "3": 15.0 },
-          "q22": { "0": 100.0, "1": 0.0, "2": 25.0, "3": 15.0 },
-          "q23": { "0": 100.0, "1": 0.0, "2": 25.0, "3": 15.0 },
-          "q26": { "0": 100.0, "1": 75.0, "2": 30.0, "3": 15.0, "4": 0.0, "5": 15.0 },
-          "q27": { "0": 100.0, "1": 75.0, "2": 30.0, "3": 15.0, "4": 0.0, "5": 15.0 },
-          "q28": { "0": 100.0, "1": 75.0, "2": 30.0, "3": 15.0, "4": 0.0, "5": 15.0 },
-          "q29": { "0": 100.0, "1": 75.0, "2": 30.0, "3": 15.0, "4": 0.0, "5": 15.0 },
-          "q30": { "0": 100.0, "1": 75.0, "2": 30.0, "3": 15.0, "4": 0.0, "5": 15.0 },
-          "q31": { "0": 100.0, "1": 75.0, "2": 30.0, "3": 15.0, "4": 0.0, "5": 15.0 },
-          "q34": { "0": 0.0, "1": 20.0, "2": 40.0, "3": 100.0 },
-          "q35": { "0": 0.0, "1": 20.0, "2": 40.0, "3": 100.0 },
-          "q36": { "0": 0.0, "1": 20.0, "2": 40.0, "3": 100.0 },
-          "q37": { "0": 0.0, "1": 20.0, "2": 40.0, "3": 100.0 },
-          "q38": { "0": 0.0, "1": 20.0, "2": 40.0, "3": 100.0 },
-          "q39": { "0": 0.0, "1": 20.0, "2": 40.0, "3": 100.0 },
-          "q40": { "0": 0.0, "1": 20.0, "2": 40.0, "3": 100.0 },
-          "q41": { "0": 0.0, "1": 20.0, "2": 40.0, "3": 100.0 },
-          "q42": { "0": 0.0, "1": 20.0, "2": 40.0, "3": 100.0 },
-          "q43": { "0": 0.0, "1": 20.0, "2": 40.0, "3": 100.0 },
-          "q44": { "0": 0.0, "1": 20.0, "2": 40.0, "3": 100.0 },
-          "q45": { "0": 0.0, "1": 20.0, "2": 40.0, "3": 100.0 }
-        },
-        "tierBands": [
-          { "name": "Low", "min": 0.0, "max": 30.0 },
-          { "name": "Mid-low", "min": 30.0, "max": 55.0 },
-          { "name": "Mid-high", "min": 55.0, "max": 70.0 },
-          { "name": "High", "min": 70.0, "max": 100.0 }
-        ],
-        "categoryNames": [
-          "Operational vigilance",
-          "Regulatory adaptability",
-          "Position defensibility",
-          "Governance maturity"
-        ],
-        "categoryWeights": {
-          "Operational vigilance": {
-            "detection": 0.2,
-            "q8": 0.0,
-            "q9": 0.0,
-            "q12": 0.0,
-            "q13": 0.0,
-            "q16": 0.0,
-            "q17": 0.05,
-            "q18": 0.05,
-            "q19": 0.05,
-            "q20": 0.15,
-            "q21": 0.1,
-            "q22": 0.0,
-            "q23": 0.0,
-            "q26": 0.0,
-            "q27": 0.0,
-            "q28": 0.0,
-            "q29": 0.1,
-            "q30": 0.0,
-            "q31": 0.0,
-            "q34": 0.0,
-            "q35": 0.1,
-            "q36": 0.1,
-            "q37": 0.0,
-            "q38": 0.0,
-            "q39": 0.0,
-            "q40": 0.0,
-            "q41": 0.0,
-            "q42": 0.0,
-            "q43": 0.0,
-            "q44": 0.0,
-            "q45": 0.1
-          },
-          "Regulatory adaptability": {
-            "detection": 0.0,
-            "q8": 0.05,
-            "q9": 0.0,
-            "q12": 0.0,
-            "q13": 0.05,
-            "q16": 0.0,
-            "q17": 0.0,
-            "q18": 0.0,
-            "q19": 0.0,
-            "q20": 0.0,
-            "q21": 0.0,
-            "q22": 0.1,
-            "q23": 0.05,
-            "q26": 0.15,
-            "q27": 0.15,
-            "q28": 0.0,
-            "q29": 0.0,
-            "q30": 0.0,
-            "q31": 0.0,
-            "q34": 0.25,
-            "q35": 0.0,
-            "q36": 0.0,
-            "q37": 0.0,
-            "q38": 0.15,
-            "q39": 0.0,
-            "q40": 0.0,
-            "q41": 0.0,
-            "q42": 0.0,
-            "q43": 0.05,
-            "q44": 0.0,
-            "q45": 0.0
-          },
-          "Position defensibility": {
-            "detection": 0.0,
-            "q8": 0.0,
-            "q9": 0.0,
-            "q12": 0.0,
-            "q13": 0.0,
-            "q16": 0.05,
-            "q17": 0.0,
-            "q18": 0.2,
-            "q19": 0.0,
-            "q20": 0.0,
-            "q21": 0.0,
-            "q22": 0.05,
-            "q23": 0.0,
-            "q26": 0.0,
-            "q27": 0.0,
-            "q28": 0.075,
-            "q29": 0.05,
-            "q30": 0.05,
-            "q31": 0.1,
-            "q34": 0.0,
-            "q35": 0.0,
-            "q36": 0.0,
-            "q37": 0.05,
-            "q38": 0.0,
-            "q39": 0.075,
-            "q40": 0.1,
-            "q41": 0.1,
-            "q42": 0.1,
-            "q43": 0.0,
-            "q44": 0.0,
-            "q45": 0.0
-          },
-          "Governance maturity": {
-            "detection": 0.0,
-            "q8": 0.2,
-            "q9": 0.0,
-            "q12": 0.15,
-            "q13": 0.15,
-            "q16": 0.075,
-            "q17": 0.075,
-            "q18": 0.05,
-            "q19": 0.05,
-            "q20": 0.0,
-            "q21": 0.05,
-            "q22": 0.0,
-            "q23": 0.1,
-            "q26": 0.0,
-            "q27": 0.0,
-            "q28": 0.0,
-            "q29": 0.0,
-            "q30": 0.0,
-            "q31": 0.0,
-            "q34": 0.0,
-            "q35": 0.0,
-            "q36": 0.0,
-            "q37": 0.0,
-            "q38": 0.0,
-            "q39": 0.0,
-            "q40": 0.0,
-            "q41": 0.0,
-            "q42": 0.0,
-            "q43": 0.05,
-            "q44": 0.05,
-            "q45": 0.0
-          }
-        },
-        "gradeBands": [
-          { "grade": "E", "min": 0.0, "max": 25.0, "descriptor": "Critical" },
-          { "grade": "D", "min": 25.0, "max": 45.0, "descriptor": "Foundational" },
-          { "grade": "C", "min": 45.0, "max": 60.0, "descriptor": "Developing" },
-          { "grade": "B", "min": 60.0, "max": 75.0, "descriptor": "Advanced" },
-          { "grade": "A", "min": 75.0, "max": 100.0, "descriptor": "Leading" }
-        ],
-        "guidance": {
-          "Operational vigilance": "Implement automated reconciliation and exception-monitoring controls alongside post-deployment accuracy tracking and clear escalation paths to catch discrepancies before regulators or customers do.",
-          "Regulatory adaptability": "Implement continuous regulatory monitoring and AI-assisted configuration maintenance so taxability changes and product classifications update proactively without manual lag.",
-          "Position defensibility": "Mandate automated audit logging of all AI tax actions and deploy standardized workflows for exemption certificates, evidence gathering, and audit documentation to substantiate positions before inquiries arrive.",
-          "Governance maturity": "Appoint a named executive owner with dedicated AI budget, institute a regular Tax, IT, and Finance forum, and formalize board reporting alongside written AI policies and risk-tiered approval thresholds."
-        },
-        "blindspots": {
-          "role": {
-            "Finance": {
-              "title": "Finance blind spot",
-              "copy": "Finance is the function least convinced of AI's return—only 35% of Finance leaders report significant or transformational value (vs. 50% of Tax and 52% of IT), while 25% see limited or no measurable value yet. Before approving or cutting tax tech spend, verify whether your team is tracking hard time savings rather than relying on broad AI claims."
-            },
-            "Tax": {
-              "title": "Tax blind spot",
-              "copy": "Over half of Tax leaders (51%) report using AI agents, and 50% see significant or transformational value—yet only 35% of Finance leaders (who typically approve the spend) see that same payoff. To secure funding, anchor your business case on documented time savings and faster audit notice responses rather than technical features."
-            },
-            "IT": {
-              "title": "IT blind spot",
-              "copy": "While 52% of IT leaders report significant or transformational value from AI in indirect tax, only 35% of Finance budget-holders agree. In addition, while 68% of top-tier IT teams scope indirect tax into major systems projects from day one, tax specialists join at requirements only 35% of the time—ensure tax rules are embedded early so late-stage rework doesn't stall go-live."
-            }
-          },
-          "level": {
-            "C-Suite": {
-              "title": "C-suite blind spot",
-              "copy": "17% of C-Suite leaders believe continuous AI monitoring catches most indirect tax errors, compared to just 3% of Managers on the ground—where 37% say errors are still caught through manual scheduled reviews. Stress-test whether your actual transaction controls match leadership's view."
-            },
-            "C-Minus-1": {
-              "title": "VP / Director blind spot",
-              "copy": "At the C-Minus-1 level, only 8% report continuous AI error monitoring (half the C-Suite rate of 17%), while 35% rely on built-in ERP rule controls. Your biggest leverage point is bridging executive expectations with operational reality—especially since fewer than 45% of self-described 'AI agent' workflows actually run end-to-end without human intervention."
-            },
-            "Manager": {
-              "title": "Manager blind spot",
-              "copy": "Only 3% of Managers report continuous AI error monitoring on the ground (compared to 17% of C-Suite leaders), with 37% relying on scheduled manual reviews. Because leadership often assumes automation is further along than it is, documenting manual review hours and rework rates is the fastest way to justify better tooling."
-            }
-          }
-        },
-        "risks": [
-          {
-            "id": "reactiveDetection",
-            "title": "Reactive error detection",
-            "severity": "High",
-            "issue": "Indirect tax errors are primarily caught manually or by external parties rather than continuous automated or AI-driven monitoring, increasing audit exposure and late-filing penalties.",
-            "actions": [
-              "Deploy continuous AI-based transaction monitoring to flag tax anomalies in real time.",
-              "Transition away from ad-hoc manual reviews toward automated pre-filing controls."
-            ],
-            "condition": "Error detection (B2) is incidental, external party, or scheduled manual review"
-          },
-          {
-            "id": "governanceGaps",
-            "title": "Governance & control blind spots",
-            "severity": "High",
-            "issue": "Critical AI governance safeguards, such as written policies, human-approval thresholds, audit logging, or EU AI Act readiness, are missing or incomplete, creating regulatory and compliance risk.",
-            "actions": [
-              "Establish a written AI tax policy with defined human-in-the-loop approval thresholds and full audit logging.",
-              "Complete an EU AI Act readiness assessment and formalise vendor risk and accuracy monitoring reviews."
-            ],
-            "condition": "Any governance practice (B11:B18) is \"No\" or \"Don't know\""
-          },
-          {
-            "id": "executiveOwnership",
-            "title": "Lack of executive ownership & sponsorship",
-            "severity": "High",
-            "issue": "Without an accountable executive owner, dedicated budget, or regular board-level visibility, AI compliance initiatives risk stalling or operating without strategic alignment.",
-            "actions": [
-              "Appoint a named executive owner with dedicated budget for AI in indirect tax workflows.",
-              "Add indirect tax AI performance and risk to the regular executive-committee agenda."
-            ],
-            "condition": "Executive owner (B7) or budget (B8) is \"No\", or board discussion (B3) is rare/reactive"
-          },
-          {
-            "id": "measurableValue",
-            "title": "Lack of measurable AI value",
-            "severity": "Medium",
-            "issue": "Despite investments or active deployments, the organisation has not yet realised measurable value from AI in indirect tax workflows, indicating misaligned use cases or adoption friction.",
-            "actions": [
-              "Benchmark baseline cycle times and error rates to quantify AI impact across high-volume tax workflows.",
-              "Reallocate effort toward high-ROI use cases such as anomaly detection and data reconciliation."
-            ],
-            "condition": "Measurable AI value (B4) is \"No measurable value yet\" or \"Limited/unclear value\""
-          },
-          {
-            "id": "stalledAutomation",
-            "title": "Stalled core compliance automation",
-            "severity": "Medium",
-            "issue": "Core compliance process steps (classification, exemption certificates, reconciliation, filings, or audit response) remain inactive or stuck in early piloting, leaving manual bottlenecks in place.",
-            "actions": [
-              "Prioritise moving high-volume steps (data reconciliation and returns preparation) from pilot to production.",
-              "Define clear production readiness milestones for any inactive compliance process steps."
-            ],
-            "condition": "2 or more compliance process steps (B21:B26) are \"Not active\" or \"Piloting\""
-          },
-          {
-            "id": "fragmentedCoverage",
-            "title": "Fragmented AI activity coverage",
-            "severity": "Medium",
-            "issue": "AI agents are not yet utilised across key day-to-day compliance activities—such as regulatory monitoring, evidence gathering, and control testing—limiting end-to-end operational efficiency.",
-            "actions": [
-              "Expand AI agent usage into unaddressed compliance activities like regulatory change monitoring and audit evidence gathering.",
-              "Standardise cross-system task routing and control monitoring to reduce manual handoffs."
-            ],
-            "condition": "4 or more compliance activities (B29:B40) are \"Do not use AI for this\""
-          }
-        ],
-        "benchmarks": {
-          "detection": {
-            "0": {
-              "all": 0.09971171157903,
-              "low": 0.01298494183216,
-              "midLow": 0.05872340053122,
-              "midHigh": 0.1201169734824,
-              "high": 0.4373321486986,
-              "usa": 0.1042910829684,
-              "europe": 0.08742924927978,
-              "size1": 0.1081013851431,
-              "size2": 0.07840305097845,
-              "size3": 0.1085240457904
-            },
-            "1": {
-              "all": 0.07596749667714,
-              "low": 0.03895482549648,
-              "midLow": 0.1105942790631,
-              "midHigh": 0.06714332675871,
-              "high": 0.03123801062133,
-              "usa": 0.06128421632578,
-              "europe": 0.115349940688,
-              "size1": 0.08101385143097,
-              "size2": 0.0915103483665,
-              "size3": 0.06677929786745
-            },
-            "2": {
-              "all": 0.3267581727742,
-              "low": 0.1212459500747,
-              "midLow": 0.3476057743219,
-              "midHigh": 0.4665584593469,
-              "high": 0.3127637663308,
-              "usa": 0.337746821303,
-              "europe": 0.2972852058973,
-              "size1": 0.2974653714226,
-              "size2": 0.3203464026202,
-              "size3": 0.3372754253608
-            },
-            "3": {
-              "all": 0.2696951064605,
-              "low": 0.4242810857997,
-              "midLow": 0.2663731955244,
-              "midHigh": 0.2190444882753,
-              "high": 0.06247602124265,
-              "usa": 0.2620469519638,
-              "europe": 0.2902084392476,
-              "size1": 0.3243041554293,
-              "size2": 0.1895141620896,
-              "size3": 0.2971586514032
-            },
-            "4": {
-              "all": 0.1386214437985,
-              "low": 0.1688042438181,
-              "midLow": 0.1534947424616,
-              "midHigh": 0.08475783475783,
-              "high": 0.1561900531066,
-              "usa": 0.1512076647602,
-              "europe": 0.1048635824437,
-              "size1": 0.1081013851431,
-              "size2": 0.2287156875788,
-              "size3": 0.100138199778
-            },
-            "5": {
-              "all": 0.08924606871058,
-              "low": 0.2337289529789,
-              "midLow": 0.06320860809788,
-              "midHigh": 0.04237891737892,
-              "high": 0.0,
-              "usa": 0.08342326267877,
-              "europe": 0.1048635824437,
-              "size1": 0.08101385143097,
-              "size2": 0.0915103483665,
-              "size3": 0.09012437980018
-            },
-            "6": {
-              "all": 0.01,
-              "low": 0.03,
-              "midLow": 0.0,
-              "midHigh": 0.0,
-              "high": 0.0,
-              "usa": 0.0,
-              "europe": 0.01,
-              "size1": 0.0,
-              "size2": 0.0,
-              "size3": 0.01
-            }
-          },
-          "q8": {
-            "0": {
-              "all": 0.1566018271268,
-              "low": 0.05782289476406,
-              "midLow": 0.07093840796682,
-              "midHigh": 0.2367891190007,
-              "high": 0.5415867374755,
-              "usa": 0.137771410526,
-              "europe": 0.2063175732927,
-              "size1": 0.1691105234217,
-              "size2": 0.1254478452247,
-              "size3": 0.1694629549308
-            },
-            "1": {
-              "all": 0.4150009869315,
-              "low": 0.2756195925683,
-              "midLow": 0.4897065673032,
-              "midHigh": 0.4770230659654,
-              "high": 0.2186660743493,
-              "usa": 0.4132654502135,
-              "europe": 0.4195831215048,
-              "size1": 0.4863318582912,
-              "size2": 0.4652983928754,
-              "size3": 0.371265591525
-            },
-            "2": {
-              "all": 0.3237191304575,
-              "low": 0.3332787563338,
-              "midLow": 0.3913190054783,
-              "midHigh": 0.2438088976551,
-              "high": 0.2292066312622,
-              "usa": 0.3403835242225,
-              "europe": 0.2797220810032,
-              "size1": 0.2635437668561,
-              "size2": 0.3267350803562,
-              "size3": 0.3372731096303
-            },
-            "3": {
-              "all": 0.1046780554842,
-              "low": 0.3332787563338,
-              "midLow": 0.04803601925167,
-              "midHigh": 0.04237891737892,
-              "high": 0.01054055691295,
-              "usa": 0.108579615038,
-              "europe": 0.09437722419929,
-              "size1": 0.08101385143097,
-              "size2": 0.08251868154366,
-              "size3": 0.1219983439139
-            },
-            "4": {
-              "all": 0.02,
-              "low": 0.05,
-              "midLow": 0.01,
-              "midHigh": 0.0,
-              "high": 0.0,
-              "usa": 0.02,
-              "europe": 0.01,
-              "size1": 0.0,
-              "size2": 0.01,
-              "size3": 0.02
-            }
-          },
-          "q9": {
-            "0": {
-              "all": 0.06538640973631,
-              "low": 0.2740284125128,
-              "midLow": 0.01890397710193,
-              "midHigh": 0.01117891686629,
-              "high": 0.0,
-              "usa": 0.06799768183135,
-              "europe": 0.05929344151454,
-              "size1": 0.04468192649289,
-              "size2": 0.04767079138392,
-              "size3": 0.07866420774215
-            },
-            "1": {
-              "all": 0.1156896551724,
-              "low": 0.3421394915709,
-              "midLow": 0.08911165422869,
-              "midHigh": 0.04471566746516,
-              "high": 0.0,
-              "usa": 0.08749637786149,
-              "europe": 0.1814739688979,
-              "size1": 0.1119792042747,
-              "size2": 0.1011294924676,
-              "size3": 0.1234084299051
-            },
-            "2": {
-              "all": 0.3580902636917,
-              "low": 0.3055382637697,
-              "midLow": 0.569450942977,
-              "midHigh": 0.2704546357819,
-              "high": 0.0,
-              "usa": 0.3664865256447,
-              "europe": 0.3384989858012,
-              "size1": 0.3131850675139,
-              "size2": 0.3779992903712,
-              "size3": 0.3595327812308
-            },
-            "3": {
-              "all": 0.3315527383367,
-              "low": 0.04697629928792,
-              "midLow": 0.2712793904304,
-              "midHigh": 0.5450245871135,
-              "high": 0.4880883207438,
-              "usa": 0.3509345117357,
-              "europe": 0.2863286004057,
-              "size1": 0.4555924615496,
-              "size2": 0.326329445159,
-              "size3": 0.3042277786829
-            },
-            "4": {
-              "all": 0.1214361054767,
-              "low": 0.0,
-              "midLow": 0.04721027799198,
-              "midHigh": 0.1286261927731,
-              "high": 0.5119116792562,
-              "usa": 0.1203607649957,
-              "europe": 0.1239452332657,
-              "size1": 0.07456134016897,
-              "size2": 0.1411532945994,
-              "size3": 0.1234413619299
-            },
-            "5": {
-              "all": 0.007844827586207,
-              "low": 0.03131753285861,
-              "midLow": 0.004043757270006,
-              "midHigh": 0.0,
-              "high": 0.0,
-              "usa": 0.006724137931034,
-              "europe": 0.01045977011494,
-              "size1": 0.0,
-              "size2": 0.005717686018835,
-              "size3": 0.01072544050916
-            }
-          },
-          "q12": {
-            "0": {
-              "all": 0.5754645030426,
-              "low": 0.1514962877488,
-              "midLow": 0.5411943068498,
-              "midHigh": 0.7611274302582,
-              "high": 0.9279411195042,
-              "usa": 0.5991640104318,
-              "europe": 0.5201656524679,
-              "size1": 0.5413242833418,
-              "size2": 0.6774589376266,
-              "size3": 0.5358283097552
-            },
-            "1": {
-              "all": 0.259639959432,
-              "low": 0.5795666762826,
-              "midLow": 0.2402938062813,
-              "midHigh": 0.1529387110644,
-              "high": 0.05602944024792,
-              "usa": 0.2423167197914,
-              "europe": 0.300060851927,
-              "size1": 0.2537006282042,
-              "size2": 0.1888943096643,
-              "size3": 0.2942424421003
-            },
-            "2": {
-              "all": 0.1518144016227,
-              "low": 0.2193188892094,
-              "midLow": 0.2104243723289,
-              "midHigh": 0.08593385867739,
-              "high": 0.01602944024792,
-              "usa": 0.1517951318458,
-              "europe": 0.1518593644354,
-              "size1": 0.204975088454,
-              "size2": 0.1279290666903,
-              "size3": 0.1502549632028
-            },
-            "3": {
-              "all": 0.01308113590264,
-              "low": 0.04961814675918,
-              "midLow": 0.008087514540013,
-              "midHigh": 0.0,
-              "high": 0.0,
-              "usa": 0.006724137931034,
-              "europe": 0.02791413116971,
-              "size1": 0.0,
-              "size2": 0.005717686018835,
-              "size3": 0.01967428494174
-            }
-          },
-          "q13": {
-            "0": {
-              "all": 0.5770912778905,
-              "low": 0.08876506283245,
-              "midLow": 0.5088442486898,
-              "midHigh": 0.824703455203,
-              "high": 0.9959558396281,
-              "usa": 0.5857707910751,
-              "europe": 0.5568390804598,
-              "size1": 0.6421330059932,
-              "size2": 0.5972708860011,
-              "size3": 0.5520152665934
-            },
-            "1": {
-              "all": 0.211415821501,
-              "low": 0.5534366791674,
-              "midLow": 0.2077947538327,
-              "midHigh": 0.06895953694571,
-              "high": 0.004044160371877,
-              "usa": 0.2085583888728,
-              "europe": 0.2180831643002,
-              "size1": 0.190035381616,
-              "size2": 0.2118352774205,
-              "size3": 0.2163512703095
-            },
-            "2": {
-              "all": 0.1942342799189,
-              "low": 0.2873338090683,
-              "midLow": 0.2752734829375,
-              "midHigh": 0.1063370078513,
-              "high": 0.0,
-              "usa": 0.1899811648797,
-              "europe": 0.2041582150101,
-              "size1": 0.1678316123908,
-              "size2": 0.1908938365784,
-              "size3": 0.2021385016969
-            },
-            "3": {
-              "all": 0.01725862068966,
-              "low": 0.07046444893187,
-              "midLow": 0.008087514540013,
-              "midHigh": 0.0,
-              "high": 0.0,
-              "usa": 0.01568965517241,
-              "europe": 0.02091954022989,
-              "size1": 0.0,
-              "size2": 0.0,
-              "size3": 0.0294949614002
-            }
-          },
-          "q16": {
-            "0": {
-              "all": 0.5042931034483,
-              "low": 0.1148950599477,
-              "midLow": 0.4684066759897,
-              "midHigh": 0.6510869997218,
-              "high": 0.891985279876,
-              "usa": 0.516906693712,
-              "europe": 0.474861392833,
-              "size1": 0.5263845765037,
-              "size2": 0.5477410150648,
-              "size3": 0.4786149830313
-            },
-            "1": {
-              "all": 0.2386176470588,
-              "low": 0.561266062382,
-              "midLow": 0.1862114934717,
-              "midHigh": 0.1677524018051,
-              "high": 0.05198527987604,
-              "usa": 0.23772384816,
-              "europe": 0.2407031778229,
-              "size1": 0.2495198209257,
-              "size2": 0.2289181117961,
-              "size3": 0.2405493755048
-            },
-            "2": {
-              "all": 0.242439148073,
-              "low": 0.2663913476965,
-              "midLow": 0.3372943159986,
-              "midHigh": 0.1811605984731,
-              "high": 0.05602944024792,
-              "usa": 0.2296798029557,
-              "europe": 0.2722109533469,
-              "size1": 0.2240956025706,
-              "size2": 0.2233408731391,
-              "size3": 0.2557986362675
-            },
-            "3": {
-              "all": 0.01465010141988,
-              "low": 0.05744752997383,
-              "midLow": 0.008087514540013,
-              "midHigh": 0.0,
-              "high": 0.0,
-              "usa": 0.01568965517241,
-              "europe": 0.0122244759973,
-              "size1": 0.0,
-              "size2": 0.0,
-              "size3": 0.02503700519633
-            }
-          },
-          "q17": {
-            "0": {
-              "all": 0.5922322515213,
-              "low": 0.3211970301991,
-              "midLow": 0.5560048619189,
-              "midHigh": 0.7183664473518,
-              "high": 0.8440441603719,
-              "usa": 0.5969776876268,
-              "europe": 0.5811595672752,
-              "size1": 0.5749729222327,
-              "size2": 0.6144941677385,
-              "size3": 0.5859352521726
-            },
-            "1": {
-              "all": 0.1973529411765,
-              "low": 0.3760027127016,
-              "midLow": 0.1795877824683,
-              "midHigh": 0.1398051096394,
-              "high": 0.09992639938021,
-              "usa": 0.186928426543,
-              "europe": 0.2216768086545,
-              "size1": 0.204975088454,
-              "size2": 0.1394346624089,
-              "size3": 0.2226846186645
-            },
-            "2": {
-              "all": 0.1947251521298,
-              "low": 0.2479945745968,
-              "midLow": 0.2522760838028,
-              "midHigh": 0.1418284430088,
-              "high": 0.05602944024792,
-              "usa": 0.2026456099681,
-              "europe": 0.1762440838404,
-              "size1": 0.2088815076901,
-              "size2": 0.2403534838338,
-              "size3": 0.1699292481445
-            },
-            "3": {
-              "all": 0.01568965517241,
-              "low": 0.05480568250257,
-              "midLow": 0.01213127181002,
-              "midHigh": 0.0,
-              "high": 0.0,
-              "usa": 0.01344827586207,
-              "europe": 0.02091954022989,
-              "size1": 0.01117048162322,
-              "size2": 0.005717686018835,
-              "size3": 0.02145088101833
-            }
-          },
-          "q18": {
-            "0": {
-              "all": 0.5185294117647,
-              "low": 0.130553826377,
-              "midLow": 0.4833662253473,
-              "midHigh": 0.6997120363044,
-              "high": 0.8281619213635,
-              "usa": 0.5409156766155,
-              "europe": 0.4662947937796,
-              "size1": 0.545367896599,
-              "size2": 0.4829873893053,
-              "size3": 0.5287548574737
-            },
-            "1": {
-              "all": 0.221378296146,
-              "low": 0.4830683894346,
-              "midLow": 0.1848470194607,
-              "midHigh": 0.1379877227022,
-              "high": 0.1078675188844,
-              "usa": 0.2026180817154,
-              "europe": 0.2651521298174,
-              "size1": 0.1974366380244,
-              "size2": 0.2499297763191,
-              "size3": 0.2137357742319
-            },
-            "2": {
-              "all": 0.2459716024341,
-              "low": 0.3315721016858,
-              "midLow": 0.3236992406519,
-              "midHigh": 0.1623002409935,
-              "high": 0.06397055975208,
-              "usa": 0.2452593451174,
-              "europe": 0.2476335361731,
-              "size1": 0.2571954653766,
-              "size2": 0.2670828343756,
-              "size3": 0.2333771271488
-            },
-            "3": {
-              "all": 0.01412068965517,
-              "low": 0.05480568250257,
-              "midLow": 0.008087514540013,
-              "midHigh": 0.0,
-              "high": 0.0,
-              "usa": 0.01120689655172,
-              "europe": 0.02091954022989,
-              "size1": 0.0,
-              "size2": 0.0,
-              "size3": 0.02413224114562
-            }
-          },
-          "q19": {
-            "0": {
-              "all": 0.5676582150101,
-              "low": 0.2558239578114,
-              "midLow": 0.5521100989374,
-              "midHigh": 0.718297798541,
-              "high": 0.7680883207438,
-              "usa": 0.5991915386844,
-              "europe": 0.4940804597701,
-              "size1": 0.5228897393314,
-              "size2": 0.6241406839047,
-              "size3": 0.5519164705189
-            },
-            "1": {
-              "all": 0.2213590263692,
-              "low": 0.4021327098168,
-              "midLow": 0.2077450890698,
-              "midHigh": 0.162162943372,
-              "high": 0.1119116792562,
-              "usa": 0.2048319327731,
-              "europe": 0.25992224476,
-              "size1": 0.2644595277637,
-              "size2": 0.1488705075324,
-              "size3": 0.2450073317087
-            },
-            "2": {
-              "all": 0.177485801217,
-              "low": 0.2428070388534,
-              "midLow": 0.2064302798217,
-              "midHigh": 0.117653222339,
-              "high": 0.12,
-              "usa": 0.1690524485656,
-              "europe": 0.1971636240703,
-              "size1": 0.1865405444436,
-              "size2": 0.2136241332919,
-              "size3": 0.1583649076343
-            },
-            "3": {
-              "all": 0.03349695740365,
-              "low": 0.09923629351836,
-              "midLow": 0.033714532171,
-              "midHigh": 0.001886035747965,
-              "high": 0.0,
-              "usa": 0.02692407997682,
-              "europe": 0.04883367139959,
-              "size1": 0.02611018846126,
-              "size2": 0.01336467527092,
-              "size3": 0.04471129013807
-            }
-          },
-          "q20": {
-            "0": {
-              "all": 0.5931947261663,
-              "low": 0.1618713592356,
-              "midLow": 0.6017513363742,
-              "midHigh": 0.7555379718251,
-              "high": 0.88,
-              "usa": 0.6177962909302,
-              "europe": 0.5357910750507,
-              "size1": 0.578467759405,
-              "size2": 0.6201416300764,
-              "size3": 0.5840927920464
-            },
-            "1": {
-              "all": 0.1853306288032,
-              "low": 0.4021327098168,
-              "midLow": 0.1822670657274,
-              "midHigh": 0.093272055237,
-              "high": 0.05992639938021,
-              "usa": 0.1742639814547,
-              "europe": 0.21115280595,
-              "size1": 0.1678316123908,
-              "size2": 0.1547286409131,
-              "size3": 0.2038821657486
-            },
-            "2": {
-              "all": 0.2026470588235,
-              "low": 0.3890196316597,
-              "midLow": 0.1998065688184,
-              "midHigh": 0.1456005145048,
-              "high": 0.04808832074375,
-              "usa": 0.1900086931324,
-              "europe": 0.2321365787694,
-              "size1": 0.242530146581,
-              "size2": 0.2136943569728,
-              "size3": 0.1878928010594
-            },
-            "3": {
-              "all": 0.0188275862069,
-              "low": 0.04697629928792,
-              "midLow": 0.01617502908003,
-              "midHigh": 0.005589458433145,
-              "high": 0.01198527987604,
-              "usa": 0.01793103448276,
-              "europe": 0.02091954022989,
-              "size1": 0.01117048162322,
-              "size2": 0.01143537203767,
-              "size3": 0.02413224114562
-            }
-          },
-          "q21": {
-            "0": {
-              "all": 0.5137454361055,
-              "low": 0.08621937456032,
-              "midLow": 0.4953485028688,
-              "midHigh": 0.7276593284701,
-              "high": 0.7640441603719,
-              "usa": 0.5618443929296,
-              "europe": 0.4015145368492,
-              "size1": 0.5638024406094,
-              "size2": 0.549740541979,
-              "size3": 0.4848495353118
-            },
-            "1": {
-              "all": 0.2449320486815,
-              "low": 0.5404197602093,
-              "midLow": 0.2186112163946,
-              "midHigh": 0.119264662844,
-              "high": 0.1400736006198,
-              "usa": 0.2183077368879,
-              "europe": 0.3070554428668,
-              "size1": 0.2422557585385,
-              "size2": 0.2174827397584,
-              "size3": 0.25844706437
-            },
-            "2": {
-              "all": 0.2130811359026,
-              "low": 0.2950670330838,
-              "midLow": 0.2617777371166,
-              "midHigh": 0.1418970918196,
-              "high": 0.09588223900833,
-              "usa": 0.1907099391481,
-              "europe": 0.2652805949966,
-              "size1": 0.193941800852,
-              "size2": 0.2213413462249,
-              "size3": 0.2138016382816
-            },
-            "3": {
-              "all": 0.02824137931034,
-              "low": 0.07829383214653,
-              "midLow": 0.02426254362004,
-              "midHigh": 0.01117891686629,
-              "high": 0.0,
-              "usa": 0.02913793103448,
-              "europe": 0.02614942528736,
-              "size1": 0.0,
-              "size2": 0.01143537203767,
-              "size3": 0.04290176203665
-            }
-          },
-          "q22": {
-            "0": {
-              "all": 0.4158052738337,
-              "low": 0.07574814387441,
-              "midLow": 0.3928404323448,
-              "midHigh": 0.5298676523191,
-              "high": 0.7598527987604,
-              "usa": 0.3987047232686,
-              "europe": 0.4557065584855,
-              "size1": 0.3472452884685,
-              "size2": 0.4829171656244,
-              "size3": 0.4007896752902
-            },
-            "1": {
-              "all": 0.2800172413793,
-              "low": 0.5640040690524,
-              "midLow": 0.2496464653065,
-              "midHigh": 0.1771139317342,
-              "high": 0.1559558396281,
-              "usa": 0.2915995363663,
-              "europe": 0.2529918864097,
-              "size1": 0.3205863239223,
-              "size2": 0.228988335477,
-              "size3": 0.2942095100755
-            },
-            "2": {
-              "all": 0.2555202839757,
-              "low": 0.2114895059948,
-              "midLow": 0.3224340961667,
-              "midHigh": 0.2743640048994,
-              "high": 0.08419136161147,
-              "usa": 0.2566314111852,
-              "europe": 0.2529276538201,
-              "size1": 0.2948877175247,
-              "size2": 0.2747298236277,
-              "size3": 0.2370620474013
-            },
-            "3": {
-              "all": 0.04865720081136,
-              "low": 0.1487582810784,
-              "midLow": 0.03507900618196,
-              "midHigh": 0.0186544110474,
-              "high": 0.0,
-              "usa": 0.05306432917995,
-              "europe": 0.03837390128465,
-              "size1": 0.03728067008448,
-              "size2": 0.01336467527092,
-              "size3": 0.06793876723298
-            }
-          },
-          "q23": {
-            "0": {
-              "all": 0.5446146044625,
-              "low": 0.2872376498692,
-              "midLow": 0.5101590579379,
-              "midHigh": 0.6494755592168,
-              "high": 0.8158822390083,
-              "usa": 0.573752535497,
-              "europe": 0.4766260987153,
-              "size1": 0.541461477363,
-              "size2": 0.5954820301297,
-              "size3": 0.521516745068
-            },
-            "1": {
-              "all": 0.2281835699797,
-              "low": 0.430712236005,
-              "midLow": 0.2172467423836,
-              "midHigh": 0.1640489791199,
-              "high": 0.08808832074375,
-              "usa": 0.2138249782672,
-              "europe": 0.2616869506423,
-              "size1": 0.2347173081089,
-              "size2": 0.1965412989163,
-              "size3": 0.2414541395555
-            },
-            "2": {
-              "all": 0.2146501014199,
-              "low": 0.2429031980525,
-              "midLow": 0.2604629278685,
-              "midHigh": 0.1864754616633,
-              "high": 0.09602944024792,
-              "usa": 0.2012155896841,
-              "europe": 0.2459972954699,
-              "size1": 0.2238212145281,
-              "size2": 0.207976670954,
-              "size3": 0.2155782343582
-            },
-            "3": {
-              "all": 0.01255172413793,
-              "low": 0.03914691607326,
-              "midLow": 0.01213127181002,
-              "midHigh": 0.0,
-              "high": 0.0,
-              "usa": 0.01120689655172,
-              "europe": 0.01568965517241,
-              "size1": 0.0,
-              "size2": 0.0,
-              "size3": 0.02145088101833
-            }
-          },
-          "q26": {
-            "0": {
-              "all": 0.2141014198783,
-              "low": 0.0,
-              "midLow": 0.1268202789069,
-              "midHigh": 0.3131469698776,
-              "high": 0.5881619213635,
-              "usa": 0.2198203419299,
-              "europe": 0.2007572684246,
-              "size1": 0.2199147952921,
-              "size2": 0.2289181117961,
-              "size3": 0.2057575578997
-            },
-            "1": {
-              "all": 0.2404178498986,
-              "low": 0.01565876642931,
-              "midLow": 0.2241684419641,
-              "midHigh": 0.3955833523021,
-              "high": 0.2999263993802,
-              "usa": 0.2454245146334,
-              "europe": 0.2287356321839,
-              "size1": 0.2462993717958,
-              "size2": 0.2578576602948,
-              "size3": 0.2308274951209
-            },
-            "2": {
-              "all": 0.2241409736308,
-              "low": 0.1175369074189,
-              "midLow": 0.3360291715133,
-              "midHigh": 0.2035184322057,
-              "high": 0.09992639938021,
-              "usa": 0.2124775427412,
-              "europe": 0.2513556457066,
-              "size1": 0.246436565817,
-              "size2": 0.2481409204477,
-              "size3": 0.2075341539763
-            },
-            "3": {
-              "all": 0.1779574036511,
-              "low": 0.2845958023979,
-              "midLow": 0.2481826617699,
-              "midHigh": 0.08216178718146,
-              "high": 0.01198527987604,
-              "usa": 0.1906824108954,
-              "europe": 0.1482657200811,
-              "size1": 0.1380893927359,
-              "size2": 0.1716710279268,
-              "size3": 0.1904753651122
-            },
-            "4": {
-              "all": 0.1287322515213,
-              "low": 0.5274028412513,
-              "midLow": 0.05534745729484,
-              "midHigh": 0.005589458433145,
-              "high": 0.0,
-              "usa": 0.1218733700377,
-              "europe": 0.1447363083164,
-              "size1": 0.1380893927359,
-              "size2": 0.08197690749693,
-              "size3": 0.1484125030765
-            },
-            "5": {
-              "all": 0.01465010141988,
-              "low": 0.05480568250257,
-              "midLow": 0.009451988550965,
-              "midHigh": 0.0,
-              "high": 0.0,
-              "usa": 0.009721819762388,
-              "europe": 0.02614942528736,
-              "size1": 0.01117048162322,
-              "size2": 0.01143537203767,
-              "size3": 0.01699292481445
-            }
-          },
-          "q27": {
-            "0": {
-              "all": 0.2319279918864,
-              "low": 0.0,
-              "midLow": 0.1376367414688,
-              "midHigh": 0.3375281369797,
-              "high": 0.64,
-              "usa": 0.2295696899449,
-              "europe": 0.2374306964165,
-              "size1": 0.2274532457217,
-              "size2": 0.2938121849174,
-              "size3": 0.2039809618231
-            },
-            "1": {
-              "all": 0.2409472616633,
-              "low": 0.0,
-              "midLow": 0.2672852979232,
-              "midHigh": 0.348981649089,
-              "high": 0.3000736006198,
-              "usa": 0.2551738626485,
-              "europe": 0.2077518593644,
-              "size1": 0.2873492670951,
-              "size2": 0.2425636817906,
-              "size3": 0.2290508990443
-            },
-            "2": {
-              "all": 0.2172778904665,
-              "low": 0.08876506283245,
-              "midLow": 0.3414374027943,
-              "midHigh": 0.227556355254,
-              "high": 0.02397055975208,
-              "usa": 0.2221167777456,
-              "europe": 0.2059871534821,
-              "size1": 0.2164199581197,
-              "size2": 0.2194822666726,
-              "size3": 0.216450066384
-            },
-            "3": {
-              "all": 0.1580902636917,
-              "low": 0.2742207309111,
-              "midLow": 0.1969286265079,
-              "midHigh": 0.07845836449628,
-              "high": 0.03595583962812,
-              "usa": 0.1518226600985,
-              "europe": 0.1727146720757,
-              "size1": 0.1344573615424,
-              "size2": 0.1297179225618,
-              "size3": 0.1770685644757
-            },
-            "4": {
-              "all": 0.1454807302231,
-              "low": 0.6056966733978,
-              "midLow": 0.05671193130579,
-              "midHigh": 0.00747549418111,
-              "high": 0.0,
-              "usa": 0.1390756302521,
-              "europe": 0.1604259634888,
-              "size1": 0.1343201675211,
-              "size2": 0.1144239440576,
-              "size3": 0.1627240677637
-            },
-            "5": {
-              "all": 0.006275862068965,
-              "low": 0.03131753285861,
-              "midLow": 0.0,
-              "midHigh": 0.0,
-              "high": 0.0,
-              "usa": 0.002241379310345,
-              "europe": 0.01568965517241,
-              "size1": 0.0,
-              "size2": 0.0,
-              "size3": 0.01072544050916
-            }
-          },
-          "q28": {
-            "0": {
-              "all": 0.1816825557809,
-              "low": 0.0,
-              "midLow": 0.07430109915962,
-              "midHigh": 0.2647278797273,
-              "high": 0.6,
-              "usa": 0.1854984062591,
-              "europe": 0.1727789046653,
-              "size1": 0.1158856235107,
-              "size2": 0.228988335477,
-              "size3": 0.1752919683991
-            },
-            "1": {
-              "all": 0.2267687626775,
-              "low": 0.007829383214653,
-              "midLow": 0.2025355168403,
-              "midHigh": 0.3992181261765,
-              "high": 0.2639705597521,
-              "usa": 0.2386177919444,
-              "europe": 0.1991210277214,
-              "size1": 0.2386237273449,
-              "size2": 0.2464222882571,
-              "size3": 0.2147064023323
-            },
-            "2": {
-              "all": 0.2230821501014,
-              "low": 0.04178876354453,
-              "midLow": 0.3494255878086,
-              "midHigh": 0.2371238316153,
-              "high": 0.09602944024792,
-              "usa": 0.2206592292089,
-              "europe": 0.2287356321839,
-              "size1": 0.3392952559752,
-              "size2": 0.2061175914017,
-              "size3": 0.2031420618221
-            },
-            "3": {
-              "all": 0.1355953346856,
-              "low": 0.1227244431623,
-              "midLow": 0.2185615516317,
-              "midHigh": 0.0802757514335,
-              "high": 0.02801472012396,
-              "usa": 0.1376456099681,
-              "europe": 0.1308113590264,
-              "size1": 0.1196548487255,
-              "size2": 0.1220709333097,
-              "size3": 0.1457640749741
-            },
-            "4": {
-              "all": 0.2218884381339,
-              "low": 0.7885104940052,
-              "midLow": 0.1470887300197,
-              "midHigh": 0.0186544110474,
-              "high": 0.01198527987604,
-              "usa": 0.2063720660678,
-              "europe": 0.258093306288,
-              "size1": 0.1865405444436,
-              "size2": 0.1964008515545,
-              "size3": 0.2423259715814
-            },
-            "5": {
-              "all": 0.01098275862069,
-              "low": 0.03914691607326,
-              "midLow": 0.008087514540013,
-              "midHigh": 0.0,
-              "high": 0.0,
-              "usa": 0.01120689655172,
-              "europe": 0.01045977011494,
-              "size1": 0.0,
-              "size2": 0.0,
-              "size3": 0.01876952089104
-            }
-          },
-          "q29": {
-            "0": {
-              "all": 0.2539320486815,
-              "low": 0.0,
-              "midLow": 0.1592200018298,
-              "midHigh": 0.3674301137041,
-              "high": 0.68,
-              "usa": 0.2677557229788,
-              "europe": 0.2216768086545,
-              "size1": 0.242530146581,
-              "size2": 0.2785884300942,
-              "size3": 0.2451061277832
-            },
-            "1": {
-              "all": 0.2691501014199,
-              "low": 0.04961814675918,
-              "midLow": 0.2982212173095,
-              "midHigh": 0.3918112808062,
-              "high": 0.2560294402479,
-              "usa": 0.2610866415532,
-              "europe": 0.2879648411089,
-              "size1": 0.3133222615351,
-              "size2": 0.2767293505418,
-              "size3": 0.2549926682913
-            },
-            "2": {
-              "all": 0.2146693711968,
-              "low": 0.1931888920942,
-              "midLow": 0.3049939226014,
-              "midHigh": 0.1922022177179,
-              "high": 0.02801472012396,
-              "usa": 0.2250869313243,
-              "europe": 0.1903617308993,
-              "size1": 0.2014802512817,
-              "size2": 0.2443525376621,
-              "size3": 0.2039150977734
-            },
-            "3": {
-              "all": 0.1753681541582,
-              "low": 0.3917576383301,
-              "midLow": 0.2023865225517,
-              "midHigh": 0.04855638777184,
-              "high": 0.03595583962812,
-              "usa": 0.1660547667343,
-              "europe": 0.1970993914807,
-              "size1": 0.1382265867572,
-              "size2": 0.1468709806183,
-              "size3": 0.1976476134682
-            },
-            "4": {
-              "all": 0.08217342799189,
-              "low": 0.3419471731726,
-              "midLow": 0.03517833570766,
-              "midHigh": 0.0,
-              "high": 0.0,
-              "usa": 0.08001593740945,
-              "europe": 0.08720757268425,
-              "size1": 0.104440753845,
-              "size2": 0.05345870108366,
-              "size3": 0.09029441230202
-            },
-            "5": {
-              "all": 0.004706896551724,
-              "low": 0.02348814964396,
-              "midLow": 0.0,
-              "midHigh": 0.0,
-              "high": 0.0,
-              "usa": 0.0,
-              "europe": 0.01568965517241,
-              "size1": 0.0,
-              "size2": 0.0,
-              "size3": 0.008044080381873
-            }
-          },
-          "q30": {
-            "0": {
-              "all": 0.2178265720081,
-              "low": 0.0,
-              "midLow": 0.1363219322207,
-              "midHigh": 0.2760440942151,
-              "high": 0.668014720124,
-              "usa": 0.2123949579832,
-              "europe": 0.2305003380663,
-              "size1": 0.1827713192288,
-              "size2": 0.2482813678095,
-              "size3": 0.2119591781553
-            },
-            "1": {
-              "all": 0.2241602434077,
-              "low": 0.01311307815718,
-              "midLow": 0.2093082221322,
-              "midHigh": 0.3861531735623,
-              "high": 0.2438969591323,
-              "usa": 0.237132715155,
-              "europe": 0.193891142664,
-              "size1": 0.2724095602571,
-              "size2": 0.2251999526914,
-              "size3": 0.2120909062547
-            },
-            "2": {
-              "all": 0.216238336714,
-              "low": 0.107065676733,
-              "midLow": 0.3143962463895,
-              "midHigh": 0.2425073436162,
-              "high": 0.03610304086771,
-              "usa": 0.2064821790785,
-              "europe": 0.2390027045301,
-              "size1": 0.2834428478591,
-              "size2": 0.228988335477,
-              "size3": 0.1941273533398
-            },
-            "3": {
-              "all": 0.1706419878296,
-              "low": 0.2532782695393,
-              "midLow": 0.233322441938,
-              "midHigh": 0.08034440024425,
-              "high": 0.05198527987604,
-              "usa": 0.175749058244,
-              "europe": 0.1587254901961,
-              "size1": 0.1157484294895,
-              "size2": 0.1488002838515,
-              "size3": 0.1940614892902
-            },
-            "4": {
-              "all": 0.1617190669371,
-              "low": 0.6030548259265,
-              "midLow": 0.09451988550965,
-              "midHigh": 0.01495098836222,
-              "high": 0.0,
-              "usa": 0.1615169516082,
-              "europe": 0.1621906693712,
-              "size1": 0.1456278431656,
-              "size2": 0.1430123741518,
-              "size3": 0.1743542723236
-            },
-            "5": {
-              "all": 0.009413793103448,
-              "low": 0.02348814964396,
-              "midLow": 0.01213127181002,
-              "midHigh": 0.0,
-              "high": 0.0,
-              "usa": 0.006724137931034,
-              "europe": 0.01568965517241,
-              "size1": 0.0,
-              "size2": 0.005717686018835,
-              "size3": 0.01340680063645
-            }
-          },
-          "q31": {
-            "0": {
-              "all": 0.1974492900609,
-              "low": 0.0,
-              "midLow": 0.1444094467607,
-              "midHigh": 0.240689956679,
-              "high": 0.5641913616115,
-              "usa": 0.1945189800058,
-              "europe": 0.2042866801893,
-              "size1": 0.1901725756372,
-              "size2": 0.2176934108011,
-              "size3": 0.1897023291608
-            },
-            "1": {
-              "all": 0.2398498985801,
-              "low": 0.01830061390057,
-              "midLow": 0.2025851816031,
-              "midHigh": 0.3936286677434,
-              "high": 0.3597055975208,
-              "usa": 0.2536062011011,
-              "europe": 0.2077518593644,
-              "size1": 0.2650083038487,
-              "size2": 0.2367757720909,
-              "size3": 0.2352525192999
-            },
-            "2": {
-              "all": 0.2131389452333,
-              "low": 0.09140691030371,
-              "midLow": 0.3130814371414,
-              "midHigh": 0.2407586054897,
-              "high": 0.04404416037188,
-              "usa": 0.2199304549406,
-              "europe": 0.1972920892495,
-              "size1": 0.2799480106867,
-              "size2": 0.2880944988986,
-              "size3": 0.1619510318123
-            },
-            "3": {
-              "all": 0.176369168357,
-              "low": 0.2324319673666,
-              "midLow": 0.2508619450289,
-              "midHigh": 0.1006789006074,
-              "high": 0.03205888049584,
-              "usa": 0.1630020283976,
-              "europe": 0.2075591615957,
-              "size1": 0.1231496858979,
-              "size2": 0.1297179225618,
-              "size3": 0.2110214820798
-            },
-            "4": {
-              "all": 0.1637789046653,
-              "low": 0.6265429755705,
-              "midLow": 0.08097447492583,
-              "midHigh": 0.02424386948055,
-              "high": 0.0,
-              "usa": 0.1622181976239,
-              "europe": 0.1674205544287,
-              "size1": 0.1305509423063,
-              "size2": 0.1277183956476,
-              "size3": 0.1886658370107
-            },
-            "5": {
-              "all": 0.009413793103448,
-              "low": 0.03131753285861,
-              "midLow": 0.008087514540013,
-              "midHigh": 0.0,
-              "high": 0.0,
-              "usa": 0.006724137931034,
-              "europe": 0.01568965517241,
-              "size1": 0.01117048162322,
-              "size2": 0.0,
-              "size3": 0.01340680063645
-            }
-          },
-          "q34": {
-            "3": {
-              "all": 0.164953346856,
-              "low": 0.007829383214653,
-              "midLow": 0.1147386718597,
-              "midHigh": 0.2387352721203,
-              "high": 0.3961030408677,
-              "usa": 0.1645972181976,
-              "europe": 0.1657843137255,
-              "size1": 0.1753700628204,
-              "size2": 0.1984003784687,
-              "size3": 0.1467676350993
-            },
-            "2": {
-              "all": 0.3534026369168,
-              "low": 0.08612321536118,
-              "midLow": 0.3467463045496,
-              "midHigh": 0.5112132412717,
-              "high": 0.4438969591323,
-              "usa": 0.3739119095914,
-              "europe": 0.3055476673428,
-              "size1": 0.3991912773485,
-              "size2": 0.3111056903357,
-              "size3": 0.362247073383
-            },
-            "1": {
-              "all": 0.3052555780933,
-              "low": 0.3472308681151,
-              "midLow": 0.403557565381,
-              "midHigh": 0.2071532060801,
-              "high": 0.16,
-              "usa": 0.3007302231237,
-              "europe": 0.315814739689,
-              "size1": 0.3098274243628,
-              "size2": 0.368352774205,
-              "size3": 0.2745681571586
-            },
-            "0": {
-              "all": 0.1763884381339,
-              "low": 0.558816533309,
-              "midLow": 0.1349574582097,
-              "midHigh": 0.04289828052795,
-              "high": 0.0,
-              "usa": 0.1607606490872,
-              "europe": 0.2128532792427,
-              "size1": 0.1156112354683,
-              "size2": 0.1221411569906,
-              "size3": 0.2164171343592
-            }
-          },
-          "q35": {
-            "3": {
-              "all": 0.1434979716024,
-              "low": 0.0,
-              "midLow": 0.0594408793277,
-              "midHigh": 0.2573210343569,
-              "high": 0.3682355219833,
-              "usa": 0.1548753984352,
-              "europe": 0.1169506423259,
-              "size1": 0.193941800852,
-              "size2": 0.1507998107657,
-              "size3": 0.1279651821834
-            },
-            "2": {
-              "all": 0.3628164300203,
-              "low": 0.06263506571722,
-              "midLow": 0.3575627671115,
-              "midHigh": 0.5149166639568,
-              "high": 0.5117644780167,
-              "usa": 0.3784221964648,
-              "europe": 0.3264029749831,
-              "size1": 0.3917900209401,
-              "size2": 0.326329445159,
-              "size3": 0.3729725138921
-            },
-            "1": {
-              "all": 0.3361440162272,
-              "low": 0.3838320959163,
-              "midLow": 0.4749807222302,
-              "midHigh": 0.2109939263868,
-              "high": 0.12,
-              "usa": 0.3104245146334,
-              "europe": 0.3961561866126,
-              "size1": 0.3135966495776,
-              "size2": 0.368352774205,
-              "size3": 0.3264516956526
-            },
-            "0": {
-              "all": 0.1575415821501,
-              "low": 0.5535328383665,
-              "midLow": 0.1080156313306,
-              "midHigh": 0.01676837529944,
-              "high": 0.0,
-              "usa": 0.1562778904665,
-              "europe": 0.1604901960784,
-              "size1": 0.1006715286302,
-              "size2": 0.1545179698703,
-              "size3": 0.1726106082718
-            }
-          },
-          "q36": {
-            "3": {
-              "all": 0.1864087221095,
-              "low": 0.0,
-              "midLow": 0.1200972383778,
-              "midHigh": 0.2741580584671,
-              "high": 0.4801472012396,
-              "usa": 0.1989742103738,
-              "europe": 0.1570892494929,
-              "size1": 0.2386237273449,
-              "size2": 0.1545179698703,
-              "size3": 0.1888304971349
-            },
-            "2": {
-              "all": 0.3575993914807,
-              "low": 0.1122532124764,
-              "midLow": 0.3494752525715,
-              "midHigh": 0.5205747712007,
-              "high": 0.4077939182646,
-              "usa": 0.3799623297595,
-              "europe": 0.3054192021636,
-              "size1": 0.3993284713698,
-              "size2": 0.4045881935512,
-              "size3": 0.3255469316019
-            },
-            "1": {
-              "all": 0.3005872210953,
-              "low": 0.3577982580002,
-              "midLow": 0.4332780050449,
-              "midHigh": 0.1642549255522,
-              "high": 0.1120588804958,
-              "usa": 0.2648406259055,
-              "europe": 0.3839959432049,
-              "size1": 0.2503429850531,
-              "size2": 0.299740541979,
-              "size3": 0.3130448950162
-            },
-            "0": {
-              "all": 0.1554046653144,
-              "low": 0.5299485295234,
-              "midLow": 0.09714950400585,
-              "midHigh": 0.04101224477998,
-              "high": 0.0,
-              "usa": 0.1562228339612,
-              "europe": 0.1534956051386,
-              "size1": 0.1117048162322,
-              "size2": 0.1411532945994,
-              "size3": 0.172577676247
-            }
-          },
-          "q37": {
-            "3": {
-              "all": 0.1471267748479,
-              "low": 0.0,
-              "midLow": 0.08638270620679,
-              "midHigh": 0.2126053668918,
-              "high": 0.411985279876,
-              "usa": 0.1570892494929,
-              "europe": 0.1238810006761,
-              "size1": 0.2162827640985,
-              "size2": 0.1392942150471,
-              "size3": 0.1341997344639
-            },
-            "2": {
-              "all": 0.340360040568,
-              "low": 0.05480568250257,
-              "midLow": 0.3387084547724,
-              "midHigh": 0.5112132412717,
-              "high": 0.4160294402479,
-              "usa": 0.3657852796291,
-              "europe": 0.2810344827586,
-              "size1": 0.3694490576937,
-              "size2": 0.355058322615,
-              "size3": 0.3264846276775
-            },
-            "1": {
-              "all": 0.3455578093306,
-              "low": 0.3551564105289,
-              "midLow": 0.4588056931502,
-              "midHigh": 0.2650024749703,
-              "high": 0.1679411195042,
-              "usa": 0.3171486525645,
-              "europe": 0.411845841785,
-              "size1": 0.3283991623944,
-              "size2": 0.3759295397762,
-              "size3": 0.33543347211
-            },
-            "0": {
-              "all": 0.1669553752535,
-              "low": 0.5900379069685,
-              "midLow": 0.1161031458706,
-              "midHigh": 0.01117891686629,
-              "high": 0.004044160371877,
-              "usa": 0.1599768183135,
-              "europe": 0.1832386747803,
-              "size1": 0.08586901581342,
-              "size2": 0.1297179225618,
-              "size3": 0.2038821657486
-            }
-          },
-          "q38": {
-            "3": {
-              "all": 0.1560689655172,
-              "low": 0.0,
-              "midLow": 0.1039222092978,
-              "midHigh": 0.2369178851831,
-              "high": 0.3761766414875,
-              "usa": 0.166838597508,
-              "europe": 0.1309398242055,
-              "size1": 0.1791392880352,
-              "size2": 0.1469412042992,
-              "size3": 0.1548117154812
-            },
-            "2": {
-              "all": 0.3523052738337,
-              "low": 0.02348814964396,
-              "midLow": 0.3588279115967,
-              "midHigh": 0.5036690982798,
-              "high": 0.5117644780167,
-              "usa": 0.3776383656911,
-              "europe": 0.2931947261663,
-              "size1": 0.421532240595,
-              "size2": 0.3643537203767,
-              "size3": 0.3300378198306
-            },
-            "1": {
-              "all": 0.2980172413793,
-              "low": 0.3603439462723,
-              "midLow": 0.3888463398377,
-              "midHigh": 0.2202868075051,
-              "high": 0.1000736006198,
-              "usa": 0.2731048971313,
-              "europe": 0.3561460446247,
-              "size1": 0.2912556863311,
-              "size2": 0.301810292574,
-              "size3": 0.2978614983031
-            },
-            "0": {
-              "all": 0.1936085192698,
-              "low": 0.6161679040837,
-              "midLow": 0.1484035392678,
-              "midHigh": 0.03912620903202,
-              "high": 0.01198527987604,
-              "usa": 0.1824181396697,
-              "europe": 0.2197194050034,
-              "size1": 0.1080727850386,
-              "size2": 0.1868947827501,
-              "size3": 0.2172889663851
-            }
-          },
-          "q39": {
-            "3": {
-              "all": 0.1309269776876,
-              "low": 0.0,
-              "midLow": 0.0594408793277,
-              "midHigh": 0.2295110398127,
-              "high": 0.3318380786365,
-              "usa": 0.1309214720371,
-              "europe": 0.1309398242055,
-              "size1": 0.1829085132501,
-              "size2": 0.08969412042992,
-              "size3": 0.1377858586419
-            },
-            "2": {
-              "all": 0.317845841785,
-              "low": 0.03131753285861,
-              "midLow": 0.3104021538823,
-              "midHigh": 0.4551813593187,
-              "high": 0.4840441603719,
-              "usa": 0.3523094755143,
-              "europe": 0.2374306964165,
-              "size1": 0.3433388692324,
-              "size2": 0.3454820301297,
-              "size3": 0.2987662623538
-            },
-            "1": {
-              "all": 0.3021176470588,
-              "low": 0.1514962877488,
-              "midLow": 0.4358579587782,
-              "midHigh": 0.279816165711,
-              "high": 0.1841177609917,
-              "usa": 0.2969487105187,
-              "europe": 0.3141784989858,
-              "size1": 0.3131850675139,
-              "size2": 0.3226815097352,
-              "size3": 0.2898174179213
-            },
-            "0": {
-              "all": 0.2491095334686,
-              "low": 0.8171861793926,
-              "midLow": 0.1942990080117,
-              "midHigh": 0.03549143515759,
-              "high": 0.0,
-              "usa": 0.2198203419299,
-              "europe": 0.3174509803922,
-              "size1": 0.1605675500036,
-              "size2": 0.2421423397052,
-              "size3": 0.273630461083
-            }
-          },
-          "q40": {
-            "3": {
-              "all": 0.1419097363083,
-              "low": 0.0,
-              "midLow": 0.08769751545489,
-              "midHigh": 0.2350318494351,
-              "high": 0.3201472012396,
-              "usa": 0.1511489423356,
-              "europe": 0.1203515889114,
-              "size1": 0.1528919055527,
-              "size2": 0.1221411569906,
-              "size3": 0.1485442311759
-            },
-            "2": {
-              "all": 0.3089036511156,
-              "low": 0.01830061390057,
-              "midLow": 0.2941277952766,
-              "midHigh": 0.4440024424524,
-              "high": 0.5078675188844,
-              "usa": 0.3201188061431,
-              "europe": 0.2827349560514,
-              "size1": 0.3024261679544,
-              "size2": 0.3434122795346,
-              "size3": 0.2942753741251
-            },
-            "1": {
-              "all": 0.3309462474645,
-              "low": 0.2767664191833,
-              "midLow": 0.4534967913949,
-              "midHigh": 0.2743640048994,
-              "high": 0.171985279876,
-              "usa": 0.3238727904955,
-              "europe": 0.3474509803922,
-              "size1": 0.3842515705105,
-              "size2": 0.3341871054538,
-              "size3": 0.3166310191942
-            },
-            "0": {
-              "all": 0.2182403651116,
-              "low": 0.7049329669162,
-              "midLow": 0.1646778978736,
-              "midHigh": 0.04660170321313,
-              "high": 0.0,
-              "usa": 0.2048594610258,
-              "europe": 0.249462474645,
-              "size1": 0.1604303559824,
-              "size2": 0.200259458021,
-              "size3": 0.2405493755048
-            }
-          },
-          "q41": {
-            "3": {
-              "all": 0.1434594320487,
-              "low": 0.0,
-              "midLow": 0.1038725445349,
-              "midHigh": 0.188430146222,
-              "high": 0.3839705597521,
-              "usa": 0.1540640394089,
-              "europe": 0.1187153482082,
-              "size1": 0.179002094014,
-              "size2": 0.1240704602238,
-              "size3": 0.1440204109223
-            },
-            "2": {
-              "all": 0.3277890466531,
-              "low": 0.02612999711522,
-              "midLow": 0.3049939226014,
-              "midHigh": 0.5148480151461,
-              "high": 0.4560294402479,
-              "usa": 0.3493668501884,
-              "europe": 0.2774408384043,
-              "size1": 0.4029605025634,
-              "size2": 0.3510592687867,
-              "size3": 0.2988321264035
-            },
-            "1": {
-              "all": 0.3680912778905,
-              "low": 0.3864739433875,
-              "midLow": 0.4993425953759,
-              "midHigh": 0.2705919334034,
-              "high": 0.16,
-              "usa": 0.349311793683,
-              "europe": 0.4119100743746,
-              "size1": 0.3173658747924,
-              "size2": 0.397081651661,
-              "size3": 0.366672097562
-            },
-            "0": {
-              "all": 0.1606602434077,
-              "low": 0.5873960594972,
-              "midLow": 0.09179093748775,
-              "midHigh": 0.02612990522851,
-              "high": 0.0,
-              "usa": 0.1472573167198,
-              "europe": 0.1919337390128,
-              "size1": 0.1006715286302,
-              "size2": 0.1277886193285,
-              "size3": 0.1904753651122
-            }
-          },
-          "q42": {
-            "3": {
-              "all": 0.1587160243408,
-              "low": 0.0,
-              "midLow": 0.08779684498059,
-              "midHigh": 0.2872916598921,
-              "high": 0.3361766414875,
-              "usa": 0.1683787308027,
-              "europe": 0.136169709263,
-              "size1": 0.1717380316268,
-              "size2": 0.1527291139989,
-              "size3": 0.1583978396592
-            },
-            "2": {
-              "all": 0.3518336713996,
-              "low": 0.05744752997383,
-              "midLow": 0.3980996693372,
-              "midHigh": 0.4364582994606,
-              "high": 0.4838969591323,
-              "usa": 0.3694566792234,
-              "europe": 0.3107133198107,
-              "size1": 0.3730810888873,
-              "size2": 0.3874351354947,
-              "size3": 0.3300378198306
-            },
-            "1": {
-              "all": 0.3371643002028,
-              "low": 0.4309045544033,
-              "midLow": 0.4155895076654,
-              "midHigh": 0.2463480639229,
-              "high": 0.1559558396281,
-              "usa": 0.3193900318748,
-              "europe": 0.3786375929682,
-              "size1": 0.3656798324789,
-              "size2": 0.3186824559069,
-              "size3": 0.3389866642632
-            },
-            "0": {
-              "all": 0.1522860040568,
-              "low": 0.5116479156228,
-              "midLow": 0.09851397801681,
-              "midHigh": 0.02990197672444,
-              "high": 0.02397055975208,
-              "usa": 0.1427745580991,
-              "europe": 0.1744793779581,
-              "size1": 0.089501047007,
-              "size2": 0.1411532945994,
-              "size3": 0.172577676247
-            }
-          },
-          "q43": {
-            "3": {
-              "all": 0.1575993914807,
-              "low": 0.0,
-              "midLow": 0.1011932612759,
-              "midHigh": 0.2293737421912,
-              "high": 0.4121324811156,
-              "usa": 0.1645696899449,
-              "europe": 0.1413353617309,
-              "size1": 0.1826341252076,
-              "size2": 0.1603058795701,
-              "size3": 0.1503208272525
-            },
-            "2": {
-              "all": 0.3435365111562,
-              "low": 0.02612999711522,
-              "midLow": 0.3306706049952,
-              "midHigh": 0.5131679258304,
-              "high": 0.5038233585125,
-              "usa": 0.3590336134454,
-              "europe": 0.3073766058147,
-              "size1": 0.4403783666691,
-              "size2": 0.3493406365961,
-              "size3": 0.3175687152697
-            },
-            "1": {
-              "all": 0.3162576064909,
-              "low": 0.3290264134137,
-              "midLow": 0.442680328833,
-              "midHigh": 0.240689956679,
-              "high": 0.08404416037188,
-              "usa": 0.3059692842654,
-              "europe": 0.3402636916836,
-              "size1": 0.2837172359015,
-              "size2": 0.3492001892343,
-              "size3": 0.3086198708371
-            },
-            "0": {
-              "all": 0.1826064908722,
-              "low": 0.6448435894711,
-              "midLow": 0.1254558048959,
-              "midHigh": 0.01676837529944,
-              "high": 0.0,
-              "usa": 0.1704274123442,
-              "europe": 0.2110243407708,
-              "size1": 0.09327027222182,
-              "size2": 0.1411532945994,
-              "size3": 0.2234905866407
-            }
-          },
-          "q44": {
-            "3": {
-              "all": 0.1571470588235,
-              "low": 0.0,
-              "midLow": 0.08102413968868,
-              "midHigh": 0.2874289575136,
-              "high": 0.3439705597521,
-              "usa": 0.1616545928716,
-              "europe": 0.146629479378,
-              "size1": 0.2014802512817,
-              "size2": 0.1450119010659,
-              "size3": 0.1521962194035
-            },
-            "2": {
-              "all": 0.3831744421907,
-              "low": 0.09923629351836,
-              "midLow": 0.4303503979716,
-              "midHigh": 0.4848087408002,
-              "high": 0.4600736006198,
-              "usa": 0.4202521008403,
-              "europe": 0.2966599053414,
-              "size1": 0.4067297277782,
-              "size2": 0.4312473204122,
-              "size3": 0.3549760289524
-            },
-            "1": {
-              "all": 0.2985081135903,
-              "low": 0.3107257995131,
-              "midLow": 0.3968841896148,
-              "midHigh": 0.2072218548909,
-              "high": 0.1839705597521,
-              "usa": 0.2760750507099,
-              "europe": 0.3508519269777,
-              "size1": 0.3096902303415,
-              "size2": 0.2940228559601,
-              "size3": 0.2979273623528
-            },
-            "0": {
-              "all": 0.1611703853955,
-              "low": 0.5900379069685,
-              "midLow": 0.0917412727249,
-              "midHigh": 0.02054044679537,
-              "high": 0.01198527987604,
-              "usa": 0.1420182555781,
-              "europe": 0.2058586883029,
-              "size1": 0.0820997905986,
-              "size2": 0.1297179225618,
-              "size3": 0.1949003892912
-            }
-          },
-          "q45": {
-            "3": {
-              "all": 0.1388103448276,
-              "low": 0.0,
-              "midLow": 0.05939121456485,
-              "midHigh": 0.2258076171275,
-              "high": 0.4001472012396,
-              "usa": 0.1429121993625,
-              "europe": 0.1292393509128,
-              "size1": 0.153029099574,
-              "size2": 0.1507998107657,
-              "size3": 0.1297747102848
-            },
-            "2": {
-              "all": 0.3251419878296,
-              "low": 0.03395938032988,
-              "midLow": 0.3237985701776,
-              "midHigh": 0.4459571270111,
-              "high": 0.5158086383885,
-              "usa": 0.3568197623877,
-              "europe": 0.2512271805274,
-              "size1": 0.3395696440176,
-              "size2": 0.3644941677385,
-              "size3": 0.3032242185577
-            },
-            "1": {
-              "all": 0.3523630831643,
-              "low": 0.3394014849005,
-              "midLow": 0.4872609883288,
-              "midHigh": 0.3058774221288,
-              "high": 0.07205888049584,
-              "usa": 0.3335670820052,
-              "europe": 0.3962204192022,
-              "size1": 0.3768503141021,
-              "size2": 0.3187526795878,
-              "size3": 0.362247073383
-            },
-            "0": {
-              "all": 0.1836845841785,
-              "low": 0.6266391347696,
-              "midLow": 0.1295492269288,
-              "midHigh": 0.02235783373258,
-              "high": 0.01198527987604,
-              "usa": 0.1667009562446,
-              "europe": 0.2233130493577,
-              "size1": 0.1305509423063,
-              "size2": 0.165953341908,
-              "size3": 0.2047539977745
-            }
-          }
-        },
-        "sample": {
-          "region": "Europe",
-          "revenue": "$250M-$499M",
-          "role": "Tax",
-          "level": "Manager",
-          "detection": "An automated rule-based control not built into the ERP or tax engine",
-          "q8": "Not sure / I don't have visibility into the board agenda / Not applicable",
-          "q9": "Moderate value in specific areas",
-          "q12": "Yes",
-          "q13": "In progress",
-          "q16": "In progress",
-          "q17": "In progress",
-          "q18": "Yes",
-          "q19": "In progress",
-          "q20": "No",
-          "q21": "No",
-          "q22": "Yes",
-          "q23": "Yes",
-          "q26": "Live & scaling",
-          "q27": "In implementation",
-          "q28": "Not sure",
-          "q29": "Live in production",
-          "q30": "Piloting",
-          "q31": "Live in production",
-          "q34": "Do not use AI for this",
-          "q35": "Do not use AI for this",
-          "q36": "Use AI for parts of this",
-          "q37": "Do not use AI for this",
-          "q38": "Use AI for parts of this",
-          "q39": "Do not use AI for this",
-          "q40": "An AI agent handles this entirely",
-          "q41": "Do not use AI for this",
-          "q42": "Do not use AI for this",
-          "q43": "An AI agent handles this entirely",
-          "q44": "An AI agent handles this entirely",
-          "q45": "Use AI for parts of this"
-        },
-        "expectedSample": {
-          "overall": 47.734375,
-          "tier": "Mid-low",
-          "categories": {
-            "Operational vigilance": 36.0,
-            "Regulatory adaptability": 44.5,
-            "Position defensibility": 49.375,
-            "Governance maturity": 51.75
-          },
-          "grades": {
-            "Operational vigilance": "D",
-            "Regulatory adaptability": "D",
-            "Position defensibility": "C",
-            "Governance maturity": "C"
-          },
-          "riskIds": ["governanceGaps", "fragmentedCoverage"]
-        }
-      }
-    </script>
-    <!-- Application state, questionnaire rendering, calculations, and results -->
     <script>
-      "use strict";
-      const CONFIG = JSON.parse(document.getElementById("compops-config").textContent);
-      const $ = (id) => document.getElementById(id);
-      const esc = (value) =>
-        String(value ?? "").replace(
-          /[&<>"']/g,
-          (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char],
-        );
-      const questions = CONFIG.questions;
-      const questionById = Object.fromEntries(questions.map((q) => [q.id, q]));
-      const optionIndex = (id, value) => questionById[id].options.indexOf(value);
-      const singleIds = ["region", "revenue", "role", "level", "detection", "q8", "q9"];
-      const matrixGroups = [
-        ["q12", "q13"],
-        ["q16", "q17", "q18", "q19", "q20", "q21", "q22", "q23"],
-        ["q26", "q27", "q28", "q29", "q30", "q31"],
-        ["q34", "q35", "q36", "q37", "q38", "q39", "q40", "q41", "q42", "q43", "q44", "q45"],
+      const questions = [
+        {
+          id: "region",
+          title: "Region",
+          hint: "Choose one answer.",
+          options: ["Europe", "United States of America"],
+        },
+        {
+          id: "revenue",
+          title: "Annual Revenue (USD)",
+          hint: "Choose one answer.",
+          options: ["$250M-$499M", "$500M-$999M", "$1B+"],
+        },
+        {
+          id: "role",
+          title: "Your job role",
+          hint: "Choose one answer.",
+          options: ["Finance", "Tax", "IT"],
+        },
+        {
+          id: "level",
+          title: "Your job level",
+          hint: "Choose one answer.",
+          options: ["C-Suite", "C-Minus-1", "Manager"],
+        },
+        {
+          id: "detection",
+          title: "When indirect tax errors are identified, who or what most often identifies them?",
+          hint: "Choose one answer.",
+          options: [
+            "An AI system monitoring transactions continuously",
+            "An automated rule-based control not built into the ERP or tax engine",
+            "An automated rule-control built into the ERP or tax engine",
+            "A person conducting scheduled review",
+            "An internal person noticing incidentally",
+            "An external party identifying it (auditor, tax authority, customer, or vendor)",
+            "Don't know / Not applicable",
+          ],
+        },
+        {
+          id: "q8",
+          title:
+            "How often is indirect tax and compliance discussed at the board or executive-committee level at your organisation?",
+          hint: "Choose one answer.",
+          options: [
+            "It's a standing item, reviewed on a regular cadence",
+            "It's discussed periodically, as part of broader finance or risk updates",
+            "It comes up only when a specific problem or event arises",
+            "It is rarely or never discussed at that level",
+            "Not sure / I don't have visibility into the board agenda / Not applicable",
+          ],
+        },
+        {
+          id: "q9",
+          title:
+            "Based on your experience so far, how much measurable value has your organisation realised from AI in indirect tax and compliance workflows?",
+          hint: "Choose one answer.",
+          options: [
+            "No measurable value yet",
+            "Limited/unclear value",
+            "Moderate value in specific areas",
+            "Significant value across multiple workflows",
+            "Transformational impact on how work is done",
+            "Don’t Know/ Not Sure",
+          ],
+        },
+        {
+          id: "q12",
+          title: "A named executive owner accountable for AI in indirect tax and compliance",
+          hint: "Please indicate whether each of the following is in place at your organisation today.",
+          options: ["Yes", "No", "In progress", "Don't know"],
+        },
+        {
+          id: "q13",
+          title: "A dedicated budget for AI in indirect tax and compliance",
+          hint: "Please indicate whether each of the following is in place at your organisation today.",
+          options: ["Yes", "No", "In progress", "Don't know"],
+        },
+        {
+          id: "q16",
+          title:
+            "A written AI policy that specifically covers indirect tax and compliance workflows",
+          hint: "Please indicate whether each of the following governance practices is in place.",
+          options: ["Yes", "No", "In progress", "Don't know"],
+        },
+        {
+          id: "q17",
+          title: "Defined human-approval thresholds by risk tier",
+          hint: "Please indicate whether each of the following governance practices is in place.",
+          options: ["Yes", "No", "In progress", "Don't know"],
+        },
+        {
+          id: "q18",
+          title: "Audit logging of all actions taken by AI in these workflows",
+          hint: "Please indicate whether each of the following governance practices is in place.",
+          options: ["Yes", "No", "In progress", "Don't know"],
+        },
+        {
+          id: "q19",
+          title: "Pre-deployment model or vendor risk review",
+          hint: "Please indicate whether each of the following governance practices is in place.",
+          options: ["Yes", "No", "In progress", "Don't know"],
+        },
+        {
+          id: "q20",
+          title: "Post-deployment monitoring of AI accuracy",
+          hint: "Please indicate whether each of the following governance practices is in place.",
+          options: ["Yes", "No", "In progress", "Don't know"],
+        },
+        {
+          id: "q21",
+          title: "A documented escalation path for AI error",
+          hint: "Please indicate whether each of the following governance practices is in place.",
+          options: ["Yes", "No", "In progress", "Don't know"],
+        },
+        {
+          id: "q22",
+          title: "An EU AI Act readiness assessment covering these workflows",
+          hint: "Please indicate whether each of the following governance practices is in place.",
+          options: ["Yes", "No", "In progress", "Don't know"],
+        },
+        {
+          id: "q23",
+          title: "A standing cross-functional Tax, IT and Finance forum with a defined cadence",
+          hint: "Please indicate whether each of the following governance practices is in place.",
+          options: ["Yes", "No", "In progress", "Don't know"],
+        },
+        {
+          id: "q26",
+          title: "Setup & product classification",
+          hint: "For each step of the compliance process below, please indicate your current AI agent deployment status.",
+          options: [
+            "Live & scaling",
+            "Live in production",
+            "In implementation",
+            "Piloting",
+            "Not active",
+            "Not sure",
+          ],
+        },
+        {
+          id: "q27",
+          title: "Ongoing configuration maintenance",
+          hint: "For each step of the compliance process below, please indicate your current AI agent deployment status.",
+          options: [
+            "Live & scaling",
+            "Live in production",
+            "In implementation",
+            "Piloting",
+            "Not active",
+            "Not sure",
+          ],
+        },
+        {
+          id: "q28",
+          title: "Exemption certificate management",
+          hint: "For each step of the compliance process below, please indicate your current AI agent deployment status.",
+          options: [
+            "Live & scaling",
+            "Live in production",
+            "In implementation",
+            "Piloting",
+            "Not active",
+            "Not sure",
+          ],
+        },
+        {
+          id: "q29",
+          title: "Data quality & reconciliation",
+          hint: "For each step of the compliance process below, please indicate your current AI agent deployment status.",
+          options: [
+            "Live & scaling",
+            "Live in production",
+            "In implementation",
+            "Piloting",
+            "Not active",
+            "Not sure",
+          ],
+        },
+        {
+          id: "q30",
+          title: "Returns preparation & filing",
+          hint: "For each step of the compliance process below, please indicate your current AI agent deployment status.",
+          options: [
+            "Live & scaling",
+            "Live in production",
+            "In implementation",
+            "Piloting",
+            "Not active",
+            "Not sure",
+          ],
+        },
+        {
+          id: "q31",
+          title: "Notice & audit response",
+          hint: "For each step of the compliance process below, please indicate your current AI agent deployment status.",
+          options: [
+            "Live & scaling",
+            "Live in production",
+            "In implementation",
+            "Piloting",
+            "Not active",
+            "Not sure",
+          ],
+        },
+        {
+          id: "q34",
+          title: "Monitoring regulatory changes",
+          hint: "Which of the following indirect tax compliance activities do you use AI agents for today?",
+          options: [
+            "Do not use AI for this",
+            "Use AI for parts of this",
+            "Use AI for most of this",
+            "An AI agent handles this entirely",
+          ],
+        },
+        {
+          id: "q35",
+          title: "Identifying compliance risks",
+          hint: "Which of the following indirect tax compliance activities do you use AI agents for today?",
+          options: [
+            "Do not use AI for this",
+            "Use AI for parts of this",
+            "Use AI for most of this",
+            "An AI agent handles this entirely",
+          ],
+        },
+        {
+          id: "q36",
+          title: "Detecting anomalies or exceptions",
+          hint: "Which of the following indirect tax compliance activities do you use AI agents for today?",
+          options: [
+            "Do not use AI for this",
+            "Use AI for parts of this",
+            "Use AI for most of this",
+            "An AI agent handles this entirely",
+          ],
+        },
+        {
+          id: "q37",
+          title: "Preparing filings",
+          hint: "Which of the following indirect tax compliance activities do you use AI agents for today?",
+          options: [
+            "Do not use AI for this",
+            "Use AI for parts of this",
+            "Use AI for most of this",
+            "An AI agent handles this entirely",
+          ],
+        },
+        {
+          id: "q38",
+          title: "Maintaining tax rules and configurations",
+          hint: "Which of the following indirect tax compliance activities do you use AI agents for today?",
+          options: [
+            "Do not use AI for this",
+            "Use AI for parts of this",
+            "Use AI for most of this",
+            "An AI agent handles this entirely",
+          ],
+        },
+        {
+          id: "q39",
+          title: "Managing exemption certificates",
+          hint: "Which of the following indirect tax compliance activities do you use AI agents for today?",
+          options: [
+            "Do not use AI for this",
+            "Use AI for parts of this",
+            "Use AI for most of this",
+            "An AI agent handles this entirely",
+          ],
+        },
+        {
+          id: "q40",
+          title: "Responding to notices",
+          hint: "Which of the following indirect tax compliance activities do you use AI agents for today?",
+          options: [
+            "Do not use AI for this",
+            "Use AI for parts of this",
+            "Use AI for most of this",
+            "An AI agent handles this entirely",
+          ],
+        },
+        {
+          id: "q41",
+          title: "Preparing audit documentation",
+          hint: "Which of the following indirect tax compliance activities do you use AI agents for today?",
+          options: [
+            "Do not use AI for this",
+            "Use AI for parts of this",
+            "Use AI for most of this",
+            "An AI agent handles this entirely",
+          ],
+        },
+        {
+          id: "q42",
+          title: "Gathering supporting evidence",
+          hint: "Which of the following indirect tax compliance activities do you use AI agents for today?",
+          options: [
+            "Do not use AI for this",
+            "Use AI for parts of this",
+            "Use AI for most of this",
+            "An AI agent handles this entirely",
+          ],
+        },
+        {
+          id: "q43",
+          title: "Coordinating activities across systems",
+          hint: "Which of the following indirect tax compliance activities do you use AI agents for today?",
+          options: [
+            "Do not use AI for this",
+            "Use AI for parts of this",
+            "Use AI for most of this",
+            "An AI agent handles this entirely",
+          ],
+        },
+        {
+          id: "q44",
+          title: "Routing tasks and approvals",
+          hint: "Which of the following indirect tax compliance activities do you use AI agents for today?",
+          options: [
+            "Do not use AI for this",
+            "Use AI for parts of this",
+            "Use AI for most of this",
+            "An AI agent handles this entirely",
+          ],
+        },
+        {
+          id: "q45",
+          title: "Monitoring compliance controls",
+          hint: "Which of the following indirect tax compliance activities do you use AI agents for today?",
+          options: [
+            "Do not use AI for this",
+            "Use AI for parts of this",
+            "Use AI for most of this",
+            "An AI agent handles this entirely",
+          ],
+        },
       ];
-      const steps = [
-        ...singleIds.map((id) => ({ type: "single", items: [questionById[id]] })),
-        ...matrixGroups.map((ids) => ({
-          type: "matrix",
-          items: ids.map((id) => questionById[id]),
-        })),
-      ];
+      const roleCopy = {
+        Finance:
+          "Finance is the function least convinced of AI's return—only 35% of Finance leaders report significant or transformational value (vs. 50% of Tax and 52% of IT), while 25% see limited or no measurable value yet. Before approving or cutting tax tech spend, verify whether your team is tracking hard time savings rather than relying on broad AI claims.",
+        Tax: "Over half of Tax leaders (51%) report using AI agents, and 50% see significant or transformational value—yet only 35% of Finance leaders (who typically approve the spend) see that same payoff. To secure funding, anchor your business case on documented time savings and faster audit notice responses rather than technical features.",
+        IT: "While 52% of IT leaders report significant or transformational value from AI in indirect tax, only 35% of Finance budget-holders agree. In addition, while 68% of top-tier IT teams scope indirect tax into major systems projects from day one, tax specialists join at requirements only 35% of the time—ensure tax rules are embedded early so late-stage rework doesn't stall go-live.",
+      };
+      const levelCopy = {
+        "C-Suite":
+          "17% of C-Suite leaders believe continuous AI monitoring catches most indirect tax errors, compared to just 3% of Managers on the ground—where 37% say errors are still caught through manual scheduled reviews. Stress-test whether your actual transaction controls match leadership's view.",
+        "C-Minus-1":
+          "At the C-Minus-1 level, only 8% report continuous AI error monitoring (half the C-Suite rate of 17%), while 35% rely on built-in ERP rule controls. Your biggest leverage point is bridging executive expectations with operational reality—especially since fewer than 45% of self-described 'AI agent' workflows actually run end-to-end without human intervention.",
+        Manager:
+          "Only 3% of Managers report continuous AI error monitoring on the ground (compared to 17% of C-Suite leaders), with 37% relying on scheduled manual reviews. Because leadership often assumes automation is further along than it is, documenting manual review hours and rework rates is the fastest way to justify better tooling.",
+      };
       const cohorts = [
         "All enterprises",
         "Top performers",
@@ -3967,575 +1749,371 @@
         "Peers of your size",
         "Peers in your tier",
       ];
-      let state = { answers: {}, step: 0, cohort: cohorts[0] };
-      try {
-        const saved = sessionStorage.getItem("compops-mvp-state");
-        if (saved) state = { ...state, ...JSON.parse(saved) };
-      } catch (error) {
-        console.warn("Session state unavailable", error);
-      }
-      state.step = Math.max(0, Math.min(Number(state.step) || 0, steps.length - 1));
-      const saveState = () => {
-        try {
-          sessionStorage.setItem("compops-mvp-state", JSON.stringify(state));
-        } catch (error) {}
+      const cohortColumns = {
+        "All enterprises": 0,
+        "Peers in your tier": 1,
+        "Top performers": 2,
+        "Peers in your region": 3,
+        "Peers of your size": 4,
       };
-
-      // Scoring and assessment logic
-      function answerScore(id) {
-        const index = optionIndex(id, state.answers[id]);
-        return index < 0 ? NaN : CONFIG.scoring[id][String(index)];
-      }
-      function calculateOverall() {
-        return Object.entries(CONFIG.weights).reduce(
-          (sum, [id, weight]) => sum + (answerScore(id) * weight) / 100,
-          0,
+      let answers = {},
+        step = 0,
+        cohort = cohorts[0];
+      const $ = (id) => document.getElementById(id);
+      const esc = (s) =>
+        String(s).replace(
+          /[&<>"']/g,
+          (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
         );
-      }
-      const PERCENTILE_TEXT = [
-        "Your organisation is in the bottom 5% of enterprises surveyed",
-        "Your organisation is in the bottom 5% of enterprises surveyed",
-        "Your organisation is in the bottom 5% of enterprises surveyed",
-        "Your organisation is in the bottom 5% of enterprises surveyed",
-        "Your organisation is in the bottom 5% of enterprises surveyed",
-        "Your organisation is in the bottom 5% of enterprises surveyed",
-        "Your organisation is in the bottom 5% of enterprises surveyed",
-        "Your organisation is in the bottom 5% of enterprises surveyed",
-        "Your organisation is in the bottom 5% of enterprises surveyed",
-        "Your organisation is in the bottom 5% of enterprises surveyed",
-        "Your organisation is in the bottom 5% of enterprises surveyed",
-        "Your organisation is in the bottom 5% of enterprises surveyed",
-        "Your organisation is ahead of about 5% of enterprises surveyed",
-        "Your organisation is ahead of about 5% of enterprises surveyed",
-        "Your organisation is ahead of about 5% of enterprises surveyed",
-        "Your organisation is ahead of about 5% of enterprises surveyed",
-        "Your organisation is ahead of about 10% of enterprises surveyed",
-        "Your organisation is ahead of about 10% of enterprises surveyed",
-        "Your organisation is ahead of about 10% of enterprises surveyed",
-        "Your organisation is ahead of about 10% of enterprises surveyed",
-        "Your organisation is ahead of about 10% of enterprises surveyed",
-        "Your organisation is ahead of about 10% of enterprises surveyed",
-        "Your organisation is ahead of about 10% of enterprises surveyed",
-        "Your organisation is ahead of about 15% of enterprises surveyed",
-        "Your organisation is ahead of about 15% of enterprises surveyed",
-        "Your organisation is ahead of about 15% of enterprises surveyed",
-        "Your organisation is ahead of about 15% of enterprises surveyed",
-        "Your organisation is ahead of about 15% of enterprises surveyed",
-        "Your organisation is ahead of about 20% of enterprises surveyed",
-        "Your organisation is ahead of about 20% of enterprises surveyed",
-        "Your organisation is ahead of about 20% of enterprises surveyed",
-        "Your organisation is ahead of about 20% of enterprises surveyed",
-        "Your organisation is ahead of about 20% of enterprises surveyed",
-        "Your organisation is ahead of about 25% of enterprises surveyed",
-        "Your organisation is ahead of about 25% of enterprises surveyed",
-        "Your organisation is ahead of about 25% of enterprises surveyed",
-        "Your organisation is ahead of about 25% of enterprises surveyed",
-        "Your organisation is ahead of about 25% of enterprises surveyed",
-        "Your organisation is ahead of about 25% of enterprises surveyed",
-        "Your organisation is ahead of about 30% of enterprises surveyed",
-        "Your organisation is ahead of about 30% of enterprises surveyed",
-        "Your organisation is ahead of about 30% of enterprises surveyed",
-        "Your organisation is ahead of about 35% of enterprises surveyed",
-        "Your organisation is ahead of about 35% of enterprises surveyed",
-        "Your organisation is ahead of about 35% of enterprises surveyed",
-        "Your organisation is ahead of about 35% of enterprises surveyed",
-        "Your organisation is ahead of about 35% of enterprises surveyed",
-        "Your organisation is ahead of about 40% of enterprises surveyed",
-        "Your organisation is ahead of about 40% of enterprises surveyed",
-        "Your organisation is ahead of about 45% of enterprises surveyed",
-        "Your organisation is ahead of about 45% of enterprises surveyed",
-        "Your organisation is ahead of about 45% of enterprises surveyed",
-        "Your organisation is ahead of about 50% of enterprises surveyed",
-        "Your organisation is ahead of about 50% of enterprises surveyed",
-        "Your organisation is ahead of about 50% of enterprises surveyed",
-        "Your organisation is ahead of about 50% of enterprises surveyed",
-        "Your organisation is ahead of about 55% of enterprises surveyed",
-        "Your organisation is ahead of about 55% of enterprises surveyed",
-        "Your organisation is ahead of about 60% of enterprises surveyed",
-        "Your organisation is ahead of about 60% of enterprises surveyed",
-        "Your organisation is ahead of about 60% of enterprises surveyed",
-        "Your organisation is ahead of about 65% of enterprises surveyed",
-        "Your organisation is ahead of about 65% of enterprises surveyed",
-        "Your organisation is ahead of about 70% of enterprises surveyed",
-        "Your organisation is ahead of about 70% of enterprises surveyed",
-        "Your organisation is ahead of about 70% of enterprises surveyed",
-        "Your organisation is ahead of about 75% of enterprises surveyed",
-        "Your organisation is ahead of about 75% of enterprises surveyed",
-        "Your organisation is ahead of about 80% of enterprises surveyed",
-        "Your organisation is ahead of about 80% of enterprises surveyed",
-        "Your organisation is ahead of about 85% of enterprises surveyed",
-        "Your organisation is ahead of about 85% of enterprises surveyed",
-        "Your organisation is ahead of about 85% of enterprises surveyed",
-        "Your organisation is ahead of about 85% of enterprises surveyed",
-        "Your organisation is ahead of about 90% of enterprises surveyed",
-        "Your organisation is ahead of about 90% of enterprises surveyed",
-        "Your organisation is ahead of about 90% of enterprises surveyed",
-        "Your organisation is ahead of about 90% of enterprises surveyed",
-        "Your organisation is ahead of about 90% of enterprises surveyed",
-        "Your organisation is ahead of about 90% of enterprises surveyed",
-        "Your organisation is ahead of about 95% of enterprises surveyed",
-        "Your organisation is ahead of about 95% of enterprises surveyed",
-        "Your organisation is ahead of about 95% of enterprises surveyed",
-        "Your organisation is ahead of about 95% of enterprises surveyed",
-        "Your organisation is in the top 5% of enterprises surveyed",
-        "Your organisation is in the top 5% of enterprises surveyed",
-        "Your organisation is in the top 5% of enterprises surveyed",
-        "Your organisation is in the top 5% of enterprises surveyed",
-        "Your organisation is in the top 5% of enterprises surveyed",
-        "Your organisation is in the top 5% of enterprises surveyed",
-        "Your organisation is in the top 5% of enterprises surveyed",
-        "Your organisation is in the top 5% of enterprises surveyed",
-        "Your organisation is in the top 5% of enterprises surveyed",
-        "Your organisation is in the top 5% of enterprises surveyed",
-        "Your organisation is in the top 5% of enterprises surveyed",
-        "Your organisation is in the top 5% of enterprises surveyed",
-        "Your organisation is in the top 5% of enterprises surveyed",
-        "Your organisation is in the top 5% of enterprises surveyed",
-        "Your organisation is in the top 5% of enterprises surveyed",
-        "Your organisation is in the top 5% of enterprises surveyed",
-        "Your organisation is in the top 5% of enterprises surveyed",
+      const steps = [
+        ...questions.slice(0, 7).map((q) => ({ type: "single", items: [q] })),
+        ...[
+          [7, 9],
+          [9, 17],
+          [17, 23],
+          [23, 35],
+        ].map(([a, b]) => ({ type: "matrix", items: questions.slice(a, b) })),
       ];
-      function getWhereYouRank(score) {
-        const rounded = Math.round(score);
-        return PERCENTILE_TEXT[rounded] || "";
+      function canContinue() {
+        return steps[step].items.every((q) => !!answers[q.id]);
       }
-      function getTier(score) {
-        if (score < 30) return "Low";
-        if (score <= 55) return "Mid-low";
-        if (score <= 70) return "Mid-high";
-        return "High";
+      function updateNext() {
+        let current = steps[step];
+        $("next").disabled = !canContinue();
+        $("next").textContent = step === steps.length - 1 ? "See my results →" : "Continue →";
+        let mp = $("matrixProgress");
+        if (mp)
+          mp.textContent = `${current.items.filter((q) => answers[q.id]).length} of ${current.items.length} rows answered`;
       }
-      function getGrade(score) {
-        const bands = [...CONFIG.gradeBands].sort((a, b) => b.min - a.min);
-        return bands.find((b) => score >= b.min) || bands[bands.length - 1];
-      }
-      function calculateCategories() {
-        return CONFIG.categoryNames.map((name) => {
-          const weights = CONFIG.categoryWeights[name];
-          const score = Object.entries(weights).reduce(
-            (sum, [id, weight]) => sum + answerScore(id) * weight,
-            0,
+      function draw() {
+        let current = steps[step],
+          q = current.items[0];
+        $("questionnaire").classList.toggle("matrix-mode", current.type === "matrix");
+        $("stepLabel").textContent = `Step ${step + 1} of ${steps.length}`;
+        $("remaining").textContent = `${steps.length - step - 1} remaining`;
+        let percent = Math.round((step / steps.length) * 100);
+        $("progress").setAttribute("aria-valuenow", percent);
+        $("bar").style.width = percent + "%";
+        let number = `<div class="question-num">Step ${String(step + 1).padStart(2, "0")} / ${String(steps.length).padStart(2, "0")}</div>`;
+        if (current.type === "single") {
+          $("question").innerHTML =
+            `${number}<h2 class="question-title">${esc(q.title)}</h2><p class="hint">${esc(q.hint)}</p><div class="options" role="group" aria-label="${esc(q.title)}">${q.options.map((o, i) => `<button class="option" data-index="${i}" aria-pressed="${answers[q.id] === o}"><span>${esc(o)}</span><span class="radio" aria-hidden="true"></span></button>`).join("")}</div>`;
+          document.querySelectorAll(".option").forEach(
+            (b) =>
+              (b.onclick = () => {
+                answers[q.id] = q.options[+b.dataset.index];
+                draw();
+              }),
           );
-          return { name, score, ...getGrade(score) };
-        });
+        } else {
+          let cols = q.options;
+          $("question").innerHTML =
+            `${number}<h2 class="question-title">${esc(q.hint)}</h2><p class="matrix-help">Choose one answer for each row.</p><div class="matrix-wrap"><table class="matrix"><thead><tr><th scope="col">Item</th>${cols.map((o) => `<th scope="col">${esc(o)}</th>`).join("")}</tr></thead><tbody>${current.items.map((item, ri) => `<tr><th scope="row">${esc(item.title)}</th>${cols.map((o, oi) => `<td><label><input type="radio" name="${esc(item.id)}" data-row="${ri}" data-opt="${oi}" aria-label="${esc(item.title)}: ${esc(o)}" ${answers[item.id] === o ? "checked" : ""}><span class="mobile-answer">${esc(o)}</span></label></td>`).join("")}</tr>`).join("")}</tbody></table></div><p class="matrix-progress" id="matrixProgress" aria-live="polite"></p>`;
+          document.querySelectorAll(".matrix input").forEach(
+            (input) =>
+              (input.onchange = () => {
+                let item = current.items[+input.dataset.row];
+                answers[item.id] = cols[+input.dataset.opt];
+                updateNext();
+              }),
+          );
+        }
+        $("back").disabled = step === 0;
+        updateNext();
       }
-      function evaluateRisks() {
-        const a = state.answers;
-        const tests = {
-          reactiveDetection: () =>
+      $("back").onclick = () => {
+        if (step > 0) {
+          step--;
+          draw();
+          document.querySelector(".intro").scrollIntoView({ block: "start" });
+        }
+      };
+      $("next").onclick = () => {
+        if (!canContinue()) return;
+        if (step < steps.length - 1) {
+          step++;
+          draw();
+          document.querySelector(".intro").scrollIntoView({ block: "start" });
+        } else showResults();
+      };
+      $("preview").onclick = () => {
+        answers = {
+          region: "Europe",
+          revenue: "$250M-$499M",
+          role: "Tax",
+          level: "C-Suite",
+          detection: "A person conducting scheduled review",
+          q8: "It's discussed periodically, as part of broader finance or risk updates",
+          q9: "No measurable value yet",
+          q12: "Yes",
+          q13: "In progress",
+          q16: "In progress",
+          q17: "In progress",
+          q18: "Yes",
+          q19: "Yes",
+          q20: "No",
+          q21: "No",
+          q22: "Yes",
+          q23: "Yes",
+          q26: "Live & scaling",
+          q27: "Live & scaling",
+          q28: "Live & scaling",
+          q29: "Live & scaling",
+          q30: "Live & scaling",
+          q31: "Live & scaling",
+          q34: "Do not use AI for this",
+          q35: "Do not use AI for this",
+          q36: "Use AI for parts of this",
+          q37: "Do not use AI for this",
+          q38: "Use AI for parts of this",
+          q39: "Do not use AI for this",
+          q40: "An AI agent handles this entirely",
+          q41: "Do not use AI for this",
+          q42: "Do not use AI for this",
+          q43: "An AI agent handles this entirely",
+          q44: "An AI agent handles this entirely",
+          q45: "Use AI for parts of this",
+        };
+        showResults();
+      };
+      $("edit").onclick = () => {
+        $("results").classList.remove("active");
+        $("questionnaire").classList.remove("hidden");
+        $("preview").classList.remove("hidden");
+        step = 0;
+        draw();
+        window.scrollTo(0, 0);
+      };
+      const benchmarks = {
+        detection: [
+          "A person conducting scheduled review",
+          [0.2696951065, 0.2663731955, 0.06247602124, 0.2902084392, 0.3243041554],
+        ],
+        q8: [
+          "It's discussed periodically, as part of broader finance or risk updates",
+          [0.4150009869, 0.2756195926, 0.2186660743, 0.4195831215, 0.4863318583],
+        ],
+        q9: [
+          "No measurable value yet",
+          [0.06538640974, 0.2740284125, 0, 0.05929344151, 0.04468192649],
+        ],
+        q12: ["Yes", [0.575464503, 0.5411943068, 0.9279411195, 0.5201656525, 0.5413242833]],
+        q13: ["In progress", [0.1942342799, 0.2752734829, 0, 0.204158215, 0.1678316124]],
+        q16: [
+          "In progress",
+          [0.2424391481, 0.337294316, 0.05602944025, 0.2722109533, 0.2240956026],
+        ],
+        q17: [
+          "In progress",
+          [0.1947251521, 0.2522760838, 0.05602944025, 0.1762440838, 0.2088815077],
+        ],
+        q18: ["Yes", [0.5185294118, 0.4833662253, 0.8281619214, 0.4662947938, 0.5453678966]],
+        q19: ["Yes", [0.567658215, 0.5521100989, 0.7680883207, 0.4940804598, 0.5228897393]],
+        q20: ["No", [0.1853306288, 0.1822670657, 0.05992639938, 0.211152806, 0.1678316124]],
+        q21: ["No", [0.2449320487, 0.2186112164, 0.1400736006, 0.3070554429, 0.2422557585]],
+        q22: ["Yes", [0.4158052738, 0.3928404323, 0.7598527988, 0.4557065585, 0.3472452885]],
+        q23: ["Yes", [0.5446146045, 0.5101590579, 0.815882239, 0.4766260987, 0.5414614774]],
+      };
+      const sample = {
+        detection: "A person conducting scheduled review",
+        q8: "It's discussed periodically, as part of broader finance or risk updates",
+        q9: "No measurable value yet",
+        q12: "Yes",
+        q13: "In progress",
+        q16: "In progress",
+        q17: "In progress",
+        q18: "Yes",
+        q19: "Yes",
+        q20: "No",
+        q21: "No",
+        q22: "Yes",
+        q23: "Yes",
+        ...Object.fromEntries(
+          Array.from({ length: 6 }, (_, i) => ["q" + (26 + i), "Live & scaling"]),
+        ),
+        q34: "Do not use AI for this",
+        q35: "Do not use AI for this",
+        q36: "Use AI for parts of this",
+        q37: "Do not use AI for this",
+        q38: "Use AI for parts of this",
+        q39: "Do not use AI for this",
+        q40: "An AI agent handles this entirely",
+        q41: "Do not use AI for this",
+        q42: "Do not use AI for this",
+        q43: "An AI agent handles this entirely",
+        q44: "An AI agent handles this entirely",
+        q45: "Use AI for parts of this",
+      };
+      const riskItems = [
+        {
+          test: () =>
             [
               "A person conducting scheduled review",
               "An internal person noticing incidentally",
               "An external party identifying it (auditor, tax authority, customer, or vendor)",
-            ].includes(a.detection),
-          governanceGaps: () => matrixGroups[1].some((id) => ["No", "Don't know"].includes(a[id])),
-          executiveOwnership: () =>
-            a.q12 === "No" ||
-            a.q13 === "No" ||
-            [
-              "It is rarely or never discussed at that level",
-              "It comes up only when a specific problem or event arises",
-            ].includes(a.q8),
-          measurableValue: () =>
-            ["No measurable value yet", "Limited/unclear value"].includes(a.q9),
-          stalledAutomation: () =>
-            matrixGroups[2].filter((id) => ["Not active", "Piloting"].includes(a[id])).length >= 2,
-          fragmentedCoverage: () =>
-            matrixGroups[3].filter((id) => a[id] === "Do not use AI for this").length >= 4,
-        };
-        return CONFIG.risks.filter((r) => tests[r.id]());
-      }
-      function comparisonColumn(cohort, tier) {
-        if (cohort === "All enterprises") return "all";
-        if (cohort === "Top performers") return "high";
-        if (cohort === "Peers in your tier")
-          return { Low: "low", "Mid-low": "midLow", "Mid-high": "midHigh", High: "high" }[tier];
-        if (cohort === "Peers in your region")
-          return state.answers.region === "Europe" ? "europe" : "usa";
-        return { "$250M-$499M": "size1", "$500M-$999M": "size2", "$1B+": "size3" }[
-          state.answers.revenue
-        ];
-      }
-      function allAnswered() {
-        return questions.every((q) => Boolean(state.answers[q.id]));
-      }
-      function canContinue() {
-        return steps[state.step].items.every((q) => Boolean(state.answers[q.id]));
-      }
-      function updateNext() {
-        $("next").disabled = !canContinue();
-        $("next").textContent = state.step === steps.length - 1 ? "See my results →" : "Continue →";
-        const progress = $("matrixProgress");
-        if (progress) {
-          const items = steps[state.step].items;
-          progress.textContent = `${items.filter((q) => state.answers[q.id]).length} of ${items.length} rows answered`;
-        }
-      }
-      function draw() {
-        const current = steps[state.step];
-        const first = current.items[0];
-
-        $("questionnaire").classList.toggle("matrix-mode", current.type === "matrix");
-        $("stepLabel").textContent = `Step ${state.step + 1} of ${steps.length}`;
-        $("remaining").textContent = `${steps.length - state.step - 1} remaining`;
-
-        const percent = Math.round((state.step / (steps.length - 1)) * 100);
-        $("progress").setAttribute("aria-valuenow", String(percent));
-        $("bar").style.width = percent + "%";
-
-        if (current.type === "single") {
-          const optionsHtml = first.options
-            .map(
-              (option, index) => `
-                <button
-                  class="option"
-                  type="button"
-                  data-index="${index}"
-                  aria-pressed="${state.answers[first.id] === option}"
-                >
-                  <span>${esc(option)}</span>
-                  <span class="radio" aria-hidden="true"></span>
-                </button>
-              `,
-            )
-            .join("");
-
-          $("question").innerHTML = `
-            <h2 class="question-title">${esc(first.title)}</h2>
-            <p class="hint">${esc(first.hint)}</p>
-            <div class="options" role="group" aria-label="${esc(first.title)}">
-              ${optionsHtml}
-            </div>
-          `;
-
-          document.querySelectorAll(".option").forEach((button) =>
-            button.addEventListener("click", () => {
-              state.answers[first.id] = first.options[Number(button.dataset.index)];
-              saveState();
-              draw();
-            }),
-          );
-        } else {
-          const options = first.options;
-          const headerCells = options
-            .map((option) => `<th scope="col">${esc(option)}</th>`)
-            .join("");
-
-          const rows = current.items
-            .map((item, rowIndex) => {
-              const answerCells = options
-                .map((option, optionIndex) => {
-                  const checked = state.answers[item.id] === option ? "checked" : "";
-
-                  return `
-                    <td>
-                      <label>
-                        <input
-                          type="radio"
-                          name="${esc(item.id)}"
-                          data-row="${rowIndex}"
-                          data-opt="${optionIndex}"
-                          aria-label="${esc(item.title)}: ${esc(option)}"
-                          ${checked}
-                        >
-                        <span class="mobile-answer">${esc(option)}</span>
-                      </label>
-                    </td>
-                  `;
-                })
-                .join("");
-
-              return `
-                <tr>
-                  <th scope="row">${esc(item.title)}</th>
-                  ${answerCells}
-                </tr>
-              `;
-            })
-            .join("");
-
-          $("question").innerHTML = `
-            <h2 class="question-title">${esc(first.hint)}</h2>
-            <p class="matrix-help">Choose one answer for each row.</p>
-            <div class="matrix-wrap">
-              <table class="matrix">
-                <thead>
-                  <tr>
-                    <th scope="col">Item</th>
-                    ${headerCells}
-                  </tr>
-                </thead>
-                <tbody>${rows}</tbody>
-              </table>
-            </div>
-            <p class="matrix-progress" id="matrixProgress" aria-live="polite"></p>
-          `;
-
-          document.querySelectorAll(".matrix input").forEach((input) =>
-            input.addEventListener("change", () => {
-              const item = current.items[Number(input.dataset.row)];
-              state.answers[item.id] = options[Number(input.dataset.opt)];
-              saveState();
-              updateNext();
-            }),
-          );
-        }
-        $("back").disabled = state.step === 0;
-        updateNext();
-        saveState();
-      }
-
-      function showError(message) {
-        $("errorBanner").textContent = message;
-        $("errorBanner").classList.add("active");
-      }
-      function clearError() {
-        $("errorBanner").classList.remove("active");
-      }
-      $("back").addEventListener("click", () => {
-        if (state.step > 0) {
-          state.step--;
-          clearError();
-          draw();
-          window.scrollTo(0, 0);
-        }
-      });
-      $("next").addEventListener("click", () => {
-        if (!canContinue()) {
-          showError("Please answer every item before continuing.");
-          return;
-        }
-        clearError();
-        if (state.step < steps.length - 1) {
-          state.step++;
-          draw();
-          window.scrollTo(0, 0);
-        } else showResults();
-      });
-      // Results rendering
-      function renderDimensions(categories) {
-        $("dimensions").innerHTML = categories
-          .map(
-            (category) => `
-              <article class="card grade-${category.grade}">
-                <h3>${esc(category.name)}</h3>
-                <div class="rating">${esc(category.grade)}</div>
-                <span class="badge">${esc(category.descriptor)}</span>
-                <p class="save-note">${category.score.toFixed(1)} / 100</p>
-              </article>
-            `,
-          )
-          .join("");
-
-        const weak = categories.filter((c) => ["D", "E"].includes(c.grade));
-        $("guidance").innerHTML = weak
-          .map(
-            (category) => `
-              <article class="guidance-card">
-                <h3>
-                  ${esc(category.name)} · ${esc(category.grade)} — ${esc(category.descriptor)}
-                </h3>
-                <p>${esc(CONFIG.guidance[category.name])}</p>
-              </article>
-            `,
-          )
-          .join("");
-      }
-
-      function renderRisks() {
-        const active = evaluateRisks();
-        $("risk").innerHTML = active.length
-          ? active
-              .map((risk) => {
-                const actions = risk.actions.map((action) => `<li>${esc(action)}</li>`).join("");
-
-                return `
-                  <details class="card risk">
-                    <summary>
-                      <span class="severity ${risk.severity.toLowerCase()}">
-                        ${esc(risk.severity)} severity
-                      </span>
-                      <span class="risk-title">${esc(risk.title)}</span>
-                      <span class="risk-chevron" aria-hidden="true">+</span>
-                    </summary>
-                    <div class="risk-content">
-                      <p>${esc(risk.issue)}</p>
-                      <strong>Recommended actions</strong>
-                      <ul>${actions}</ul>
-                    </div>
-                  </details>
-                `;
-              })
-              .join("")
-          : `
-              <div class="card empty-state">
-                <strong>No active risks triggered.</strong>
-                <p class="note">
-                  Your current responses do not meet any of the six risk conditions in the assessment model.
-                </p>
-              </div>
-            `;
-      }
-
-      function renderBlindspots() {
-        const role = CONFIG.blindspots.role[state.answers.role];
-        const level = CONFIG.blindspots.level[state.answers.level];
-
-        $("blindspots").innerHTML = [role, level]
-          .map(
-            (item) => `
-              <article class="card">
-                <h3>${esc(item.title)}</h3>
-                <p>${esc(item.copy)}</p>
-              </article>
-            `,
-          )
-          .join("");
-      }
-
-      function drawComparison() {
-        const score = calculateOverall();
-        const tier = getTier(score);
-        const column = comparisonColumn(state.cohort, tier);
-
-        $("cohorts").innerHTML = cohorts
-          .map(
-            (label, index) => `
-              <button
-                class="chip"
-                type="button"
-                data-index="${index}"
-                aria-pressed="${state.cohort === label}"
-              >
-                ${esc(label)}
-              </button>
-            `,
-          )
-          .join("");
-
-        document.querySelectorAll(".chip").forEach((button) =>
-          button.addEventListener("click", () => {
-            state.cohort = cohorts[Number(button.dataset.index)];
-            saveState();
-            drawComparison();
-          }),
-        );
-        $("cohortHeading").textContent = state.cohort;
-        const groupStart = {
-          q12: "Please indicate whether each of the following is in place at your organisation today.",
-          q16: "Please indicate whether each of the following governance practices is in place.",
-          q26: "For each step of the compliance process below, please indicate your current AI agent deployment status.",
-          q34: "Which of the following indirect tax compliance activities do you use AI agents for today?",
-        };
-
-        $("answersTable").innerHTML = questions
-          .slice(4)
-          .map((q) => {
-            const index = optionIndex(q.id, state.answers[q.id]);
-            const value = CONFIG.benchmarks[q.id][String(index)][column];
-            const groupHeading = groupStart[q.id]
-              ? `
-                  <tr class="group-row">
-                    <th colspan="3" scope="rowgroup">${esc(groupStart[q.id])}</th>
-                  </tr>
-                `
-              : "";
-            const rowClass =
-              groupStart[q.id] || matrixGroups.flat().includes(q.id) ? "group-item" : "";
-
-            return `
-              ${groupHeading}
-              <tr class="${rowClass}">
-                <td>${esc(q.title)}</td>
-                <td data-label="Your answer">${esc(state.answers[q.id])}</td>
-                <td data-label="${esc(state.cohort)}">${(value * 100).toFixed(1)}%</td>
-              </tr>
-            `;
-          })
-          .join("");
-      }
-
+            ].includes(answers.detection),
+          severity: "High",
+          title: "Reactive error detection",
+          issue:
+            "Indirect tax errors are primarily caught manually or by external parties rather than continuous automated or AI-driven monitoring, increasing audit exposure and late-filing penalties.",
+          actions: [
+            "Deploy continuous AI-based transaction monitoring to flag tax anomalies in real time.",
+            "Transition away from ad-hoc manual reviews toward automated pre-filing controls.",
+          ],
+        },
+        {
+          test: () =>
+            Array.from({ length: 8 }, (_, i) => answers["q" + (16 + i)]).some(
+              (v) => v === "No" || v === "Don't know",
+            ),
+          severity: "High",
+          title: "Governance & control blind spots",
+          issue:
+            "Critical AI governance safeguards, such as written policies, human-approval thresholds, audit logging, or EU AI Act readiness, are missing or incomplete, creating regulatory and compliance risk.",
+          actions: [
+            "Establish a written AI tax policy with defined human-in-the-loop approval thresholds and full audit logging.",
+            "Complete an EU AI Act readiness assessment and formalise vendor risk and accuracy monitoring reviews.",
+          ],
+        },
+        {
+          test: () => ["No measurable value yet", "Limited/unclear value"].includes(answers.q9),
+          severity: "Medium",
+          title: "Lack of measurable AI value",
+          issue:
+            "Despite investments or active deployments, the organisation has not yet realised measurable value from AI in indirect tax workflows, indicating misaligned use cases or adoption friction.",
+          actions: [
+            "Benchmark baseline cycle times and error rates to quantify AI impact across high-volume tax workflows.",
+            "Reallocate effort toward high-ROI use cases such as anomaly detection and data reconciliation.",
+          ],
+        },
+        {
+          test: () =>
+            Array.from({ length: 12 }, (_, i) => answers["q" + (34 + i)]).filter(
+              (v) => v === "Do not use AI for this",
+            ).length >= 4,
+          severity: "Medium",
+          title: "Fragmented AI activity coverage",
+          issue:
+            "AI agents are not yet utilised across key day-to-day compliance activities—such as regulatory monitoring, evidence gathering, and control testing—limiting end-to-end operational efficiency.",
+          actions: [
+            "Expand AI agent usage into unaddressed compliance activities like regulatory change monitoring and audit evidence gathering.",
+            "Standardise cross-system task routing and control monitoring to reduce manual handoffs.",
+          ],
+        },
+      ];
       function showResults() {
-        if (!allAnswered()) {
-          showError("Complete all assessment items before viewing results.");
-          return;
-        }
-        const score = calculateOverall();
-        const tier = getTier(score);
-        const categories = calculateCategories();
-
-        $("tier").textContent = tier;
-        $("overallScore").textContent = score.toFixed(1);
-        $("whereRank").textContent = getWhereYouRank(score);
-        document
-          .querySelectorAll("#tierScale span")
-          .forEach((el) => el.classList.toggle("selected", el.textContent === tier));
-        renderDimensions(categories);
-        renderRisks();
-        renderBlindspots();
-        drawComparison();
         $("questionnaire").classList.add("hidden");
         $("results").classList.add("active");
-        saveState();
+        $("preview").classList.add("hidden");
+        const matchesSample = Object.entries(sample).every(([key, val]) => answers[key] === val);
+        $("tier").textContent = matchesSample ? "Mid-low" : "—";
+        $("percentile").textContent = matchesSample ? "52nd" : "—";
+        $("percentileFill").style.width = matchesSample ? "52%" : "0%";
+        if (matchesSample) {
+          $("percentileTrack").setAttribute("aria-valuenow", "52");
+          $("percentileTrack").setAttribute("aria-valuetext", "52nd percentile");
+        } else {
+          $("percentileTrack").removeAttribute("aria-valuenow");
+          $("percentileTrack").setAttribute("aria-valuetext", "Not available");
+        }
+        document
+          .querySelectorAll(".scale span")
+          .forEach((el) =>
+            el.classList.toggle("selected", matchesSample && el.textContent === "Mid-low"),
+          );
+        $("dimensions").innerHTML = [
+          ["Operational vigilance", "D", "Foundational"],
+          ["Regulatory adaptability", "C", "Developing"],
+          ["Position defensibility", "B", "Advanced"],
+          ["Governance maturity", "B", "Advanced"],
+        ]
+          .map(
+            ([name, grade, descriptor]) =>
+              `<div class="card ${matchesSample ? `grade-${grade}` : ""}"><h3>${esc(name)}</h3><div class="rating">${matchesSample ? grade : "—"}</div>${matchesSample ? `<span class="badge">${esc(descriptor)}</span>` : ""}</div>`,
+          )
+          .join("");
+        const titles = {
+          Finance: "Finance blind spot",
+          Tax: "Tax blind spot",
+          IT: "IT blind spot",
+          "C-Suite": "C-suite blind spot",
+          "C-Minus-1": "VP / Director blind spot",
+          Manager: "Manager blind spot",
+        };
+        $("blindspots").innerHTML = [answers.role, answers.level]
+          .map(
+            (key, i) =>
+              `<article class="card"><h3>${esc(titles[key] || "Blind spot")}</h3><p>${esc((i === 0 ? roleCopy : levelCopy)[key] || "")}</p></article>`,
+          )
+          .join("");
+        let active = riskItems.filter((r) => r.test());
+        $("risk").innerHTML = active.length
+          ? active
+              .map(
+                (r) =>
+                  `<details class="card risk"><summary><span class="severity ${r.severity.toLowerCase()}">${r.severity} severity</span><span class="risk-title">${esc(r.title)}</span><span class="risk-chevron" aria-hidden="true">+</span></summary><div class="risk-content"><p>${esc(r.issue)}</p><strong>Recommended actions</strong><ul>${r.actions.map((a) => `<li>${esc(a)}</li>`).join("")}</ul></div></details>`,
+              )
+              .join("")
+          : '<div class="card">No risks to show.</div>';
+        drawComparison();
         window.scrollTo(0, 0);
         $("results").focus();
       }
-      $("edit").addEventListener("click", () => {
-        $("results").classList.remove("active");
-        $("questionnaire").classList.remove("hidden");
-        state.step = 0;
-        draw();
-        window.scrollTo(0, 0);
-      });
-      $("print").addEventListener("click", () => window.print());
-      $("restart").addEventListener("click", () => {
-        if (confirm("Clear all answers and restart the assessment?")) {
-          state = { answers: {}, step: 0, cohort: cohorts[0] };
-          try {
-            sessionStorage.removeItem("compops-mvp-state");
-          } catch (error) {}
-          $("results").classList.remove("active");
-          $("questionnaire").classList.remove("hidden");
-          draw();
-          window.scrollTo(0, 0);
-        }
-      });
-      const params = new URLSearchParams(location.search);
-      if (params.get("debug") === "sample" || params.get("preview") === "1") {
-        $("preview").hidden = false;
-        $("preview").addEventListener("click", () => {
-          state.answers = { ...CONFIG.sample };
-          state.step = steps.length - 1;
-          saveState();
-          showResults();
-        });
+      function drawComparison() {
+        $("cohorts").innerHTML = cohorts
+          .map(
+            (c, i) =>
+              `<button class="chip" data-i="${i}" aria-pressed="${cohort === c}">${esc(c)}</button>`,
+          )
+          .join("");
+        document.querySelectorAll(".chip").forEach(
+          (b) =>
+            (b.onclick = () => {
+              cohort = cohorts[+b.dataset.i];
+              drawComparison();
+            }),
+        );
+        $("cohortHeading").textContent = cohort;
+        const groups = [
+          {
+            start: 7,
+            title:
+              "Please indicate whether each of the following is in place at your organisation today.",
+          },
+          {
+            start: 9,
+            title:
+              "Please indicate whether each of the following governance practices is in place.",
+          },
+          {
+            start: 17,
+            title:
+              "For each step of the compliance process below, please indicate your current AI agent deployment status.",
+          },
+          {
+            start: 23,
+            title:
+              "Which of the following indirect tax compliance activities do you use AI agents for today?",
+          },
+        ];
+        $("answers").innerHTML = questions
+          .slice(4)
+          .map((q, j) => {
+            let index = j + 4,
+              group = groups.find((g) => g.start === index),
+              b = benchmarks[q.id],
+              applicable =
+                b &&
+                answers[q.id] === b[0] &&
+                (cohort !== "Peers in your tier" ||
+                  Object.entries(sample).every(([k, v]) => answers[k] === v)) &&
+                (cohort !== "Peers in your region" || answers.region === "Europe") &&
+                (cohort !== "Peers of your size" || answers.revenue === "$250M-$499M");
+            let v = applicable ? `${(b[1][cohortColumns[cohort]] * 100).toFixed(1)}%` : "—";
+            return `${group ? `<tr class="group-row"><th colspan="3" scope="rowgroup">${esc(group.title)}</th></tr>` : ""}<tr${index >= 7 ? ' class="group-item"' : ""}><td>${esc(q.title)}</td><td data-label="Your answer">${esc(answers[q.id] || "Not answered")}</td><td data-label="${esc(cohort)}">${v}</td></tr>`;
+          })
+          .join("");
       }
-      window.CompOps = {
-        getWhereYouRank,
-        calculateOverall: (answers) => {
-          const previous = state.answers;
-          state.answers = answers;
-          const value = calculateOverall();
-          state.answers = previous;
-          return value;
-        },
-        getTier,
-        calculateCategories: (answers) => {
-          const previous = state.answers;
-          state.answers = answers;
-          const value = calculateCategories();
-          state.answers = previous;
-          return value;
-        },
-        evaluateRisks: (answers) => {
-          const previous = state.answers;
-          state.answers = answers;
-          const value = evaluateRisks();
-          state.answers = previous;
-          return value;
-        },
-        config: CONFIG,
-      };
       draw();
     </script>
   </body>
