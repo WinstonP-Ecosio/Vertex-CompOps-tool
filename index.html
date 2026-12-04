@@ -9,7 +9,7 @@
 
     @font-face {
     font-family: "Kyoto";
-    src: url("http://ecosio.com/app/uploads/vertex-fonts/PPKyoto-Medium.woff2")
+    src: url("https://ecosio.com/app/uploads/vertex-fonts/PPKyoto-Medium.woff2")
       format("woff2");
     font-weight: 500;
     font-style: normal;
@@ -18,7 +18,7 @@
 
   @font-face {
     font-family: "Sharp Sans";
-    src: url("http://ecosio.com/app/uploads/vertex-fonts/SharpSans-Medium.woff2")
+    src: url("https://ecosio.com/app/uploads/vertex-fonts/SharpSans-Medium.woff2")
       format("woff2");
     font-weight: 400 500;
     font-style: normal;
@@ -27,7 +27,7 @@
 
   @font-face {
     font-family: "Sharp Sans";
-    src: url("http://ecosio.com/app/uploads/vertex-fonts/SharpSans-SemiBold.woff2")
+    src: url("https://ecosio.com/app/uploads/vertex-fonts/SharpSans-SemiBold.woff2")
       format("woff2");
     font-weight: 600;
     font-style: normal;
@@ -36,7 +36,7 @@
 
   @font-face {
     font-family: "Sharp Sans";
-    src: url("http://ecosio.com/app/uploads/vertex-fonts/SharpSans-Bold.woff2")
+    src: url("https://ecosio.com/app/uploads/vertex-fonts/SharpSans-Bold.woff2")
       format("woff2");
     font-weight: 700;
     font-style: normal;
@@ -411,8 +411,8 @@
         font-weight: 400;
       }
       .rank-sub {
-        font-size: 14px;
-        color: #e9dbe5;
+        font-size: 36px;
+        line-height: 1.1;
       }
       .scale {
         display: grid;
@@ -450,7 +450,7 @@
         display: inline-block;
         background: #f4eff2;
         color: var(--ink);
-        font-size: 12px;
+        font-size: 16px;
         font-weight: bold;
         padding: 6px 9px;
         margin-top: 10px;
@@ -1233,8 +1233,9 @@
         letter-spacing: -0.015em;
       }
       #dimensions .rating {
-        font-size: 44px;
-        line-height: 1;
+        /*font-size: 44px;*/
+        /*line-height: 1;*/
+        display: none;
       }
       #dimensions .badge {
         margin-top: 12px;
@@ -1256,6 +1257,15 @@
       }
   
 
+        .overall-score {
+          text-align: right;
+          display: flex;
+          align-items: center;
+        }
+        .overall-score .rank-big {
+          font-size: 36px;
+          line-height: 1.1;
+        }
       .result-actions {
         display: flex;
         flex-wrap: wrap;
@@ -1272,18 +1282,23 @@
       }
       /* V10 dynamic result details */
       .where-rank {
-        margin-top: 22px;
+        margin-bottom: 22px;
         padding-top: 18px;
-        border-top: 1px solid rgba(255, 255, 255, 0.2);
+        padding-bottom: 10px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
       }
       .where-rank-label {
-        display: block;
-        color: var(--mint);
+        display: inline-block;
+        padding: 7px 10px;
+        border-radius: 3px;
+        background: var(--mint);
+        color: var(--ink);
         font-size: 11px;
         font-weight: 700;
-        letter-spacing: 0.12em;
+        letter-spacing: 0.08em;
         text-transform: uppercase;
-      }
+        white-space: nowrap;
+    }
       .where-rank p {
         margin: 7px 0 0;
         color: #ffffff;
@@ -1411,34 +1426,23 @@
             <span class="heading-text">Your tier ranking</span>
           </h2>
           <div class="card rank-card">
+            <div class="where-rank">
+              <span class="where-rank-label">Where you rank</span>
+              <p id="rankText">Complete the assessment to see your position.</p>
+            </div>
             <div class="rank-inner">
               <div>
-                <div class="rank-big" id="tier">—</div>
-                <div class="rank-sub" id="scoreValue">Score — / 100</div>
+                <div class="rank-big" id="tier">— </div>
               </div>
-              <div class="percentile-panel">
-                <div class="rank-big" id="percentile">—</div>
-                <div class="rank-sub">Percentile</div>
-                <div
-                  class="percentile-track"
-                  id="percentileTrack"
-                  role="progressbar"
-                  aria-label="Percentile"
-                  aria-valuemin="0"
-                  aria-valuemax="100"
-                >
-                  <span id="percentileFill"></span>
-                </div>
-                <div class="percentile-ends" aria-hidden="true"><span>0</span><span>100</span></div>
+              <div class="overall-score">
+                  <div class="rank-big" id="scoreDisplay">—</div>
+                  <div class="rank-sub"> &nbsp;/ 100</div>
               </div>
             </div>
             <div class="scale" aria-label="Tier scale">
               <span>Low</span><span>Mid-low</span><span>Mid-high</span><span>High</span>
             </div>
-            <div class="where-rank">
-              <span class="where-rank-label">Where you rank</span>
-              <p id="rankText">Complete the assessment to see your position.</p>
-            </div>
+            
           </div>
         </section>
         <section class="section">
@@ -5074,16 +5078,8 @@
       $("preview").classList.add("hidden");
 
       $("tier").textContent = result.tier;
-      $("scoreValue").textContent = `Score ${result.score.toFixed(1)} / 100`;
-      const percentileValue = result.percentile.lower * 100;
-      $("percentile").textContent = ordinal(Math.round(percentileValue));
+      $("scoreDisplay").textContent = result.score.toFixed(1);
       $("rankText").textContent = result.percentile.text;
-      $("percentileFill").style.width = `${percentileValue}%`;
-      $("percentileTrack").setAttribute("aria-valuenow", percentileValue.toFixed(1));
-      $("percentileTrack").setAttribute(
-        "aria-valuetext",
-        `${percentileValue.toFixed(1)}th percentile`,
-      );
       document.querySelectorAll(".scale span").forEach((element) => {
         element.classList.toggle("selected", element.textContent === result.tier);
       });
