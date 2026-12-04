@@ -1254,7 +1254,95 @@
           font-size: 40px;
         }
       }
-    </style>
+  
+
+      .result-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      @media print {
+        header, #questionnaire, .result-actions, .cohorts { display: none !important; }
+        main { max-width: none; }
+        .results, .results.active { display: block !important; padding: 0; }
+        .section, .card, .rank-card, .table-wrap, .risk { break-inside: avoid; }
+        .rank-card, .scale span { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+        .recommendation:not([open]) > :not(summary),
+        .risk:not([open]) > :not(summary) { display: block !important; }
+      }
+      /* V10 dynamic result details */
+      .where-rank {
+        margin-top: 22px;
+        padding-top: 18px;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+      }
+      .where-rank-label {
+        display: block;
+        color: var(--mint);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+      .where-rank p {
+        margin: 7px 0 0;
+        color: #ffffff;
+        font-size: 14px;
+        line-height: 1.5;
+      }
+      .recommendation {
+        width: 100%;
+        margin-top: 20px;
+        border-top: 1px solid var(--line);
+      }
+      .recommendation summary {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        min-height: 48px;
+        padding: 14px 34px 0;
+        color: var(--ink);
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 1.35;
+        list-style: none;
+        text-align: center;
+      }
+      .recommendation summary::-webkit-details-marker {
+        display: none;
+      }
+      .recommendation summary:focus-visible {
+        outline: 3px solid var(--teal);
+        outline-offset: 2px;
+      }
+      .recommendation-toggle {
+        position: absolute;
+        right: 4px;
+        top: 14px;
+        font-size: 19px;
+        font-weight: 400;
+        line-height: 1;
+      }
+      .recommendation[open] .recommendation-toggle {
+        transform: rotate(45deg);
+      }
+      .recommendation p {
+        margin: 13px 0 0;
+        color: #40353e;
+        font-size: 13px;
+        line-height: 1.6;
+        text-align: left;
+      }
+      .empty-state {
+        border-left: 5px solid var(--teal);
+      }
+      [hidden] {
+        display: none !important;
+      }
+  </style>
   </head>
   <body>
     <header>
@@ -1269,7 +1357,7 @@
       </div>
       <div class="header-actions">
         <div class="header-label">The CompOps™ Index</div>
-        <button class="header-shortcut" id="preview">View results →</button>
+        <button class="header-shortcut" id="preview" hidden>Load sample →</button>
       </div>
     </header>
     <main>
@@ -1303,7 +1391,7 @@
               ><button class="btn" id="next" disabled>Continue →</button>
             </div>
             <p class="privacy">
-              Your answers stay in this browser session; no data is sent or saved.
+              Your answers stay in this browser session; no data is sent to a server.
             </p>
           </div>
         </section>
@@ -1311,7 +1399,11 @@
       <section class="results" id="results" tabindex="-1">
         <div class="results-head">
           <div><h1>Your CompOps snapshot</h1></div>
-          <button class="btn secondary" id="edit">← Edit answers</button>
+          <div class="result-actions">
+            <button class="btn secondary" id="edit" type="button">← Edit answers</button>
+            <button class="btn secondary" id="printResults" type="button">Print results</button>
+            <button class="btn secondary" id="startOver" type="button">Start over</button>
+          </div>
         </div>
         <section class="section">
           <h2>
@@ -1320,7 +1412,10 @@
           </h2>
           <div class="card rank-card">
             <div class="rank-inner">
-              <div><div class="rank-big" id="tier">—</div></div>
+              <div>
+                <div class="rank-big" id="tier">—</div>
+                <div class="rank-sub" id="scoreValue">Score — / 100</div>
+              </div>
               <div class="percentile-panel">
                 <div class="rank-big" id="percentile">—</div>
                 <div class="rank-sub">Percentile</div>
@@ -1337,8 +1432,12 @@
                 <div class="percentile-ends" aria-hidden="true"><span>0</span><span>100</span></div>
               </div>
             </div>
-            <div class="scale">
+            <div class="scale" aria-label="Tier scale">
               <span>Low</span><span>Mid-low</span><span>Mid-high</span><span>High</span>
+            </div>
+            <div class="where-rank">
+              <span class="where-rank-label">Where you rank</span>
+              <p id="rankText">Complete the assessment to see your position.</p>
             </div>
           </div>
         </section>
@@ -1390,737 +1489,3783 @@
       </section>
     </main>
     <script>
-      const questions = [
-        {
-          id: "region",
-          title: "Region",
-          hint: "Choose one answer.",
-          options: ["Europe", "United States of America"],
-        },
-        {
-          id: "revenue",
-          title: "Annual Revenue (USD)",
-          hint: "Choose one answer.",
-          options: ["$250M-$499M", "$500M-$999M", "$1B+"],
-        },
-        {
-          id: "role",
-          title: "Your job role",
-          hint: "Choose one answer.",
-          options: ["Finance", "Tax", "IT"],
-        },
-        {
-          id: "level",
-          title: "Your job level",
-          hint: "Choose one answer.",
-          options: ["C-Suite", "C-Minus-1", "Manager"],
-        },
-        {
-          id: "detection",
-          title: "When indirect tax errors are identified, who or what most often identifies them?",
-          hint: "Choose one answer.",
-          options: [
-            "An AI system monitoring transactions continuously",
-            "An automated rule-based control not built into the ERP or tax engine",
-            "An automated rule-control built into the ERP or tax engine",
-            "A person conducting scheduled review",
-            "An internal person noticing incidentally",
-            "An external party identifying it (auditor, tax authority, customer, or vendor)",
-            "Don't know / Not applicable",
+    "use strict";
+
+    const CONFIG = {
+  "profileQuestions": [
+    {
+      "id": "region",
+      "title": "Region",
+      "hint": "Choose one answer.",
+      "options": [
+        "Europe",
+        "United States of America"
+      ]
+    },
+    {
+      "id": "revenue",
+      "title": "Annual Revenue (USD)",
+      "hint": "Choose one answer.",
+      "options": [
+        "$250M-$499M",
+        "$500M-$999M",
+        "$1B+"
+      ]
+    },
+    {
+      "id": "role",
+      "title": "Your job role",
+      "hint": "Choose one answer.",
+      "options": [
+        "Finance",
+        "Tax",
+        "IT"
+      ]
+    },
+    {
+      "id": "level",
+      "title": "Your job level",
+      "hint": "Choose one answer.",
+      "options": [
+        "C-Suite",
+        "C-Minus-1",
+        "Manager"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "detection",
+      "sourceRow": 7,
+      "title": "When indirect tax errors are identified, who or what most often identifies them?",
+      "hint": "Choose one answer.",
+      "options": [
+        "An AI system monitoring transactions continuously",
+        "An automated rule-based control not built into the ERP or tax engine",
+        "An automated rule-control built into the ERP or tax engine",
+        "A person conducting scheduled review",
+        "An internal person noticing incidentally",
+        "An external party identifying it (auditor, tax authority, customer, or vendor)",
+        "Don't know / Not applicable"
+      ],
+      "scores": {
+        "An AI system monitoring transactions continuously": 100.0,
+        "An automated rule-based control not built into the ERP or tax engine": 85.0,
+        "An automated rule-control built into the ERP or tax engine": 70.0,
+        "A person conducting scheduled review": 55.0,
+        "An internal person noticing incidentally": 40.0,
+        "An external party identifying it (auditor, tax authority, customer, or vendor)": 0.0,
+        "Don't know / Not applicable": 15.0
+      },
+      "weight": 0.125
+    },
+    {
+      "id": "q8",
+      "sourceRow": 8,
+      "title": "How often is indirect tax and compliance discussed at the board or executive-committee level at your organisation?",
+      "hint": "Choose one answer.",
+      "options": [
+        "It's a standing item, reviewed on a regular cadence",
+        "It's discussed periodically, as part of broader finance or risk updates",
+        "It comes up only when a specific problem or event arises",
+        "It is rarely or never discussed at that level",
+        "Not sure / I don't have visibility into the board agenda / Not applicable"
+      ],
+      "scores": {
+        "It's a standing item, reviewed on a regular cadence": 100.0,
+        "It's discussed periodically, as part of broader finance or risk updates": 66.67,
+        "It comes up only when a specific problem or event arises": 33.33,
+        "It is rarely or never discussed at that level": 0.0,
+        "Not sure / I don't have visibility into the board agenda / Not applicable": 15.0
+      },
+      "weight": 0.125
+    },
+    {
+      "id": "q9",
+      "sourceRow": 9,
+      "title": "Based on your experience so far, how much measurable value has your organisation realised from AI in indirect tax and compliance workflows?",
+      "hint": "Choose one answer.",
+      "options": [
+        "No measurable value yet",
+        "Limited/unclear value",
+        "Moderate value in specific areas",
+        "Significant value across multiple workflows",
+        "Transformational impact on how work is done",
+        "Don’t Know / Not Sure"
+      ],
+      "scores": {
+        "No measurable value yet": 0.0,
+        "Limited/unclear value": 25.0,
+        "Moderate value in specific areas": 50.0,
+        "Significant value across multiple workflows": 75.0,
+        "Transformational impact on how work is done": 100.0,
+        "Don’t Know / Not Sure": 15.0
+      },
+      "weight": 0.125
+    },
+    {
+      "id": "q12",
+      "sourceRow": 12,
+      "title": "A named executive owner accountable for AI in indirect tax and compliance",
+      "hint": "Please indicate whether each of the following is in place at your organisation today.",
+      "options": [
+        "Yes",
+        "No",
+        "In progress",
+        "Don't know"
+      ],
+      "scores": {
+        "Yes": 100.0,
+        "No": 0.0,
+        "In progress": 25.0,
+        "Don't know": 15.0
+      },
+      "weight": 0.0625
+    },
+    {
+      "id": "q13",
+      "sourceRow": 13,
+      "title": "A dedicated budget for AI in indirect tax and compliance",
+      "hint": "Please indicate whether each of the following is in place at your organisation today.",
+      "options": [
+        "Yes",
+        "No",
+        "In progress",
+        "Don't know"
+      ],
+      "scores": {
+        "Yes": 100.0,
+        "No": 0.0,
+        "In progress": 25.0,
+        "Don't know": 15.0
+      },
+      "weight": 0.0625
+    },
+    {
+      "id": "q16",
+      "sourceRow": 16,
+      "title": "A written AI policy that specifically covers indirect tax and compliance workflows",
+      "hint": "Please indicate whether each of the following governance practices is in place.",
+      "options": [
+        "Yes",
+        "No",
+        "In progress",
+        "Don't know"
+      ],
+      "scores": {
+        "Yes": 100.0,
+        "No": 0.0,
+        "In progress": 25.0,
+        "Don't know": 15.0
+      },
+      "weight": 0.015625
+    },
+    {
+      "id": "q17",
+      "sourceRow": 17,
+      "title": "Defined human-approval thresholds by risk tier",
+      "hint": "Please indicate whether each of the following governance practices is in place.",
+      "options": [
+        "Yes",
+        "No",
+        "In progress",
+        "Don't know"
+      ],
+      "scores": {
+        "Yes": 100.0,
+        "No": 0.0,
+        "In progress": 25.0,
+        "Don't know": 15.0
+      },
+      "weight": 0.015625
+    },
+    {
+      "id": "q18",
+      "sourceRow": 18,
+      "title": "Audit logging of all actions taken by AI in these workflows",
+      "hint": "Please indicate whether each of the following governance practices is in place.",
+      "options": [
+        "Yes",
+        "No",
+        "In progress",
+        "Don't know"
+      ],
+      "scores": {
+        "Yes": 100.0,
+        "No": 0.0,
+        "In progress": 25.0,
+        "Don't know": 15.0
+      },
+      "weight": 0.015625
+    },
+    {
+      "id": "q19",
+      "sourceRow": 19,
+      "title": "Pre-deployment model or vendor risk review",
+      "hint": "Please indicate whether each of the following governance practices is in place.",
+      "options": [
+        "Yes",
+        "No",
+        "In progress",
+        "Don't know"
+      ],
+      "scores": {
+        "Yes": 100.0,
+        "No": 0.0,
+        "In progress": 25.0,
+        "Don't know": 15.0
+      },
+      "weight": 0.015625
+    },
+    {
+      "id": "q20",
+      "sourceRow": 20,
+      "title": "Post-deployment monitoring of AI accuracy",
+      "hint": "Please indicate whether each of the following governance practices is in place.",
+      "options": [
+        "Yes",
+        "No",
+        "In progress",
+        "Don't know"
+      ],
+      "scores": {
+        "Yes": 100.0,
+        "No": 0.0,
+        "In progress": 25.0,
+        "Don't know": 15.0
+      },
+      "weight": 0.015625
+    },
+    {
+      "id": "q21",
+      "sourceRow": 21,
+      "title": "A documented escalation path for AI error",
+      "hint": "Please indicate whether each of the following governance practices is in place.",
+      "options": [
+        "Yes",
+        "No",
+        "In progress",
+        "Don't know"
+      ],
+      "scores": {
+        "Yes": 100.0,
+        "No": 0.0,
+        "In progress": 25.0,
+        "Don't know": 15.0
+      },
+      "weight": 0.015625
+    },
+    {
+      "id": "q22",
+      "sourceRow": 22,
+      "title": "An EU AI Act readiness assessment covering these workflows",
+      "hint": "Please indicate whether each of the following governance practices is in place.",
+      "options": [
+        "Yes",
+        "No",
+        "In progress",
+        "Don't know"
+      ],
+      "scores": {
+        "Yes": 100.0,
+        "No": 0.0,
+        "In progress": 25.0,
+        "Don't know": 15.0
+      },
+      "weight": 0.015625
+    },
+    {
+      "id": "q23",
+      "sourceRow": 23,
+      "title": "A standing cross-functional Tax, IT and Finance forum with a defined cadence",
+      "hint": "Please indicate whether each of the following governance practices is in place.",
+      "options": [
+        "Yes",
+        "No",
+        "In progress",
+        "Don't know"
+      ],
+      "scores": {
+        "Yes": 100.0,
+        "No": 0.0,
+        "In progress": 25.0,
+        "Don't know": 15.0
+      },
+      "weight": 0.015625
+    },
+    {
+      "id": "q26",
+      "sourceRow": 26,
+      "title": "Setup & product classification",
+      "hint": "For each step of the compliance process below, please indicate your current AI agent deployment status.",
+      "options": [
+        "Live & scaling",
+        "Live in production",
+        "In implementation",
+        "Piloting",
+        "Not active",
+        "Not sure"
+      ],
+      "scores": {
+        "Live & scaling": 100.0,
+        "Live in production": 75.0,
+        "In implementation": 30.0,
+        "Piloting": 15.0,
+        "Not active": 0.0,
+        "Not sure": 15.0
+      },
+      "weight": 0.03125
+    },
+    {
+      "id": "q27",
+      "sourceRow": 27,
+      "title": "Ongoing configuration maintenance",
+      "hint": "For each step of the compliance process below, please indicate your current AI agent deployment status.",
+      "options": [
+        "Live & scaling",
+        "Live in production",
+        "In implementation",
+        "Piloting",
+        "Not active",
+        "Not sure"
+      ],
+      "scores": {
+        "Live & scaling": 100.0,
+        "Live in production": 75.0,
+        "In implementation": 30.0,
+        "Piloting": 15.0,
+        "Not active": 0.0,
+        "Not sure": 15.0
+      },
+      "weight": 0.03125
+    },
+    {
+      "id": "q28",
+      "sourceRow": 28,
+      "title": "Exemption certificate management",
+      "hint": "For each step of the compliance process below, please indicate your current AI agent deployment status.",
+      "options": [
+        "Live & scaling",
+        "Live in production",
+        "In implementation",
+        "Piloting",
+        "Not active",
+        "Not sure"
+      ],
+      "scores": {
+        "Live & scaling": 100.0,
+        "Live in production": 75.0,
+        "In implementation": 30.0,
+        "Piloting": 15.0,
+        "Not active": 0.0,
+        "Not sure": 15.0
+      },
+      "weight": 0.03125
+    },
+    {
+      "id": "q29",
+      "sourceRow": 29,
+      "title": "Data quality & reconciliation",
+      "hint": "For each step of the compliance process below, please indicate your current AI agent deployment status.",
+      "options": [
+        "Live & scaling",
+        "Live in production",
+        "In implementation",
+        "Piloting",
+        "Not active",
+        "Not sure"
+      ],
+      "scores": {
+        "Live & scaling": 100.0,
+        "Live in production": 75.0,
+        "In implementation": 30.0,
+        "Piloting": 15.0,
+        "Not active": 0.0,
+        "Not sure": 15.0
+      },
+      "weight": 0.03125
+    },
+    {
+      "id": "q30",
+      "sourceRow": 30,
+      "title": "Returns preparation & filing",
+      "hint": "For each step of the compliance process below, please indicate your current AI agent deployment status.",
+      "options": [
+        "Live & scaling",
+        "Live in production",
+        "In implementation",
+        "Piloting",
+        "Not active",
+        "Not sure"
+      ],
+      "scores": {
+        "Live & scaling": 100.0,
+        "Live in production": 75.0,
+        "In implementation": 30.0,
+        "Piloting": 15.0,
+        "Not active": 0.0,
+        "Not sure": 15.0
+      },
+      "weight": 0.03125
+    },
+    {
+      "id": "q31",
+      "sourceRow": 31,
+      "title": "Notice & audit response",
+      "hint": "For each step of the compliance process below, please indicate your current AI agent deployment status.",
+      "options": [
+        "Live & scaling",
+        "Live in production",
+        "In implementation",
+        "Piloting",
+        "Not active",
+        "Not sure"
+      ],
+      "scores": {
+        "Live & scaling": 100.0,
+        "Live in production": 75.0,
+        "In implementation": 30.0,
+        "Piloting": 15.0,
+        "Not active": 0.0,
+        "Not sure": 15.0
+      },
+      "weight": 0.03125
+    },
+    {
+      "id": "q34",
+      "sourceRow": 34,
+      "title": "Monitoring regulatory changes",
+      "hint": "Which of the following indirect tax compliance activities do you use AI agents for today?",
+      "options": [
+        "Do not use AI for this",
+        "Use AI for parts of this",
+        "Use AI for most of this",
+        "An AI agent handles this entirely"
+      ],
+      "scores": {
+        "Do not use AI for this": 0.0,
+        "Use AI for parts of this": 20.0,
+        "Use AI for most of this": 40.0,
+        "An AI agent handles this entirely": 100.0
+      },
+      "weight": 0.015625
+    },
+    {
+      "id": "q35",
+      "sourceRow": 35,
+      "title": "Identifying compliance risks",
+      "hint": "Which of the following indirect tax compliance activities do you use AI agents for today?",
+      "options": [
+        "Do not use AI for this",
+        "Use AI for parts of this",
+        "Use AI for most of this",
+        "An AI agent handles this entirely"
+      ],
+      "scores": {
+        "Do not use AI for this": 0.0,
+        "Use AI for parts of this": 20.0,
+        "Use AI for most of this": 40.0,
+        "An AI agent handles this entirely": 100.0
+      },
+      "weight": 0.015625
+    },
+    {
+      "id": "q36",
+      "sourceRow": 36,
+      "title": "Detecting anomalies or exceptions",
+      "hint": "Which of the following indirect tax compliance activities do you use AI agents for today?",
+      "options": [
+        "Do not use AI for this",
+        "Use AI for parts of this",
+        "Use AI for most of this",
+        "An AI agent handles this entirely"
+      ],
+      "scores": {
+        "Do not use AI for this": 0.0,
+        "Use AI for parts of this": 20.0,
+        "Use AI for most of this": 40.0,
+        "An AI agent handles this entirely": 100.0
+      },
+      "weight": 0.015625
+    },
+    {
+      "id": "q37",
+      "sourceRow": 37,
+      "title": "Preparing filings",
+      "hint": "Which of the following indirect tax compliance activities do you use AI agents for today?",
+      "options": [
+        "Do not use AI for this",
+        "Use AI for parts of this",
+        "Use AI for most of this",
+        "An AI agent handles this entirely"
+      ],
+      "scores": {
+        "Do not use AI for this": 0.0,
+        "Use AI for parts of this": 20.0,
+        "Use AI for most of this": 40.0,
+        "An AI agent handles this entirely": 100.0
+      },
+      "weight": 0.015625
+    },
+    {
+      "id": "q38",
+      "sourceRow": 38,
+      "title": "Maintaining tax rules and configurations",
+      "hint": "Which of the following indirect tax compliance activities do you use AI agents for today?",
+      "options": [
+        "Do not use AI for this",
+        "Use AI for parts of this",
+        "Use AI for most of this",
+        "An AI agent handles this entirely"
+      ],
+      "scores": {
+        "Do not use AI for this": 0.0,
+        "Use AI for parts of this": 20.0,
+        "Use AI for most of this": 40.0,
+        "An AI agent handles this entirely": 100.0
+      },
+      "weight": 0.015625
+    },
+    {
+      "id": "q39",
+      "sourceRow": 39,
+      "title": "Managing exemption certificates",
+      "hint": "Which of the following indirect tax compliance activities do you use AI agents for today?",
+      "options": [
+        "Do not use AI for this",
+        "Use AI for parts of this",
+        "Use AI for most of this",
+        "An AI agent handles this entirely"
+      ],
+      "scores": {
+        "Do not use AI for this": 0.0,
+        "Use AI for parts of this": 20.0,
+        "Use AI for most of this": 40.0,
+        "An AI agent handles this entirely": 100.0
+      },
+      "weight": 0.015625
+    },
+    {
+      "id": "q40",
+      "sourceRow": 40,
+      "title": "Responding to notices",
+      "hint": "Which of the following indirect tax compliance activities do you use AI agents for today?",
+      "options": [
+        "Do not use AI for this",
+        "Use AI for parts of this",
+        "Use AI for most of this",
+        "An AI agent handles this entirely"
+      ],
+      "scores": {
+        "Do not use AI for this": 0.0,
+        "Use AI for parts of this": 20.0,
+        "Use AI for most of this": 40.0,
+        "An AI agent handles this entirely": 100.0
+      },
+      "weight": 0.015625
+    },
+    {
+      "id": "q41",
+      "sourceRow": 41,
+      "title": "Preparing audit documentation",
+      "hint": "Which of the following indirect tax compliance activities do you use AI agents for today?",
+      "options": [
+        "Do not use AI for this",
+        "Use AI for parts of this",
+        "Use AI for most of this",
+        "An AI agent handles this entirely"
+      ],
+      "scores": {
+        "Do not use AI for this": 0.0,
+        "Use AI for parts of this": 20.0,
+        "Use AI for most of this": 40.0,
+        "An AI agent handles this entirely": 100.0
+      },
+      "weight": 0.015625
+    },
+    {
+      "id": "q42",
+      "sourceRow": 42,
+      "title": "Gathering supporting evidence",
+      "hint": "Which of the following indirect tax compliance activities do you use AI agents for today?",
+      "options": [
+        "Do not use AI for this",
+        "Use AI for parts of this",
+        "Use AI for most of this",
+        "An AI agent handles this entirely"
+      ],
+      "scores": {
+        "Do not use AI for this": 0.0,
+        "Use AI for parts of this": 20.0,
+        "Use AI for most of this": 40.0,
+        "An AI agent handles this entirely": 100.0
+      },
+      "weight": 0.015625
+    },
+    {
+      "id": "q43",
+      "sourceRow": 43,
+      "title": "Coordinating activities across systems",
+      "hint": "Which of the following indirect tax compliance activities do you use AI agents for today?",
+      "options": [
+        "Do not use AI for this",
+        "Use AI for parts of this",
+        "Use AI for most of this",
+        "An AI agent handles this entirely"
+      ],
+      "scores": {
+        "Do not use AI for this": 0.0,
+        "Use AI for parts of this": 20.0,
+        "Use AI for most of this": 40.0,
+        "An AI agent handles this entirely": 100.0
+      },
+      "weight": 0.015625
+    },
+    {
+      "id": "q44",
+      "sourceRow": 44,
+      "title": "Routing tasks and approvals",
+      "hint": "Which of the following indirect tax compliance activities do you use AI agents for today?",
+      "options": [
+        "Do not use AI for this",
+        "Use AI for parts of this",
+        "Use AI for most of this",
+        "An AI agent handles this entirely"
+      ],
+      "scores": {
+        "Do not use AI for this": 0.0,
+        "Use AI for parts of this": 20.0,
+        "Use AI for most of this": 40.0,
+        "An AI agent handles this entirely": 100.0
+      },
+      "weight": 0.015625
+    },
+    {
+      "id": "q45",
+      "sourceRow": 45,
+      "title": "Monitoring compliance controls",
+      "hint": "Which of the following indirect tax compliance activities do you use AI agents for today?",
+      "options": [
+        "Do not use AI for this",
+        "Use AI for parts of this",
+        "Use AI for most of this",
+        "An AI agent handles this entirely"
+      ],
+      "scores": {
+        "Do not use AI for this": 0.0,
+        "Use AI for parts of this": 20.0,
+        "Use AI for most of this": 40.0,
+        "An AI agent handles this entirely": 100.0
+      },
+      "weight": 0.015625
+    }
+  ],
+  "sample": {
+    "region": "Europe",
+    "revenue": "$250M-$499M",
+    "role": "Tax",
+    "level": "Manager",
+    "detection": "An automated rule-based control not built into the ERP or tax engine",
+    "q8": "Not sure / I don't have visibility into the board agenda / Not applicable",
+    "q9": "Moderate value in specific areas",
+    "q12": "Yes",
+    "q13": "In progress",
+    "q16": "In progress",
+    "q17": "In progress",
+    "q18": "Yes",
+    "q19": "In progress",
+    "q20": "No",
+    "q21": "No",
+    "q22": "Yes",
+    "q23": "Yes",
+    "q26": "Live & scaling",
+    "q27": "In implementation",
+    "q28": "Not sure",
+    "q29": "Live in production",
+    "q30": "Piloting",
+    "q31": "Live in production",
+    "q34": "Do not use AI for this",
+    "q35": "Do not use AI for this",
+    "q36": "Use AI for parts of this",
+    "q37": "Do not use AI for this",
+    "q38": "Use AI for parts of this",
+    "q39": "Do not use AI for this",
+    "q40": "An AI agent handles this entirely",
+    "q41": "Do not use AI for this",
+    "q42": "Do not use AI for this",
+    "q43": "An AI agent handles this entirely",
+    "q44": "An AI agent handles this entirely",
+    "q45": "Use AI for parts of this"
+  },
+  "tierThresholds": [
+    {
+      "name": "Low",
+      "min": 0,
+      "maxExclusive": 30
+    },
+    {
+      "name": "Mid-low",
+      "min": 30,
+      "maxInclusive": 55
+    },
+    {
+      "name": "Mid-high",
+      "minExclusive": 55,
+      "maxInclusive": 70
+    },
+    {
+      "name": "High",
+      "minExclusive": 70,
+      "maxInclusive": 100
+    }
+  ],
+  "categoryThresholds": [
+    {
+      "grade": "A",
+      "min": 75,
+      "descriptor": "Leading"
+    },
+    {
+      "grade": "B",
+      "min": 60,
+      "descriptor": "Advanced"
+    },
+    {
+      "grade": "C",
+      "min": 45,
+      "descriptor": "Developing"
+    },
+    {
+      "grade": "D",
+      "min": 25,
+      "descriptor": "Foundational"
+    },
+    {
+      "grade": "E",
+      "min": 0,
+      "descriptor": "Critical"
+    }
+  ],
+  "categoryWeights": {
+    "Operational vigilance": {
+      "detection": 0.2,
+      "q8": 0.0,
+      "q9": 0.0,
+      "q12": 0.0,
+      "q13": 0.0,
+      "q16": 0.0,
+      "q17": 0.05,
+      "q18": 0.05,
+      "q19": 0.05,
+      "q20": 0.15,
+      "q21": 0.1,
+      "q22": 0.0,
+      "q23": 0.0,
+      "q26": 0.0,
+      "q27": 0.0,
+      "q28": 0.0,
+      "q29": 0.1,
+      "q30": 0.0,
+      "q31": 0.0,
+      "q34": 0.0,
+      "q35": 0.1,
+      "q36": 0.1,
+      "q37": 0.0,
+      "q38": 0.0,
+      "q39": 0.0,
+      "q40": 0.0,
+      "q41": 0.0,
+      "q42": 0.0,
+      "q43": 0.0,
+      "q44": 0.0,
+      "q45": 0.1
+    },
+    "Regulatory adaptability": {
+      "detection": 0.0,
+      "q8": 0.05,
+      "q9": 0.0,
+      "q12": 0.0,
+      "q13": 0.05,
+      "q16": 0.0,
+      "q17": 0.0,
+      "q18": 0.0,
+      "q19": 0.0,
+      "q20": 0.0,
+      "q21": 0.0,
+      "q22": 0.1,
+      "q23": 0.05,
+      "q26": 0.15,
+      "q27": 0.15,
+      "q28": 0.0,
+      "q29": 0.0,
+      "q30": 0.0,
+      "q31": 0.0,
+      "q34": 0.25,
+      "q35": 0.0,
+      "q36": 0.0,
+      "q37": 0.0,
+      "q38": 0.15,
+      "q39": 0.0,
+      "q40": 0.0,
+      "q41": 0.0,
+      "q42": 0.0,
+      "q43": 0.05,
+      "q44": 0.0,
+      "q45": 0.0
+    },
+    "Position defensibility": {
+      "detection": 0.0,
+      "q8": 0.0,
+      "q9": 0.0,
+      "q12": 0.0,
+      "q13": 0.0,
+      "q16": 0.05,
+      "q17": 0.0,
+      "q18": 0.2,
+      "q19": 0.0,
+      "q20": 0.0,
+      "q21": 0.0,
+      "q22": 0.05,
+      "q23": 0.0,
+      "q26": 0.0,
+      "q27": 0.0,
+      "q28": 0.075,
+      "q29": 0.05,
+      "q30": 0.05,
+      "q31": 0.1,
+      "q34": 0.0,
+      "q35": 0.0,
+      "q36": 0.0,
+      "q37": 0.05,
+      "q38": 0.0,
+      "q39": 0.075,
+      "q40": 0.1,
+      "q41": 0.1,
+      "q42": 0.1,
+      "q43": 0.0,
+      "q44": 0.0,
+      "q45": 0.0
+    },
+    "Governance maturity": {
+      "detection": 0.0,
+      "q8": 0.2,
+      "q9": 0.0,
+      "q12": 0.15,
+      "q13": 0.15,
+      "q16": 0.075,
+      "q17": 0.075,
+      "q18": 0.05,
+      "q19": 0.05,
+      "q20": 0.0,
+      "q21": 0.05,
+      "q22": 0.0,
+      "q23": 0.1,
+      "q26": 0.0,
+      "q27": 0.0,
+      "q28": 0.0,
+      "q29": 0.0,
+      "q30": 0.0,
+      "q31": 0.0,
+      "q34": 0.0,
+      "q35": 0.0,
+      "q36": 0.0,
+      "q37": 0.0,
+      "q38": 0.0,
+      "q39": 0.0,
+      "q40": 0.0,
+      "q41": 0.0,
+      "q42": 0.0,
+      "q43": 0.05,
+      "q44": 0.05,
+      "q45": 0.0
+    }
+  },
+  "recommendations": {
+    "Operational vigilance": "Implement automated reconciliation and exception-monitoring controls alongside post-deployment accuracy tracking and clear escalation paths to catch discrepancies before regulators or customers do.",
+    "Regulatory adaptability": "Implement continuous regulatory monitoring and AI-assisted configuration maintenance so taxability changes and product classifications update proactively without manual lag.",
+    "Position defensibility": "Mandate automated audit logging of all AI tax actions and deploy standardized workflows for exemption certificates, evidence gathering, and audit documentation to substantiate positions before inquiries arrive.",
+    "Governance maturity": "Appoint a named executive owner with dedicated AI budget, institute a regular Tax, IT, and Finance forum, and formalize board reporting alongside written AI policies and risk-tiered approval thresholds."
+  },
+  "benchmarks": {
+    "detection": {
+      "An AI system monitoring transactions continuously": [
+        0.09971171157903,
+        0.01298494183216,
+        0.05872340053122,
+        0.1201169734824,
+        0.4373321486986,
+        0.1042910829684,
+        0.08742924927978,
+        0.1081013851431,
+        0.07840305097845,
+        0.1085240457904
+      ],
+      "An automated rule-based control not built into the ERP or tax engine": [
+        0.07596749667714,
+        0.03895482549648,
+        0.1105942790631,
+        0.06714332675871,
+        0.03123801062133,
+        0.06128421632578,
+        0.115349940688,
+        0.08101385143097,
+        0.0915103483665,
+        0.06677929786745
+      ],
+      "An automated rule-control built into the ERP or tax engine": [
+        0.3267581727742,
+        0.1212459500747,
+        0.3476057743219,
+        0.4665584593469,
+        0.3127637663308,
+        0.337746821303,
+        0.2972852058973,
+        0.2974653714226,
+        0.3203464026202,
+        0.3372754253608
+      ],
+      "A person conducting scheduled review": [
+        0.2696951064605,
+        0.4242810857997,
+        0.2663731955244,
+        0.2190444882753,
+        0.06247602124265,
+        0.2620469519638,
+        0.2902084392476,
+        0.3243041554293,
+        0.1895141620896,
+        0.2971586514032
+      ],
+      "An internal person noticing incidentally": [
+        0.1386214437985,
+        0.1688042438181,
+        0.1534947424616,
+        0.08475783475783,
+        0.1561900531066,
+        0.1512076647602,
+        0.1048635824437,
+        0.1081013851431,
+        0.2287156875788,
+        0.100138199778
+      ],
+      "An external party identifying it (auditor, tax authority, customer, or vendor)": [
+        0.08924606871058,
+        0.2337289529789,
+        0.06320860809788,
+        0.04237891737892,
+        0.0,
+        0.08342326267877,
+        0.1048635824437,
+        0.08101385143097,
+        0.0915103483665,
+        0.09012437980018
+      ],
+      "Don't know / Not applicable": [
+        0.01,
+        0.03,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.01,
+        0.0,
+        0.0,
+        0.01
+      ]
+    },
+    "q8": {
+      "It's a standing item, reviewed on a regular cadence": [
+        0.1566018271268,
+        0.05782289476406,
+        0.07093840796682,
+        0.2367891190007,
+        0.5415867374755,
+        0.137771410526,
+        0.2063175732927,
+        0.1691105234217,
+        0.1254478452247,
+        0.1694629549308
+      ],
+      "It's discussed periodically, as part of broader finance or risk updates": [
+        0.4150009869315,
+        0.2756195925683,
+        0.4897065673032,
+        0.4770230659654,
+        0.2186660743493,
+        0.4132654502135,
+        0.4195831215048,
+        0.4863318582912,
+        0.4652983928754,
+        0.371265591525
+      ],
+      "It comes up only when a specific problem or event arises": [
+        0.3237191304575,
+        0.3332787563338,
+        0.3913190054783,
+        0.2438088976551,
+        0.2292066312622,
+        0.3403835242225,
+        0.2797220810032,
+        0.2635437668561,
+        0.3267350803562,
+        0.3372731096303
+      ],
+      "It is rarely or never discussed at that level": [
+        0.1046780554842,
+        0.3332787563338,
+        0.04803601925167,
+        0.04237891737892,
+        0.01054055691295,
+        0.108579615038,
+        0.09437722419929,
+        0.08101385143097,
+        0.08251868154366,
+        0.1219983439139
+      ],
+      "Not sure / I don't have visibility into the board agenda / Not applicable": [
+        0.02,
+        0.05,
+        0.01,
+        0.0,
+        0.0,
+        0.02,
+        0.01,
+        0.0,
+        0.01,
+        0.02
+      ]
+    },
+    "q9": {
+      "No measurable value yet": [
+        0.06538640973631,
+        0.2740284125128,
+        0.01890397710193,
+        0.01117891686629,
+        0.0,
+        0.06799768183135,
+        0.05929344151454,
+        0.04468192649289,
+        0.04767079138392,
+        0.07866420774215
+      ],
+      "Limited/unclear value": [
+        0.1156896551724,
+        0.3421394915709,
+        0.08911165422869,
+        0.04471566746516,
+        0.0,
+        0.08749637786149,
+        0.1814739688979,
+        0.1119792042747,
+        0.1011294924676,
+        0.1234084299051
+      ],
+      "Moderate value in specific areas": [
+        0.3580902636917,
+        0.3055382637697,
+        0.569450942977,
+        0.2704546357819,
+        0.0,
+        0.3664865256447,
+        0.3384989858012,
+        0.3131850675139,
+        0.3779992903712,
+        0.3595327812308
+      ],
+      "Significant value across multiple workflows": [
+        0.3315527383367,
+        0.04697629928792,
+        0.2712793904304,
+        0.5450245871135,
+        0.4880883207438,
+        0.3509345117357,
+        0.2863286004057,
+        0.4555924615496,
+        0.326329445159,
+        0.3042277786829
+      ],
+      "Transformational impact on how work is done": [
+        0.1214361054767,
+        0.0,
+        0.04721027799198,
+        0.1286261927731,
+        0.5119116792562,
+        0.1203607649957,
+        0.1239452332657,
+        0.07456134016897,
+        0.1411532945994,
+        0.1234413619299
+      ],
+      "Don’t Know / Not Sure": [
+        0.007844827586207,
+        0.03131753285861,
+        0.004043757270006,
+        0.0,
+        0.0,
+        0.006724137931034,
+        0.01045977011494,
+        0.0,
+        0.005717686018835,
+        0.01072544050916
+      ]
+    },
+    "q12": {
+      "Yes": [
+        0.5754645030426,
+        0.1514962877488,
+        0.5411943068498,
+        0.7611274302582,
+        0.9279411195042,
+        0.5991640104318,
+        0.5201656524679,
+        0.5413242833418,
+        0.6774589376266,
+        0.5358283097552
+      ],
+      "No": [
+        0.259639959432,
+        0.5795666762826,
+        0.2402938062813,
+        0.1529387110644,
+        0.05602944024792,
+        0.2423167197914,
+        0.300060851927,
+        0.2537006282042,
+        0.1888943096643,
+        0.2942424421003
+      ],
+      "In progress": [
+        0.1518144016227,
+        0.2193188892094,
+        0.2104243723289,
+        0.08593385867739,
+        0.01602944024792,
+        0.1517951318458,
+        0.1518593644354,
+        0.204975088454,
+        0.1279290666903,
+        0.1502549632028
+      ],
+      "Don't know": [
+        0.01308113590264,
+        0.04961814675918,
+        0.008087514540013,
+        0.0,
+        0.0,
+        0.006724137931034,
+        0.02791413116971,
+        0.0,
+        0.005717686018835,
+        0.01967428494174
+      ]
+    },
+    "q13": {
+      "Yes": [
+        0.5770912778905,
+        0.08876506283245,
+        0.5088442486898,
+        0.824703455203,
+        0.9959558396281,
+        0.5857707910751,
+        0.5568390804598,
+        0.6421330059932,
+        0.5972708860011,
+        0.5520152665934
+      ],
+      "No": [
+        0.211415821501,
+        0.5534366791674,
+        0.2077947538327,
+        0.06895953694571,
+        0.004044160371877,
+        0.2085583888728,
+        0.2180831643002,
+        0.190035381616,
+        0.2118352774205,
+        0.2163512703095
+      ],
+      "In progress": [
+        0.1942342799189,
+        0.2873338090683,
+        0.2752734829375,
+        0.1063370078513,
+        0.0,
+        0.1899811648797,
+        0.2041582150101,
+        0.1678316123908,
+        0.1908938365784,
+        0.2021385016969
+      ],
+      "Don't know": [
+        0.01725862068966,
+        0.07046444893187,
+        0.008087514540013,
+        0.0,
+        0.0,
+        0.01568965517241,
+        0.02091954022989,
+        0.0,
+        0.0,
+        0.0294949614002
+      ]
+    },
+    "q16": {
+      "Yes": [
+        0.5042931034483,
+        0.1148950599477,
+        0.4684066759897,
+        0.6510869997218,
+        0.891985279876,
+        0.516906693712,
+        0.474861392833,
+        0.5263845765037,
+        0.5477410150648,
+        0.4786149830313
+      ],
+      "No": [
+        0.2386176470588,
+        0.561266062382,
+        0.1862114934717,
+        0.1677524018051,
+        0.05198527987604,
+        0.23772384816,
+        0.2407031778229,
+        0.2495198209257,
+        0.2289181117961,
+        0.2405493755048
+      ],
+      "In progress": [
+        0.242439148073,
+        0.2663913476965,
+        0.3372943159986,
+        0.1811605984731,
+        0.05602944024792,
+        0.2296798029557,
+        0.2722109533469,
+        0.2240956025706,
+        0.2233408731391,
+        0.2557986362675
+      ],
+      "Don't know": [
+        0.01465010141988,
+        0.05744752997383,
+        0.008087514540013,
+        0.0,
+        0.0,
+        0.01568965517241,
+        0.0122244759973,
+        0.0,
+        0.0,
+        0.02503700519633
+      ]
+    },
+    "q17": {
+      "Yes": [
+        0.5922322515213,
+        0.3211970301991,
+        0.5560048619189,
+        0.7183664473518,
+        0.8440441603719,
+        0.5969776876268,
+        0.5811595672752,
+        0.5749729222327,
+        0.6144941677385,
+        0.5859352521726
+      ],
+      "No": [
+        0.1973529411765,
+        0.3760027127016,
+        0.1795877824683,
+        0.1398051096394,
+        0.09992639938021,
+        0.186928426543,
+        0.2216768086545,
+        0.204975088454,
+        0.1394346624089,
+        0.2226846186645
+      ],
+      "In progress": [
+        0.1947251521298,
+        0.2479945745968,
+        0.2522760838028,
+        0.1418284430088,
+        0.05602944024792,
+        0.2026456099681,
+        0.1762440838404,
+        0.2088815076901,
+        0.2403534838338,
+        0.1699292481445
+      ],
+      "Don't know": [
+        0.01568965517241,
+        0.05480568250257,
+        0.01213127181002,
+        0.0,
+        0.0,
+        0.01344827586207,
+        0.02091954022989,
+        0.01117048162322,
+        0.005717686018835,
+        0.02145088101833
+      ]
+    },
+    "q18": {
+      "Yes": [
+        0.5185294117647,
+        0.130553826377,
+        0.4833662253473,
+        0.6997120363044,
+        0.8281619213635,
+        0.5409156766155,
+        0.4662947937796,
+        0.545367896599,
+        0.4829873893053,
+        0.5287548574737
+      ],
+      "No": [
+        0.221378296146,
+        0.4830683894346,
+        0.1848470194607,
+        0.1379877227022,
+        0.1078675188844,
+        0.2026180817154,
+        0.2651521298174,
+        0.1974366380244,
+        0.2499297763191,
+        0.2137357742319
+      ],
+      "In progress": [
+        0.2459716024341,
+        0.3315721016858,
+        0.3236992406519,
+        0.1623002409935,
+        0.06397055975208,
+        0.2452593451174,
+        0.2476335361731,
+        0.2571954653766,
+        0.2670828343756,
+        0.2333771271488
+      ],
+      "Don't know": [
+        0.01412068965517,
+        0.05480568250257,
+        0.008087514540013,
+        0.0,
+        0.0,
+        0.01120689655172,
+        0.02091954022989,
+        0.0,
+        0.0,
+        0.02413224114562
+      ]
+    },
+    "q19": {
+      "Yes": [
+        0.5676582150101,
+        0.2558239578114,
+        0.5521100989374,
+        0.718297798541,
+        0.7680883207438,
+        0.5991915386844,
+        0.4940804597701,
+        0.5228897393314,
+        0.6241406839047,
+        0.5519164705189
+      ],
+      "No": [
+        0.2213590263692,
+        0.4021327098168,
+        0.2077450890698,
+        0.162162943372,
+        0.1119116792562,
+        0.2048319327731,
+        0.25992224476,
+        0.2644595277637,
+        0.1488705075324,
+        0.2450073317087
+      ],
+      "In progress": [
+        0.177485801217,
+        0.2428070388534,
+        0.2064302798217,
+        0.117653222339,
+        0.12,
+        0.1690524485656,
+        0.1971636240703,
+        0.1865405444436,
+        0.2136241332919,
+        0.1583649076343
+      ],
+      "Don't know": [
+        0.03349695740365,
+        0.09923629351836,
+        0.033714532171,
+        0.001886035747965,
+        0.0,
+        0.02692407997682,
+        0.04883367139959,
+        0.02611018846126,
+        0.01336467527092,
+        0.04471129013807
+      ]
+    },
+    "q20": {
+      "Yes": [
+        0.5931947261663,
+        0.1618713592356,
+        0.6017513363742,
+        0.7555379718251,
+        0.88,
+        0.6177962909302,
+        0.5357910750507,
+        0.578467759405,
+        0.6201416300764,
+        0.5840927920464
+      ],
+      "No": [
+        0.1853306288032,
+        0.4021327098168,
+        0.1822670657274,
+        0.093272055237,
+        0.05992639938021,
+        0.1742639814547,
+        0.21115280595,
+        0.1678316123908,
+        0.1547286409131,
+        0.2038821657486
+      ],
+      "In progress": [
+        0.2026470588235,
+        0.3890196316597,
+        0.1998065688184,
+        0.1456005145048,
+        0.04808832074375,
+        0.1900086931324,
+        0.2321365787694,
+        0.242530146581,
+        0.2136943569728,
+        0.1878928010594
+      ],
+      "Don't know": [
+        0.0188275862069,
+        0.04697629928792,
+        0.01617502908003,
+        0.005589458433145,
+        0.01198527987604,
+        0.01793103448276,
+        0.02091954022989,
+        0.01117048162322,
+        0.01143537203767,
+        0.02413224114562
+      ]
+    },
+    "q21": {
+      "Yes": [
+        0.5137454361055,
+        0.08621937456032,
+        0.4953485028688,
+        0.7276593284701,
+        0.7640441603719,
+        0.5618443929296,
+        0.4015145368492,
+        0.5638024406094,
+        0.549740541979,
+        0.4848495353118
+      ],
+      "No": [
+        0.2449320486815,
+        0.5404197602093,
+        0.2186112163946,
+        0.119264662844,
+        0.1400736006198,
+        0.2183077368879,
+        0.3070554428668,
+        0.2422557585385,
+        0.2174827397584,
+        0.25844706437
+      ],
+      "In progress": [
+        0.2130811359026,
+        0.2950670330838,
+        0.2617777371166,
+        0.1418970918196,
+        0.09588223900833,
+        0.1907099391481,
+        0.2652805949966,
+        0.193941800852,
+        0.2213413462249,
+        0.2138016382816
+      ],
+      "Don't know": [
+        0.02824137931034,
+        0.07829383214653,
+        0.02426254362004,
+        0.01117891686629,
+        0.0,
+        0.02913793103448,
+        0.02614942528736,
+        0.0,
+        0.01143537203767,
+        0.04290176203665
+      ]
+    },
+    "q22": {
+      "Yes": [
+        0.4158052738337,
+        0.07574814387441,
+        0.3928404323448,
+        0.5298676523191,
+        0.7598527987604,
+        0.3987047232686,
+        0.4557065584855,
+        0.3472452884685,
+        0.4829171656244,
+        0.4007896752902
+      ],
+      "No": [
+        0.2800172413793,
+        0.5640040690524,
+        0.2496464653065,
+        0.1771139317342,
+        0.1559558396281,
+        0.2915995363663,
+        0.2529918864097,
+        0.3205863239223,
+        0.228988335477,
+        0.2942095100755
+      ],
+      "In progress": [
+        0.2555202839757,
+        0.2114895059948,
+        0.3224340961667,
+        0.2743640048994,
+        0.08419136161147,
+        0.2566314111852,
+        0.2529276538201,
+        0.2948877175247,
+        0.2747298236277,
+        0.2370620474013
+      ],
+      "Don't know": [
+        0.04865720081136,
+        0.1487582810784,
+        0.03507900618196,
+        0.0186544110474,
+        0.0,
+        0.05306432917995,
+        0.03837390128465,
+        0.03728067008448,
+        0.01336467527092,
+        0.06793876723298
+      ]
+    },
+    "q23": {
+      "Yes": [
+        0.5446146044625,
+        0.2872376498692,
+        0.5101590579379,
+        0.6494755592168,
+        0.8158822390083,
+        0.573752535497,
+        0.4766260987153,
+        0.541461477363,
+        0.5954820301297,
+        0.521516745068
+      ],
+      "No": [
+        0.2281835699797,
+        0.430712236005,
+        0.2172467423836,
+        0.1640489791199,
+        0.08808832074375,
+        0.2138249782672,
+        0.2616869506423,
+        0.2347173081089,
+        0.1965412989163,
+        0.2414541395555
+      ],
+      "In progress": [
+        0.2146501014199,
+        0.2429031980525,
+        0.2604629278685,
+        0.1864754616633,
+        0.09602944024792,
+        0.2012155896841,
+        0.2459972954699,
+        0.2238212145281,
+        0.207976670954,
+        0.2155782343582
+      ],
+      "Don't know": [
+        0.01255172413793,
+        0.03914691607326,
+        0.01213127181002,
+        0.0,
+        0.0,
+        0.01120689655172,
+        0.01568965517241,
+        0.0,
+        0.0,
+        0.02145088101833
+      ]
+    },
+    "q26": {
+      "Live & scaling": [
+        0.2141014198783,
+        0.0,
+        0.1268202789069,
+        0.3131469698776,
+        0.5881619213635,
+        0.2198203419299,
+        0.2007572684246,
+        0.2199147952921,
+        0.2289181117961,
+        0.2057575578997
+      ],
+      "Live in production": [
+        0.2404178498986,
+        0.01565876642931,
+        0.2241684419641,
+        0.3955833523021,
+        0.2999263993802,
+        0.2454245146334,
+        0.2287356321839,
+        0.2462993717958,
+        0.2578576602948,
+        0.2308274951209
+      ],
+      "In implementation": [
+        0.2241409736308,
+        0.1175369074189,
+        0.3360291715133,
+        0.2035184322057,
+        0.09992639938021,
+        0.2124775427412,
+        0.2513556457066,
+        0.246436565817,
+        0.2481409204477,
+        0.2075341539763
+      ],
+      "Piloting": [
+        0.1779574036511,
+        0.2845958023979,
+        0.2481826617699,
+        0.08216178718146,
+        0.01198527987604,
+        0.1906824108954,
+        0.1482657200811,
+        0.1380893927359,
+        0.1716710279268,
+        0.1904753651122
+      ],
+      "Not active": [
+        0.1287322515213,
+        0.5274028412513,
+        0.05534745729484,
+        0.005589458433145,
+        0.0,
+        0.1218733700377,
+        0.1447363083164,
+        0.1380893927359,
+        0.08197690749693,
+        0.1484125030765
+      ],
+      "Not sure": [
+        0.01465010141988,
+        0.05480568250257,
+        0.009451988550965,
+        0.0,
+        0.0,
+        0.009721819762388,
+        0.02614942528736,
+        0.01117048162322,
+        0.01143537203767,
+        0.01699292481445
+      ]
+    },
+    "q27": {
+      "Live & scaling": [
+        0.2319279918864,
+        0.0,
+        0.1376367414688,
+        0.3375281369797,
+        0.64,
+        0.2295696899449,
+        0.2374306964165,
+        0.2274532457217,
+        0.2938121849174,
+        0.2039809618231
+      ],
+      "Live in production": [
+        0.2409472616633,
+        0.0,
+        0.2672852979232,
+        0.348981649089,
+        0.3000736006198,
+        0.2551738626485,
+        0.2077518593644,
+        0.2873492670951,
+        0.2425636817906,
+        0.2290508990443
+      ],
+      "In implementation": [
+        0.2172778904665,
+        0.08876506283245,
+        0.3414374027943,
+        0.227556355254,
+        0.02397055975208,
+        0.2221167777456,
+        0.2059871534821,
+        0.2164199581197,
+        0.2194822666726,
+        0.216450066384
+      ],
+      "Piloting": [
+        0.1580902636917,
+        0.2742207309111,
+        0.1969286265079,
+        0.07845836449628,
+        0.03595583962812,
+        0.1518226600985,
+        0.1727146720757,
+        0.1344573615424,
+        0.1297179225618,
+        0.1770685644757
+      ],
+      "Not active": [
+        0.1454807302231,
+        0.6056966733978,
+        0.05671193130579,
+        0.00747549418111,
+        0.0,
+        0.1390756302521,
+        0.1604259634888,
+        0.1343201675211,
+        0.1144239440576,
+        0.1627240677637
+      ],
+      "Not sure": [
+        0.006275862068965,
+        0.03131753285861,
+        0.0,
+        0.0,
+        0.0,
+        0.002241379310345,
+        0.01568965517241,
+        0.0,
+        0.0,
+        0.01072544050916
+      ]
+    },
+    "q28": {
+      "Live & scaling": [
+        0.1816825557809,
+        0.0,
+        0.07430109915962,
+        0.2647278797273,
+        0.6,
+        0.1854984062591,
+        0.1727789046653,
+        0.1158856235107,
+        0.228988335477,
+        0.1752919683991
+      ],
+      "Live in production": [
+        0.2267687626775,
+        0.007829383214653,
+        0.2025355168403,
+        0.3992181261765,
+        0.2639705597521,
+        0.2386177919444,
+        0.1991210277214,
+        0.2386237273449,
+        0.2464222882571,
+        0.2147064023323
+      ],
+      "In implementation": [
+        0.2230821501014,
+        0.04178876354453,
+        0.3494255878086,
+        0.2371238316153,
+        0.09602944024792,
+        0.2206592292089,
+        0.2287356321839,
+        0.3392952559752,
+        0.2061175914017,
+        0.2031420618221
+      ],
+      "Piloting": [
+        0.1355953346856,
+        0.1227244431623,
+        0.2185615516317,
+        0.0802757514335,
+        0.02801472012396,
+        0.1376456099681,
+        0.1308113590264,
+        0.1196548487255,
+        0.1220709333097,
+        0.1457640749741
+      ],
+      "Not active": [
+        0.2218884381339,
+        0.7885104940052,
+        0.1470887300197,
+        0.0186544110474,
+        0.01198527987604,
+        0.2063720660678,
+        0.258093306288,
+        0.1865405444436,
+        0.1964008515545,
+        0.2423259715814
+      ],
+      "Not sure": [
+        0.01098275862069,
+        0.03914691607326,
+        0.008087514540013,
+        0.0,
+        0.0,
+        0.01120689655172,
+        0.01045977011494,
+        0.0,
+        0.0,
+        0.01876952089104
+      ]
+    },
+    "q29": {
+      "Live & scaling": [
+        0.2539320486815,
+        0.0,
+        0.1592200018298,
+        0.3674301137041,
+        0.68,
+        0.2677557229788,
+        0.2216768086545,
+        0.242530146581,
+        0.2785884300942,
+        0.2451061277832
+      ],
+      "Live in production": [
+        0.2691501014199,
+        0.04961814675918,
+        0.2982212173095,
+        0.3918112808062,
+        0.2560294402479,
+        0.2610866415532,
+        0.2879648411089,
+        0.3133222615351,
+        0.2767293505418,
+        0.2549926682913
+      ],
+      "In implementation": [
+        0.2146693711968,
+        0.1931888920942,
+        0.3049939226014,
+        0.1922022177179,
+        0.02801472012396,
+        0.2250869313243,
+        0.1903617308993,
+        0.2014802512817,
+        0.2443525376621,
+        0.2039150977734
+      ],
+      "Piloting": [
+        0.1753681541582,
+        0.3917576383301,
+        0.2023865225517,
+        0.04855638777184,
+        0.03595583962812,
+        0.1660547667343,
+        0.1970993914807,
+        0.1382265867572,
+        0.1468709806183,
+        0.1976476134682
+      ],
+      "Not active": [
+        0.08217342799189,
+        0.3419471731726,
+        0.03517833570766,
+        0.0,
+        0.0,
+        0.08001593740945,
+        0.08720757268425,
+        0.104440753845,
+        0.05345870108366,
+        0.09029441230202
+      ],
+      "Not sure": [
+        0.004706896551724,
+        0.02348814964396,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.01568965517241,
+        0.0,
+        0.0,
+        0.008044080381873
+      ]
+    },
+    "q30": {
+      "Live & scaling": [
+        0.2178265720081,
+        0.0,
+        0.1363219322207,
+        0.2760440942151,
+        0.668014720124,
+        0.2123949579832,
+        0.2305003380663,
+        0.1827713192288,
+        0.2482813678095,
+        0.2119591781553
+      ],
+      "Live in production": [
+        0.2241602434077,
+        0.01311307815718,
+        0.2093082221322,
+        0.3861531735623,
+        0.2438969591323,
+        0.237132715155,
+        0.193891142664,
+        0.2724095602571,
+        0.2251999526914,
+        0.2120909062547
+      ],
+      "In implementation": [
+        0.216238336714,
+        0.107065676733,
+        0.3143962463895,
+        0.2425073436162,
+        0.03610304086771,
+        0.2064821790785,
+        0.2390027045301,
+        0.2834428478591,
+        0.228988335477,
+        0.1941273533398
+      ],
+      "Piloting": [
+        0.1706419878296,
+        0.2532782695393,
+        0.233322441938,
+        0.08034440024425,
+        0.05198527987604,
+        0.175749058244,
+        0.1587254901961,
+        0.1157484294895,
+        0.1488002838515,
+        0.1940614892902
+      ],
+      "Not active": [
+        0.1617190669371,
+        0.6030548259265,
+        0.09451988550965,
+        0.01495098836222,
+        0.0,
+        0.1615169516082,
+        0.1621906693712,
+        0.1456278431656,
+        0.1430123741518,
+        0.1743542723236
+      ],
+      "Not sure": [
+        0.009413793103448,
+        0.02348814964396,
+        0.01213127181002,
+        0.0,
+        0.0,
+        0.006724137931034,
+        0.01568965517241,
+        0.0,
+        0.005717686018835,
+        0.01340680063645
+      ]
+    },
+    "q31": {
+      "Live & scaling": [
+        0.1974492900609,
+        0.0,
+        0.1444094467607,
+        0.240689956679,
+        0.5641913616115,
+        0.1945189800058,
+        0.2042866801893,
+        0.1901725756372,
+        0.2176934108011,
+        0.1897023291608
+      ],
+      "Live in production": [
+        0.2398498985801,
+        0.01830061390057,
+        0.2025851816031,
+        0.3936286677434,
+        0.3597055975208,
+        0.2536062011011,
+        0.2077518593644,
+        0.2650083038487,
+        0.2367757720909,
+        0.2352525192999
+      ],
+      "In implementation": [
+        0.2131389452333,
+        0.09140691030371,
+        0.3130814371414,
+        0.2407586054897,
+        0.04404416037188,
+        0.2199304549406,
+        0.1972920892495,
+        0.2799480106867,
+        0.2880944988986,
+        0.1619510318123
+      ],
+      "Piloting": [
+        0.176369168357,
+        0.2324319673666,
+        0.2508619450289,
+        0.1006789006074,
+        0.03205888049584,
+        0.1630020283976,
+        0.2075591615957,
+        0.1231496858979,
+        0.1297179225618,
+        0.2110214820798
+      ],
+      "Not active": [
+        0.1637789046653,
+        0.6265429755705,
+        0.08097447492583,
+        0.02424386948055,
+        0.0,
+        0.1622181976239,
+        0.1674205544287,
+        0.1305509423063,
+        0.1277183956476,
+        0.1886658370107
+      ],
+      "Not sure": [
+        0.009413793103448,
+        0.03131753285861,
+        0.008087514540013,
+        0.0,
+        0.0,
+        0.006724137931034,
+        0.01568965517241,
+        0.01117048162322,
+        0.0,
+        0.01340680063645
+      ]
+    },
+    "q34": {
+      "An AI agent handles this entirely": [
+        0.164953346856,
+        0.007829383214653,
+        0.1147386718597,
+        0.2387352721203,
+        0.3961030408677,
+        0.1645972181976,
+        0.1657843137255,
+        0.1753700628204,
+        0.1984003784687,
+        0.1467676350993
+      ],
+      "Use AI for most of this": [
+        0.3534026369168,
+        0.08612321536118,
+        0.3467463045496,
+        0.5112132412717,
+        0.4438969591323,
+        0.3739119095914,
+        0.3055476673428,
+        0.3991912773485,
+        0.3111056903357,
+        0.362247073383
+      ],
+      "Use AI for parts of this": [
+        0.3052555780933,
+        0.3472308681151,
+        0.403557565381,
+        0.2071532060801,
+        0.16,
+        0.3007302231237,
+        0.315814739689,
+        0.3098274243628,
+        0.368352774205,
+        0.2745681571586
+      ],
+      "Do not use AI for this": [
+        0.1763884381339,
+        0.558816533309,
+        0.1349574582097,
+        0.04289828052795,
+        0.0,
+        0.1607606490872,
+        0.2128532792427,
+        0.1156112354683,
+        0.1221411569906,
+        0.2164171343592
+      ]
+    },
+    "q35": {
+      "An AI agent handles this entirely": [
+        0.1434979716024,
+        0.0,
+        0.0594408793277,
+        0.2573210343569,
+        0.3682355219833,
+        0.1548753984352,
+        0.1169506423259,
+        0.193941800852,
+        0.1507998107657,
+        0.1279651821834
+      ],
+      "Use AI for most of this": [
+        0.3628164300203,
+        0.06263506571722,
+        0.3575627671115,
+        0.5149166639568,
+        0.5117644780167,
+        0.3784221964648,
+        0.3264029749831,
+        0.3917900209401,
+        0.326329445159,
+        0.3729725138921
+      ],
+      "Use AI for parts of this": [
+        0.3361440162272,
+        0.3838320959163,
+        0.4749807222302,
+        0.2109939263868,
+        0.12,
+        0.3104245146334,
+        0.3961561866126,
+        0.3135966495776,
+        0.368352774205,
+        0.3264516956526
+      ],
+      "Do not use AI for this": [
+        0.1575415821501,
+        0.5535328383665,
+        0.1080156313306,
+        0.01676837529944,
+        0.0,
+        0.1562778904665,
+        0.1604901960784,
+        0.1006715286302,
+        0.1545179698703,
+        0.1726106082718
+      ]
+    },
+    "q36": {
+      "An AI agent handles this entirely": [
+        0.1864087221095,
+        0.0,
+        0.1200972383778,
+        0.2741580584671,
+        0.4801472012396,
+        0.1989742103738,
+        0.1570892494929,
+        0.2386237273449,
+        0.1545179698703,
+        0.1888304971349
+      ],
+      "Use AI for most of this": [
+        0.3575993914807,
+        0.1122532124764,
+        0.3494752525715,
+        0.5205747712007,
+        0.4077939182646,
+        0.3799623297595,
+        0.3054192021636,
+        0.3993284713698,
+        0.4045881935512,
+        0.3255469316019
+      ],
+      "Use AI for parts of this": [
+        0.3005872210953,
+        0.3577982580002,
+        0.4332780050449,
+        0.1642549255522,
+        0.1120588804958,
+        0.2648406259055,
+        0.3839959432049,
+        0.2503429850531,
+        0.299740541979,
+        0.3130448950162
+      ],
+      "Do not use AI for this": [
+        0.1554046653144,
+        0.5299485295234,
+        0.09714950400585,
+        0.04101224477998,
+        0.0,
+        0.1562228339612,
+        0.1534956051386,
+        0.1117048162322,
+        0.1411532945994,
+        0.172577676247
+      ]
+    },
+    "q37": {
+      "An AI agent handles this entirely": [
+        0.1471267748479,
+        0.0,
+        0.08638270620679,
+        0.2126053668918,
+        0.411985279876,
+        0.1570892494929,
+        0.1238810006761,
+        0.2162827640985,
+        0.1392942150471,
+        0.1341997344639
+      ],
+      "Use AI for most of this": [
+        0.340360040568,
+        0.05480568250257,
+        0.3387084547724,
+        0.5112132412717,
+        0.4160294402479,
+        0.3657852796291,
+        0.2810344827586,
+        0.3694490576937,
+        0.355058322615,
+        0.3264846276775
+      ],
+      "Use AI for parts of this": [
+        0.3455578093306,
+        0.3551564105289,
+        0.4588056931502,
+        0.2650024749703,
+        0.1679411195042,
+        0.3171486525645,
+        0.411845841785,
+        0.3283991623944,
+        0.3759295397762,
+        0.33543347211
+      ],
+      "Do not use AI for this": [
+        0.1669553752535,
+        0.5900379069685,
+        0.1161031458706,
+        0.01117891686629,
+        0.004044160371877,
+        0.1599768183135,
+        0.1832386747803,
+        0.08586901581342,
+        0.1297179225618,
+        0.2038821657486
+      ]
+    },
+    "q38": {
+      "An AI agent handles this entirely": [
+        0.1560689655172,
+        0.0,
+        0.1039222092978,
+        0.2369178851831,
+        0.3761766414875,
+        0.166838597508,
+        0.1309398242055,
+        0.1791392880352,
+        0.1469412042992,
+        0.1548117154812
+      ],
+      "Use AI for most of this": [
+        0.3523052738337,
+        0.02348814964396,
+        0.3588279115967,
+        0.5036690982798,
+        0.5117644780167,
+        0.3776383656911,
+        0.2931947261663,
+        0.421532240595,
+        0.3643537203767,
+        0.3300378198306
+      ],
+      "Use AI for parts of this": [
+        0.2980172413793,
+        0.3603439462723,
+        0.3888463398377,
+        0.2202868075051,
+        0.1000736006198,
+        0.2731048971313,
+        0.3561460446247,
+        0.2912556863311,
+        0.301810292574,
+        0.2978614983031
+      ],
+      "Do not use AI for this": [
+        0.1936085192698,
+        0.6161679040837,
+        0.1484035392678,
+        0.03912620903202,
+        0.01198527987604,
+        0.1824181396697,
+        0.2197194050034,
+        0.1080727850386,
+        0.1868947827501,
+        0.2172889663851
+      ]
+    },
+    "q39": {
+      "An AI agent handles this entirely": [
+        0.1309269776876,
+        0.0,
+        0.0594408793277,
+        0.2295110398127,
+        0.3318380786365,
+        0.1309214720371,
+        0.1309398242055,
+        0.1829085132501,
+        0.08969412042992,
+        0.1377858586419
+      ],
+      "Use AI for most of this": [
+        0.317845841785,
+        0.03131753285861,
+        0.3104021538823,
+        0.4551813593187,
+        0.4840441603719,
+        0.3523094755143,
+        0.2374306964165,
+        0.3433388692324,
+        0.3454820301297,
+        0.2987662623538
+      ],
+      "Use AI for parts of this": [
+        0.3021176470588,
+        0.1514962877488,
+        0.4358579587782,
+        0.279816165711,
+        0.1841177609917,
+        0.2969487105187,
+        0.3141784989858,
+        0.3131850675139,
+        0.3226815097352,
+        0.2898174179213
+      ],
+      "Do not use AI for this": [
+        0.2491095334686,
+        0.8171861793926,
+        0.1942990080117,
+        0.03549143515759,
+        0.0,
+        0.2198203419299,
+        0.3174509803922,
+        0.1605675500036,
+        0.2421423397052,
+        0.273630461083
+      ]
+    },
+    "q40": {
+      "An AI agent handles this entirely": [
+        0.1419097363083,
+        0.0,
+        0.08769751545489,
+        0.2350318494351,
+        0.3201472012396,
+        0.1511489423356,
+        0.1203515889114,
+        0.1528919055527,
+        0.1221411569906,
+        0.1485442311759
+      ],
+      "Use AI for most of this": [
+        0.3089036511156,
+        0.01830061390057,
+        0.2941277952766,
+        0.4440024424524,
+        0.5078675188844,
+        0.3201188061431,
+        0.2827349560514,
+        0.3024261679544,
+        0.3434122795346,
+        0.2942753741251
+      ],
+      "Use AI for parts of this": [
+        0.3309462474645,
+        0.2767664191833,
+        0.4534967913949,
+        0.2743640048994,
+        0.171985279876,
+        0.3238727904955,
+        0.3474509803922,
+        0.3842515705105,
+        0.3341871054538,
+        0.3166310191942
+      ],
+      "Do not use AI for this": [
+        0.2182403651116,
+        0.7049329669162,
+        0.1646778978736,
+        0.04660170321313,
+        0.0,
+        0.2048594610258,
+        0.249462474645,
+        0.1604303559824,
+        0.200259458021,
+        0.2405493755048
+      ]
+    },
+    "q41": {
+      "An AI agent handles this entirely": [
+        0.1434594320487,
+        0.0,
+        0.1038725445349,
+        0.188430146222,
+        0.3839705597521,
+        0.1540640394089,
+        0.1187153482082,
+        0.179002094014,
+        0.1240704602238,
+        0.1440204109223
+      ],
+      "Use AI for most of this": [
+        0.3277890466531,
+        0.02612999711522,
+        0.3049939226014,
+        0.5148480151461,
+        0.4560294402479,
+        0.3493668501884,
+        0.2774408384043,
+        0.4029605025634,
+        0.3510592687867,
+        0.2988321264035
+      ],
+      "Use AI for parts of this": [
+        0.3680912778905,
+        0.3864739433875,
+        0.4993425953759,
+        0.2705919334034,
+        0.16,
+        0.349311793683,
+        0.4119100743746,
+        0.3173658747924,
+        0.397081651661,
+        0.366672097562
+      ],
+      "Do not use AI for this": [
+        0.1606602434077,
+        0.5873960594972,
+        0.09179093748775,
+        0.02612990522851,
+        0.0,
+        0.1472573167198,
+        0.1919337390128,
+        0.1006715286302,
+        0.1277886193285,
+        0.1904753651122
+      ]
+    },
+    "q42": {
+      "An AI agent handles this entirely": [
+        0.1587160243408,
+        0.0,
+        0.08779684498059,
+        0.2872916598921,
+        0.3361766414875,
+        0.1683787308027,
+        0.136169709263,
+        0.1717380316268,
+        0.1527291139989,
+        0.1583978396592
+      ],
+      "Use AI for most of this": [
+        0.3518336713996,
+        0.05744752997383,
+        0.3980996693372,
+        0.4364582994606,
+        0.4838969591323,
+        0.3694566792234,
+        0.3107133198107,
+        0.3730810888873,
+        0.3874351354947,
+        0.3300378198306
+      ],
+      "Use AI for parts of this": [
+        0.3371643002028,
+        0.4309045544033,
+        0.4155895076654,
+        0.2463480639229,
+        0.1559558396281,
+        0.3193900318748,
+        0.3786375929682,
+        0.3656798324789,
+        0.3186824559069,
+        0.3389866642632
+      ],
+      "Do not use AI for this": [
+        0.1522860040568,
+        0.5116479156228,
+        0.09851397801681,
+        0.02990197672444,
+        0.02397055975208,
+        0.1427745580991,
+        0.1744793779581,
+        0.089501047007,
+        0.1411532945994,
+        0.172577676247
+      ]
+    },
+    "q43": {
+      "An AI agent handles this entirely": [
+        0.1575993914807,
+        0.0,
+        0.1011932612759,
+        0.2293737421912,
+        0.4121324811156,
+        0.1645696899449,
+        0.1413353617309,
+        0.1826341252076,
+        0.1603058795701,
+        0.1503208272525
+      ],
+      "Use AI for most of this": [
+        0.3435365111562,
+        0.02612999711522,
+        0.3306706049952,
+        0.5131679258304,
+        0.5038233585125,
+        0.3590336134454,
+        0.3073766058147,
+        0.4403783666691,
+        0.3493406365961,
+        0.3175687152697
+      ],
+      "Use AI for parts of this": [
+        0.3162576064909,
+        0.3290264134137,
+        0.442680328833,
+        0.240689956679,
+        0.08404416037188,
+        0.3059692842654,
+        0.3402636916836,
+        0.2837172359015,
+        0.3492001892343,
+        0.3086198708371
+      ],
+      "Do not use AI for this": [
+        0.1826064908722,
+        0.6448435894711,
+        0.1254558048959,
+        0.01676837529944,
+        0.0,
+        0.1704274123442,
+        0.2110243407708,
+        0.09327027222182,
+        0.1411532945994,
+        0.2234905866407
+      ]
+    },
+    "q44": {
+      "An AI agent handles this entirely": [
+        0.1571470588235,
+        0.0,
+        0.08102413968868,
+        0.2874289575136,
+        0.3439705597521,
+        0.1616545928716,
+        0.146629479378,
+        0.2014802512817,
+        0.1450119010659,
+        0.1521962194035
+      ],
+      "Use AI for most of this": [
+        0.3831744421907,
+        0.09923629351836,
+        0.4303503979716,
+        0.4848087408002,
+        0.4600736006198,
+        0.4202521008403,
+        0.2966599053414,
+        0.4067297277782,
+        0.4312473204122,
+        0.3549760289524
+      ],
+      "Use AI for parts of this": [
+        0.2985081135903,
+        0.3107257995131,
+        0.3968841896148,
+        0.2072218548909,
+        0.1839705597521,
+        0.2760750507099,
+        0.3508519269777,
+        0.3096902303415,
+        0.2940228559601,
+        0.2979273623528
+      ],
+      "Do not use AI for this": [
+        0.1611703853955,
+        0.5900379069685,
+        0.0917412727249,
+        0.02054044679537,
+        0.01198527987604,
+        0.1420182555781,
+        0.2058586883029,
+        0.0820997905986,
+        0.1297179225618,
+        0.1949003892912
+      ]
+    },
+    "q45": {
+      "An AI agent handles this entirely": [
+        0.1388103448276,
+        0.0,
+        0.05939121456485,
+        0.2258076171275,
+        0.4001472012396,
+        0.1429121993625,
+        0.1292393509128,
+        0.153029099574,
+        0.1507998107657,
+        0.1297747102848
+      ],
+      "Use AI for most of this": [
+        0.3251419878296,
+        0.03395938032988,
+        0.3237985701776,
+        0.4459571270111,
+        0.5158086383885,
+        0.3568197623877,
+        0.2512271805274,
+        0.3395696440176,
+        0.3644941677385,
+        0.3032242185577
+      ],
+      "Use AI for parts of this": [
+        0.3523630831643,
+        0.3394014849005,
+        0.4872609883288,
+        0.3058774221288,
+        0.07205888049584,
+        0.3335670820052,
+        0.3962204192022,
+        0.3768503141021,
+        0.3187526795878,
+        0.362247073383
+      ],
+      "Do not use AI for this": [
+        0.1836845841785,
+        0.6266391347696,
+        0.1295492269288,
+        0.02235783373258,
+        0.01198527987604,
+        0.1667009562446,
+        0.2233130493577,
+        0.1305509423063,
+        0.165953341908,
+        0.2047539977745
+      ]
+    }
+  },
+  "percentile": [
+    {
+      "score": 0,
+      "lower": 0.0008,
+      "text": "Your organisation is in the bottom 5% of enterprises surveyed"
+    },
+    {
+      "score": 1,
+      "lower": 0.0017,
+      "text": "Your organisation is in the bottom 5% of enterprises surveyed"
+    },
+    {
+      "score": 2,
+      "lower": 0.0017,
+      "text": "Your organisation is in the bottom 5% of enterprises surveyed"
+    },
+    {
+      "score": 3,
+      "lower": 0.005,
+      "text": "Your organisation is in the bottom 5% of enterprises surveyed"
+    },
+    {
+      "score": 4,
+      "lower": 0.0067,
+      "text": "Your organisation is in the bottom 5% of enterprises surveyed"
+    },
+    {
+      "score": 5,
+      "lower": 0.0101,
+      "text": "Your organisation is in the bottom 5% of enterprises surveyed"
+    },
+    {
+      "score": 6,
+      "lower": 0.0117,
+      "text": "Your organisation is in the bottom 5% of enterprises surveyed"
+    },
+    {
+      "score": 7,
+      "lower": 0.0168,
+      "text": "Your organisation is in the bottom 5% of enterprises surveyed"
+    },
+    {
+      "score": 8,
+      "lower": 0.0218,
+      "text": "Your organisation is in the bottom 5% of enterprises surveyed"
+    },
+    {
+      "score": 9,
+      "lower": 0.0313,
+      "text": "Your organisation is in the bottom 5% of enterprises surveyed"
+    },
+    {
+      "score": 10,
+      "lower": 0.0335,
+      "text": "Your organisation is in the bottom 5% of enterprises surveyed"
+    },
+    {
+      "score": 11,
+      "lower": 0.0436,
+      "text": "Your organisation is in the bottom 5% of enterprises surveyed"
+    },
+    {
+      "score": 12,
+      "lower": 0.0503,
+      "text": "Your organisation is ahead of about 5% of enterprises surveyed"
+    },
+    {
+      "score": 13,
+      "lower": 0.0519,
+      "text": "Your organisation is ahead of about 5% of enterprises surveyed"
+    },
+    {
+      "score": 14,
+      "lower": 0.0653,
+      "text": "Your organisation is ahead of about 5% of enterprises surveyed"
+    },
+    {
+      "score": 15,
+      "lower": 0.0704,
+      "text": "Your organisation is ahead of about 5% of enterprises surveyed"
+    },
+    {
+      "score": 16,
+      "lower": 0.0771,
+      "text": "Your organisation is ahead of about 10% of enterprises surveyed"
+    },
+    {
+      "score": 17,
+      "lower": 0.0855,
+      "text": "Your organisation is ahead of about 10% of enterprises surveyed"
+    },
+    {
+      "score": 18,
+      "lower": 0.0871,
+      "text": "Your organisation is ahead of about 10% of enterprises surveyed"
+    },
+    {
+      "score": 19,
+      "lower": 0.091,
+      "text": "Your organisation is ahead of about 10% of enterprises surveyed"
+    },
+    {
+      "score": 20,
+      "lower": 0.0994,
+      "text": "Your organisation is ahead of about 10% of enterprises surveyed"
+    },
+    {
+      "score": 21,
+      "lower": 0.1084,
+      "text": "Your organisation is ahead of about 10% of enterprises surveyed"
+    },
+    {
+      "score": 22,
+      "lower": 0.1139,
+      "text": "Your organisation is ahead of about 10% of enterprises surveyed"
+    },
+    {
+      "score": 23,
+      "lower": 0.1273,
+      "text": "Your organisation is ahead of about 15% of enterprises surveyed"
+    },
+    {
+      "score": 24,
+      "lower": 0.1413,
+      "text": "Your organisation is ahead of about 15% of enterprises surveyed"
+    },
+    {
+      "score": 25,
+      "lower": 0.1511,
+      "text": "Your organisation is ahead of about 15% of enterprises surveyed"
+    },
+    {
+      "score": 26,
+      "lower": 0.1642,
+      "text": "Your organisation is ahead of about 15% of enterprises surveyed"
+    },
+    {
+      "score": 27,
+      "lower": 0.1726,
+      "text": "Your organisation is ahead of about 15% of enterprises surveyed"
+    },
+    {
+      "score": 28,
+      "lower": 0.1799,
+      "text": "Your organisation is ahead of about 20% of enterprises surveyed"
+    },
+    {
+      "score": 29,
+      "lower": 0.1916,
+      "text": "Your organisation is ahead of about 20% of enterprises surveyed"
+    },
+    {
+      "score": 30,
+      "lower": 0.2016,
+      "text": "Your organisation is ahead of about 20% of enterprises surveyed"
+    },
+    {
+      "score": 31,
+      "lower": 0.21,
+      "text": "Your organisation is ahead of about 20% of enterprises surveyed"
+    },
+    {
+      "score": 32,
+      "lower": 0.2156,
+      "text": "Your organisation is ahead of about 20% of enterprises surveyed"
+    },
+    {
+      "score": 33,
+      "lower": 0.2279,
+      "text": "Your organisation is ahead of about 25% of enterprises surveyed"
+    },
+    {
+      "score": 34,
+      "lower": 0.2385,
+      "text": "Your organisation is ahead of about 25% of enterprises surveyed"
+    },
+    {
+      "score": 35,
+      "lower": 0.2497,
+      "text": "Your organisation is ahead of about 25% of enterprises surveyed"
+    },
+    {
+      "score": 36,
+      "lower": 0.2559,
+      "text": "Your organisation is ahead of about 25% of enterprises surveyed"
+    },
+    {
+      "score": 37,
+      "lower": 0.2654,
+      "text": "Your organisation is ahead of about 25% of enterprises surveyed"
+    },
+    {
+      "score": 38,
+      "lower": 0.271,
+      "text": "Your organisation is ahead of about 25% of enterprises surveyed"
+    },
+    {
+      "score": 39,
+      "lower": 0.2866,
+      "text": "Your organisation is ahead of about 30% of enterprises surveyed"
+    },
+    {
+      "score": 40,
+      "lower": 0.2933,
+      "text": "Your organisation is ahead of about 30% of enterprises surveyed"
+    },
+    {
+      "score": 41,
+      "lower": 0.3101,
+      "text": "Your organisation is ahead of about 30% of enterprises surveyed"
+    },
+    {
+      "score": 42,
+      "lower": 0.3269,
+      "text": "Your organisation is ahead of about 35% of enterprises surveyed"
+    },
+    {
+      "score": 43,
+      "lower": 0.3364,
+      "text": "Your organisation is ahead of about 35% of enterprises surveyed"
+    },
+    {
+      "score": 44,
+      "lower": 0.3453,
+      "text": "Your organisation is ahead of about 35% of enterprises surveyed"
+    },
+    {
+      "score": 45,
+      "lower": 0.3618,
+      "text": "Your organisation is ahead of about 35% of enterprises surveyed"
+    },
+    {
+      "score": 46,
+      "lower": 0.3744,
+      "text": "Your organisation is ahead of about 35% of enterprises surveyed"
+    },
+    {
+      "score": 47,
+      "lower": 0.3884,
+      "text": "Your organisation is ahead of about 40% of enterprises surveyed"
+    },
+    {
+      "score": 48,
+      "lower": 0.4035,
+      "text": "Your organisation is ahead of about 40% of enterprises surveyed"
+    },
+    {
+      "score": 49,
+      "lower": 0.4252,
+      "text": "Your organisation is ahead of about 45% of enterprises surveyed"
+    },
+    {
+      "score": 50,
+      "lower": 0.4484,
+      "text": "Your organisation is ahead of about 45% of enterprises surveyed"
+    },
+    {
+      "score": 51,
+      "lower": 0.4649,
+      "text": "Your organisation is ahead of about 45% of enterprises surveyed"
+    },
+    {
+      "score": 52,
+      "lower": 0.4772,
+      "text": "Your organisation is ahead of about 50% of enterprises surveyed"
+    },
+    {
+      "score": 53,
+      "lower": 0.4957,
+      "text": "Your organisation is ahead of about 50% of enterprises surveyed"
+    },
+    {
+      "score": 54,
+      "lower": 0.5063,
+      "text": "Your organisation is ahead of about 50% of enterprises surveyed"
+    },
+    {
+      "score": 55,
+      "lower": 0.5172,
+      "text": "Your organisation is ahead of about 50% of enterprises surveyed"
+    },
+    {
+      "score": 56,
+      "lower": 0.5343,
+      "text": "Your organisation is ahead of about 55% of enterprises surveyed"
+    },
+    {
+      "score": 57,
+      "lower": 0.5494,
+      "text": "Your organisation is ahead of about 55% of enterprises surveyed"
+    },
+    {
+      "score": 58,
+      "lower": 0.5762,
+      "text": "Your organisation is ahead of about 60% of enterprises surveyed"
+    },
+    {
+      "score": 59,
+      "lower": 0.6075,
+      "text": "Your organisation is ahead of about 60% of enterprises surveyed"
+    },
+    {
+      "score": 60,
+      "lower": 0.6226,
+      "text": "Your organisation is ahead of about 60% of enterprises surveyed"
+    },
+    {
+      "score": 61,
+      "lower": 0.6411,
+      "text": "Your organisation is ahead of about 65% of enterprises surveyed"
+    },
+    {
+      "score": 62,
+      "lower": 0.6529,
+      "text": "Your organisation is ahead of about 65% of enterprises surveyed"
+    },
+    {
+      "score": 63,
+      "lower": 0.6797,
+      "text": "Your organisation is ahead of about 70% of enterprises surveyed"
+    },
+    {
+      "score": 64,
+      "lower": 0.6965,
+      "text": "Your organisation is ahead of about 70% of enterprises surveyed"
+    },
+    {
+      "score": 65,
+      "lower": 0.7244,
+      "text": "Your organisation is ahead of about 70% of enterprises surveyed"
+    },
+    {
+      "score": 66,
+      "lower": 0.7434,
+      "text": "Your organisation is ahead of about 75% of enterprises surveyed"
+    },
+    {
+      "score": 67,
+      "lower": 0.773,
+      "text": "Your organisation is ahead of about 75% of enterprises surveyed"
+    },
+    {
+      "score": 68,
+      "lower": 0.7971,
+      "text": "Your organisation is ahead of about 80% of enterprises surveyed"
+    },
+    {
+      "score": 69,
+      "lower": 0.8189,
+      "text": "Your organisation is ahead of about 80% of enterprises surveyed"
+    },
+    {
+      "score": 70,
+      "lower": 0.8384,
+      "text": "Your organisation is ahead of about 85% of enterprises surveyed"
+    },
+    {
+      "score": 71,
+      "lower": 0.8463,
+      "text": "Your organisation is ahead of about 85% of enterprises surveyed"
+    },
+    {
+      "score": 72,
+      "lower": 0.8513,
+      "text": "Your organisation is ahead of about 85% of enterprises surveyed"
+    },
+    {
+      "score": 73,
+      "lower": 0.8653,
+      "text": "Your organisation is ahead of about 85% of enterprises surveyed"
+    },
+    {
+      "score": 74,
+      "lower": 0.8759,
+      "text": "Your organisation is ahead of about 90% of enterprises surveyed"
+    },
+    {
+      "score": 75,
+      "lower": 0.8837,
+      "text": "Your organisation is ahead of about 90% of enterprises surveyed"
+    },
+    {
+      "score": 76,
+      "lower": 0.8938,
+      "text": "Your organisation is ahead of about 90% of enterprises surveyed"
+    },
+    {
+      "score": 77,
+      "lower": 0.8972,
+      "text": "Your organisation is ahead of about 90% of enterprises surveyed"
+    },
+    {
+      "score": 78,
+      "lower": 0.9061,
+      "text": "Your organisation is ahead of about 90% of enterprises surveyed"
+    },
+    {
+      "score": 79,
+      "lower": 0.9128,
+      "text": "Your organisation is ahead of about 90% of enterprises surveyed"
+    },
+    {
+      "score": 80,
+      "lower": 0.9279,
+      "text": "Your organisation is ahead of about 95% of enterprises surveyed"
+    },
+    {
+      "score": 81,
+      "lower": 0.9402,
+      "text": "Your organisation is ahead of about 95% of enterprises surveyed"
+    },
+    {
+      "score": 82,
+      "lower": 0.9452,
+      "text": "Your organisation is ahead of about 95% of enterprises surveyed"
+    },
+    {
+      "score": 83,
+      "lower": 0.9474,
+      "text": "Your organisation is ahead of about 95% of enterprises surveyed"
+    },
+    {
+      "score": 84,
+      "lower": 0.9564,
+      "text": "Your organisation is in the top 5% of enterprises surveyed"
+    },
+    {
+      "score": 85,
+      "lower": 0.9609,
+      "text": "Your organisation is in the top 5% of enterprises surveyed"
+    },
+    {
+      "score": 86,
+      "lower": 0.9659,
+      "text": "Your organisation is in the top 5% of enterprises surveyed"
+    },
+    {
+      "score": 87,
+      "lower": 0.9709,
+      "text": "Your organisation is in the top 5% of enterprises surveyed"
+    },
+    {
+      "score": 88,
+      "lower": 0.9776,
+      "text": "Your organisation is in the top 5% of enterprises surveyed"
+    },
+    {
+      "score": 89,
+      "lower": 0.9826,
+      "text": "Your organisation is in the top 5% of enterprises surveyed"
+    },
+    {
+      "score": 90,
+      "lower": 0.9838,
+      "text": "Your organisation is in the top 5% of enterprises surveyed"
+    },
+    {
+      "score": 91,
+      "lower": 0.9871,
+      "text": "Your organisation is in the top 5% of enterprises surveyed"
+    },
+    {
+      "score": 92,
+      "lower": 0.9877,
+      "text": "Your organisation is in the top 5% of enterprises surveyed"
+    },
+    {
+      "score": 93,
+      "lower": 0.9883,
+      "text": "Your organisation is in the top 5% of enterprises surveyed"
+    },
+    {
+      "score": 94,
+      "lower": 0.9933,
+      "text": "Your organisation is in the top 5% of enterprises surveyed"
+    },
+    {
+      "score": 95,
+      "lower": 0.995,
+      "text": "Your organisation is in the top 5% of enterprises surveyed"
+    },
+    {
+      "score": 96,
+      "lower": 0.9955,
+      "text": "Your organisation is in the top 5% of enterprises surveyed"
+    },
+    {
+      "score": 97,
+      "lower": 0.9961,
+      "text": "Your organisation is in the top 5% of enterprises surveyed"
+    },
+    {
+      "score": 98,
+      "lower": 0.9978,
+      "text": "Your organisation is in the top 5% of enterprises surveyed"
+    },
+    {
+      "score": 99,
+      "lower": 0.9983,
+      "text": "Your organisation is in the top 5% of enterprises surveyed"
+    },
+    {
+      "score": 100,
+      "lower": 0.9992,
+      "text": "Your organisation is in the top 5% of enterprises surveyed"
+    }
+  ],
+  "blindSpots": {
+    "Finance": {
+      "title": "Finance blind spot",
+      "copy": "Finance is the function least convinced of AI's return—only 35% of Finance leaders report significant or transformational value (vs. 50% of Tax and 52% of IT), while 25% see limited or no measurable value yet. Before approving or cutting tax tech spend, verify whether your team is tracking hard time savings rather than relying on broad AI claims."
+    },
+    "Tax": {
+      "title": "Tax blind spot",
+      "copy": "Over half of Tax leaders (51%) report using AI agents, and 50% see significant or transformational value—yet only 35% of Finance leaders (who typically approve the spend) see that same payoff. To secure funding, anchor your business case on documented time savings and faster audit notice responses rather than technical features."
+    },
+    "IT": {
+      "title": "IT blind spot",
+      "copy": "While 52% of IT leaders report significant or transformational value from AI in indirect tax, only 35% of Finance budget-holders agree. In addition, while 68% of top-tier IT teams scope indirect tax into major systems projects from day one, tax specialists join at requirements only 35% of the time—ensure tax rules are embedded early so late-stage rework doesn't stall go-live."
+    },
+    "C-Suite": {
+      "title": "C-suite blind spot",
+      "copy": "17% of C-Suite leaders believe continuous AI monitoring catches most indirect tax errors, compared to just 3% of Managers on the ground—where 37% say errors are still caught through manual scheduled reviews. Stress-test whether your actual transaction controls match leadership's view."
+    },
+    "C-Minus-1": {
+      "title": "VP / Director blind spot",
+      "copy": "At the C-Minus-1 level, only 8% report continuous AI error monitoring (half the C-Suite rate of 17%), while 35% rely on built-in ERP rule controls. Your biggest leverage point is bridging executive expectations with operational reality—especially since fewer than 45% of self-described 'AI agent' workflows actually run end-to-end without human intervention."
+    },
+    "Manager": {
+      "title": "Manager blind spot",
+      "copy": "Only 3% of Managers report continuous AI error monitoring on the ground (compared to 17% of C-Suite leaders), with 37% relying on scheduled manual reviews. Because leadership often assumes automation is further along than it is, documenting manual review hours and rework rates is the fastest way to justify better tooling."
+    }
+  },
+  "risks": [
+    {
+      "id": "reactive_detection",
+      "title": "Reactive error detection",
+      "severity": "High",
+      "issue": "Indirect tax errors are primarily caught manually or by external parties rather than continuous automated or AI-driven monitoring, increasing audit exposure and late-filing penalties.",
+      "actions": [
+        "Deploy continuous AI-based transaction monitoring to flag tax anomalies in real time.",
+        "Transition away from ad-hoc manual reviews toward automated pre-filing controls."
+      ],
+      "condition": "Error detection (B2) is incidental, external party, or scheduled manual review"
+    },
+    {
+      "id": "governance_gaps",
+      "title": "Governance & control blind spots",
+      "severity": "High",
+      "issue": "Critical AI governance safeguards, such as written policies, human-approval thresholds, audit logging, or EU AI Act readiness, are missing or incomplete, creating regulatory and compliance risk.",
+      "actions": [
+        "Establish a written AI tax policy with defined human-in-the-loop approval thresholds and full audit logging.",
+        "Complete an EU AI Act readiness assessment and formalise vendor risk and accuracy monitoring reviews."
+      ],
+      "condition": "Any governance practice (B11:B18) is \"No\" or \"Don't know\""
+    },
+    {
+      "id": "executive_sponsorship",
+      "title": "Lack of executive ownership & sponsorship",
+      "severity": "High",
+      "issue": "Without an accountable executive owner, dedicated budget, or regular board-level visibility, AI compliance initiatives risk stalling or operating without strategic alignment.",
+      "actions": [
+        "Appoint a named executive owner with dedicated budget for AI in indirect tax workflows.",
+        "Add indirect tax AI performance and risk to the regular executive-committee agenda."
+      ],
+      "condition": "Executive owner (B7) or budget (B8) is \"No\", or board discussion (B3) is rare/reactive"
+    },
+    {
+      "id": "measurable_value",
+      "title": "Lack of measurable AI value",
+      "severity": "Medium",
+      "issue": "Despite investments or active deployments, the organisation has not yet realised measurable value from AI in indirect tax workflows, indicating misaligned use cases or adoption friction.",
+      "actions": [
+        "Benchmark baseline cycle times and error rates to quantify AI impact across high-volume tax workflows.",
+        "Reallocate effort toward high-ROI use cases such as anomaly detection and data reconciliation."
+      ],
+      "condition": "Measurable AI value (B4) is \"No measurable value yet\" or \"Limited/unclear value\""
+    },
+    {
+      "id": "stalled_automation",
+      "title": "Stalled core compliance automation",
+      "severity": "Medium",
+      "issue": "Core compliance process steps (classification, exemption certificates, reconciliation, filings, or audit response) remain inactive or stuck in early piloting, leaving manual bottlenecks in place.",
+      "actions": [
+        "Prioritise moving high-volume steps (data reconciliation and returns preparation) from pilot to production.",
+        "Define clear production readiness milestones for any inactive compliance process steps."
+      ],
+      "condition": "2 or more compliance process steps (B21:B26) are \"Not active\" or \"Piloting\""
+    },
+    {
+      "id": "fragmented_coverage",
+      "title": "Fragmented AI activity coverage",
+      "severity": "Medium",
+      "issue": "AI agents are not yet utilised across key day-to-day compliance activities—such as regulatory monitoring, evidence gathering, and control testing—limiting end-to-end operational efficiency.",
+      "actions": [
+        "Expand AI agent usage into unaddressed compliance activities like regulatory change monitoring and audit evidence gathering.",
+        "Standardise cross-system task routing and control monitoring to reduce manual handoffs."
+      ],
+      "condition": "4 or more compliance activities (B29:B40) are \"Do not use AI for this\""
+    }
+  ],
+  "cohortColumns": {
+    "All enterprises": 0,
+    "Low": 1,
+    "Mid-low": 2,
+    "Mid-high": 3,
+    "High": 4,
+    "United States of America": 5,
+    "Europe": 6,
+    "$250M-$499M": 7,
+    "$500M-$999M": 8,
+    "$1B+": 9
+  }
+};
+
+    const questions = [...CONFIG.profileQuestions, ...CONFIG.questions];
+    const evaluativeQuestions = CONFIG.questions;
+    const cohorts = [
+      "All enterprises",
+      "Top performers",
+      "Peers in your region",
+      "Peers of your size",
+      "Peers in your tier",
+    ];
+    const steps = [
+      ...questions.slice(0, 7).map((question) => ({ type: "single", items: [question] })),
+      ...[
+        [7, 9],
+        [9, 17],
+        [17, 23],
+        [23, 35],
+      ].map(([start, end]) => ({ type: "matrix", items: questions.slice(start, end) })),
+    ];
+
+    let answers = loadSession();
+    let step = 0;
+    let cohort = cohorts[0];
+
+    const $ = (id) => document.getElementById(id);
+    const esc = (value) =>
+      String(value).replace(
+        /[&<>"']/g,
+        (character) =>
+          ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
+            character
           ],
-        },
-        {
-          id: "q8",
-          title:
-            "How often is indirect tax and compliance discussed at the board or executive-committee level at your organisation?",
-          hint: "Choose one answer.",
-          options: [
-            "It's a standing item, reviewed on a regular cadence",
-            "It's discussed periodically, as part of broader finance or risk updates",
-            "It comes up only when a specific problem or event arises",
-            "It is rarely or never discussed at that level",
-            "Not sure / I don't have visibility into the board agenda / Not applicable",
-          ],
-        },
-        {
-          id: "q9",
-          title:
-            "Based on your experience so far, how much measurable value has your organisation realised from AI in indirect tax and compliance workflows?",
-          hint: "Choose one answer.",
-          options: [
-            "No measurable value yet",
-            "Limited/unclear value",
-            "Moderate value in specific areas",
-            "Significant value across multiple workflows",
-            "Transformational impact on how work is done",
-            "Don’t Know/ Not Sure",
-          ],
-        },
-        {
-          id: "q12",
-          title: "A named executive owner accountable for AI in indirect tax and compliance",
-          hint: "Please indicate whether each of the following is in place at your organisation today.",
-          options: ["Yes", "No", "In progress", "Don't know"],
-        },
-        {
-          id: "q13",
-          title: "A dedicated budget for AI in indirect tax and compliance",
-          hint: "Please indicate whether each of the following is in place at your organisation today.",
-          options: ["Yes", "No", "In progress", "Don't know"],
-        },
-        {
-          id: "q16",
-          title:
-            "A written AI policy that specifically covers indirect tax and compliance workflows",
-          hint: "Please indicate whether each of the following governance practices is in place.",
-          options: ["Yes", "No", "In progress", "Don't know"],
-        },
-        {
-          id: "q17",
-          title: "Defined human-approval thresholds by risk tier",
-          hint: "Please indicate whether each of the following governance practices is in place.",
-          options: ["Yes", "No", "In progress", "Don't know"],
-        },
-        {
-          id: "q18",
-          title: "Audit logging of all actions taken by AI in these workflows",
-          hint: "Please indicate whether each of the following governance practices is in place.",
-          options: ["Yes", "No", "In progress", "Don't know"],
-        },
-        {
-          id: "q19",
-          title: "Pre-deployment model or vendor risk review",
-          hint: "Please indicate whether each of the following governance practices is in place.",
-          options: ["Yes", "No", "In progress", "Don't know"],
-        },
-        {
-          id: "q20",
-          title: "Post-deployment monitoring of AI accuracy",
-          hint: "Please indicate whether each of the following governance practices is in place.",
-          options: ["Yes", "No", "In progress", "Don't know"],
-        },
-        {
-          id: "q21",
-          title: "A documented escalation path for AI error",
-          hint: "Please indicate whether each of the following governance practices is in place.",
-          options: ["Yes", "No", "In progress", "Don't know"],
-        },
-        {
-          id: "q22",
-          title: "An EU AI Act readiness assessment covering these workflows",
-          hint: "Please indicate whether each of the following governance practices is in place.",
-          options: ["Yes", "No", "In progress", "Don't know"],
-        },
-        {
-          id: "q23",
-          title: "A standing cross-functional Tax, IT and Finance forum with a defined cadence",
-          hint: "Please indicate whether each of the following governance practices is in place.",
-          options: ["Yes", "No", "In progress", "Don't know"],
-        },
-        {
-          id: "q26",
-          title: "Setup & product classification",
-          hint: "For each step of the compliance process below, please indicate your current AI agent deployment status.",
-          options: [
-            "Live & scaling",
-            "Live in production",
-            "In implementation",
-            "Piloting",
-            "Not active",
-            "Not sure",
-          ],
-        },
-        {
-          id: "q27",
-          title: "Ongoing configuration maintenance",
-          hint: "For each step of the compliance process below, please indicate your current AI agent deployment status.",
-          options: [
-            "Live & scaling",
-            "Live in production",
-            "In implementation",
-            "Piloting",
-            "Not active",
-            "Not sure",
-          ],
-        },
-        {
-          id: "q28",
-          title: "Exemption certificate management",
-          hint: "For each step of the compliance process below, please indicate your current AI agent deployment status.",
-          options: [
-            "Live & scaling",
-            "Live in production",
-            "In implementation",
-            "Piloting",
-            "Not active",
-            "Not sure",
-          ],
-        },
-        {
-          id: "q29",
-          title: "Data quality & reconciliation",
-          hint: "For each step of the compliance process below, please indicate your current AI agent deployment status.",
-          options: [
-            "Live & scaling",
-            "Live in production",
-            "In implementation",
-            "Piloting",
-            "Not active",
-            "Not sure",
-          ],
-        },
-        {
-          id: "q30",
-          title: "Returns preparation & filing",
-          hint: "For each step of the compliance process below, please indicate your current AI agent deployment status.",
-          options: [
-            "Live & scaling",
-            "Live in production",
-            "In implementation",
-            "Piloting",
-            "Not active",
-            "Not sure",
-          ],
-        },
-        {
-          id: "q31",
-          title: "Notice & audit response",
-          hint: "For each step of the compliance process below, please indicate your current AI agent deployment status.",
-          options: [
-            "Live & scaling",
-            "Live in production",
-            "In implementation",
-            "Piloting",
-            "Not active",
-            "Not sure",
-          ],
-        },
-        {
-          id: "q34",
-          title: "Monitoring regulatory changes",
-          hint: "Which of the following indirect tax compliance activities do you use AI agents for today?",
-          options: [
-            "Do not use AI for this",
-            "Use AI for parts of this",
-            "Use AI for most of this",
-            "An AI agent handles this entirely",
-          ],
-        },
-        {
-          id: "q35",
-          title: "Identifying compliance risks",
-          hint: "Which of the following indirect tax compliance activities do you use AI agents for today?",
-          options: [
-            "Do not use AI for this",
-            "Use AI for parts of this",
-            "Use AI for most of this",
-            "An AI agent handles this entirely",
-          ],
-        },
-        {
-          id: "q36",
-          title: "Detecting anomalies or exceptions",
-          hint: "Which of the following indirect tax compliance activities do you use AI agents for today?",
-          options: [
-            "Do not use AI for this",
-            "Use AI for parts of this",
-            "Use AI for most of this",
-            "An AI agent handles this entirely",
-          ],
-        },
-        {
-          id: "q37",
-          title: "Preparing filings",
-          hint: "Which of the following indirect tax compliance activities do you use AI agents for today?",
-          options: [
-            "Do not use AI for this",
-            "Use AI for parts of this",
-            "Use AI for most of this",
-            "An AI agent handles this entirely",
-          ],
-        },
-        {
-          id: "q38",
-          title: "Maintaining tax rules and configurations",
-          hint: "Which of the following indirect tax compliance activities do you use AI agents for today?",
-          options: [
-            "Do not use AI for this",
-            "Use AI for parts of this",
-            "Use AI for most of this",
-            "An AI agent handles this entirely",
-          ],
-        },
-        {
-          id: "q39",
-          title: "Managing exemption certificates",
-          hint: "Which of the following indirect tax compliance activities do you use AI agents for today?",
-          options: [
-            "Do not use AI for this",
-            "Use AI for parts of this",
-            "Use AI for most of this",
-            "An AI agent handles this entirely",
-          ],
-        },
-        {
-          id: "q40",
-          title: "Responding to notices",
-          hint: "Which of the following indirect tax compliance activities do you use AI agents for today?",
-          options: [
-            "Do not use AI for this",
-            "Use AI for parts of this",
-            "Use AI for most of this",
-            "An AI agent handles this entirely",
-          ],
-        },
-        {
-          id: "q41",
-          title: "Preparing audit documentation",
-          hint: "Which of the following indirect tax compliance activities do you use AI agents for today?",
-          options: [
-            "Do not use AI for this",
-            "Use AI for parts of this",
-            "Use AI for most of this",
-            "An AI agent handles this entirely",
-          ],
-        },
-        {
-          id: "q42",
-          title: "Gathering supporting evidence",
-          hint: "Which of the following indirect tax compliance activities do you use AI agents for today?",
-          options: [
-            "Do not use AI for this",
-            "Use AI for parts of this",
-            "Use AI for most of this",
-            "An AI agent handles this entirely",
-          ],
-        },
-        {
-          id: "q43",
-          title: "Coordinating activities across systems",
-          hint: "Which of the following indirect tax compliance activities do you use AI agents for today?",
-          options: [
-            "Do not use AI for this",
-            "Use AI for parts of this",
-            "Use AI for most of this",
-            "An AI agent handles this entirely",
-          ],
-        },
-        {
-          id: "q44",
-          title: "Routing tasks and approvals",
-          hint: "Which of the following indirect tax compliance activities do you use AI agents for today?",
-          options: [
-            "Do not use AI for this",
-            "Use AI for parts of this",
-            "Use AI for most of this",
-            "An AI agent handles this entirely",
-          ],
-        },
-        {
-          id: "q45",
-          title: "Monitoring compliance controls",
-          hint: "Which of the following indirect tax compliance activities do you use AI agents for today?",
-          options: [
-            "Do not use AI for this",
-            "Use AI for parts of this",
-            "Use AI for most of this",
-            "An AI agent handles this entirely",
-          ],
-        },
-      ];
-      const roleCopy = {
-        Finance:
-          "Finance is the function least convinced of AI's return—only 35% of Finance leaders report significant or transformational value (vs. 50% of Tax and 52% of IT), while 25% see limited or no measurable value yet. Before approving or cutting tax tech spend, verify whether your team is tracking hard time savings rather than relying on broad AI claims.",
-        Tax: "Over half of Tax leaders (51%) report using AI agents, and 50% see significant or transformational value—yet only 35% of Finance leaders (who typically approve the spend) see that same payoff. To secure funding, anchor your business case on documented time savings and faster audit notice responses rather than technical features.",
-        IT: "While 52% of IT leaders report significant or transformational value from AI in indirect tax, only 35% of Finance budget-holders agree. In addition, while 68% of top-tier IT teams scope indirect tax into major systems projects from day one, tax specialists join at requirements only 35% of the time—ensure tax rules are embedded early so late-stage rework doesn't stall go-live.",
-      };
-      const levelCopy = {
-        "C-Suite":
-          "17% of C-Suite leaders believe continuous AI monitoring catches most indirect tax errors, compared to just 3% of Managers on the ground—where 37% say errors are still caught through manual scheduled reviews. Stress-test whether your actual transaction controls match leadership's view.",
-        "C-Minus-1":
-          "At the C-Minus-1 level, only 8% report continuous AI error monitoring (half the C-Suite rate of 17%), while 35% rely on built-in ERP rule controls. Your biggest leverage point is bridging executive expectations with operational reality—especially since fewer than 45% of self-described 'AI agent' workflows actually run end-to-end without human intervention.",
-        Manager:
-          "Only 3% of Managers report continuous AI error monitoring on the ground (compared to 17% of C-Suite leaders), with 37% relying on scheduled manual reviews. Because leadership often assumes automation is further along than it is, documenting manual review hours and rework rates is the fastest way to justify better tooling.",
-      };
-      const cohorts = [
-        "All enterprises",
-        "Top performers",
-        "Peers in your region",
-        "Peers of your size",
-        "Peers in your tier",
-      ];
-      const cohortColumns = {
-        "All enterprises": 0,
-        "Peers in your tier": 1,
-        "Top performers": 2,
-        "Peers in your region": 3,
-        "Peers of your size": 4,
-      };
-      let answers = {},
-        step = 0,
-        cohort = cohorts[0];
-      const $ = (id) => document.getElementById(id);
-      const esc = (s) =>
-        String(s).replace(
-          /[&<>"']/g,
-          (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
-        );
-      const steps = [
-        ...questions.slice(0, 7).map((q) => ({ type: "single", items: [q] })),
-        ...[
-          [7, 9],
-          [9, 17],
-          [17, 23],
-          [23, 35],
-        ].map(([a, b]) => ({ type: "matrix", items: questions.slice(a, b) })),
-      ];
-      function canContinue() {
-        return steps[step].items.every((q) => !!answers[q.id]);
+      );
+
+    function loadSession() {
+      try {
+        const saved = JSON.parse(sessionStorage.getItem("vertex-compops-v10") || "{}");
+        return saved && typeof saved === "object" ? saved : {};
+      } catch (error) {
+        return {};
       }
-      function updateNext() {
-        let current = steps[step];
-        $("next").disabled = !canContinue();
-        $("next").textContent = step === steps.length - 1 ? "See my results →" : "Continue →";
-        let mp = $("matrixProgress");
-        if (mp)
-          mp.textContent = `${current.items.filter((q) => answers[q.id]).length} of ${current.items.length} rows answered`;
+    }
+
+    function saveSession() {
+      try {
+        sessionStorage.setItem("vertex-compops-v10", JSON.stringify(answers));
+      } catch (error) {
+        // The calculator continues to work if browser storage is unavailable.
       }
-      function draw() {
-        let current = steps[step],
-          q = current.items[0];
-        $("questionnaire").classList.toggle("matrix-mode", current.type === "matrix");
-        $("stepLabel").textContent = `Step ${step + 1} of ${steps.length}`;
-        $("remaining").textContent = `${steps.length - step - 1} remaining`;
-        let percent = Math.round((step / steps.length) * 100);
-        $("progress").setAttribute("aria-valuenow", percent);
-        $("bar").style.width = percent + "%";
-        let number = "";
-        if (current.type === "single") {
-          $("question").innerHTML =
-            `${number}<h2 class="question-title">${esc(q.title)}</h2><p class="hint">${esc(q.hint)}</p><div class="options" role="group" aria-label="${esc(q.title)}">${q.options.map((o, i) => `<button class="option" data-index="${i}" aria-pressed="${answers[q.id] === o}"><span>${esc(o)}</span><span class="radio" aria-hidden="true"></span></button>`).join("")}</div>`;
-          document.querySelectorAll(".option").forEach(
-            (b) =>
-              (b.onclick = () => {
-                answers[q.id] = q.options[+b.dataset.index];
-                draw();
-              }),
-          );
-        } else {
-          let cols = q.options;
-          $("question").innerHTML =
-            `${number}<h2 class="question-title">${esc(q.hint)}</h2><p class="matrix-help">Choose one answer for each row.</p><div class="matrix-wrap"><table class="matrix"><thead><tr><th scope="col">Item</th>${cols.map((o) => `<th scope="col">${esc(o)}</th>`).join("")}</tr></thead><tbody>${current.items.map((item, ri) => `<tr><th scope="row">${esc(item.title)}</th>${cols.map((o, oi) => `<td><label><input type="radio" name="${esc(item.id)}" data-row="${ri}" data-opt="${oi}" aria-label="${esc(item.title)}: ${esc(o)}" ${answers[item.id] === o ? "checked" : ""}><span class="mobile-answer">${esc(o)}</span></label></td>`).join("")}</tr>`).join("")}</tbody></table></div><p class="matrix-progress" id="matrixProgress" aria-live="polite"></p>`;
-          document.querySelectorAll(".matrix input").forEach(
-            (input) =>
-              (input.onchange = () => {
-                let item = current.items[+input.dataset.row];
-                answers[item.id] = cols[+input.dataset.opt];
-                updateNext();
-              }),
-          );
-        }
-        $("back").disabled = step === 0;
-        updateNext();
+    }
+
+    function canContinue() {
+      return steps[step].items.every((question) => Boolean(answers[question.id]));
+    }
+
+    function updateNext() {
+      const current = steps[step];
+      $("next").disabled = !canContinue();
+      $("next").textContent = step === steps.length - 1 ? "See my results →" : "Continue →";
+      const matrixProgress = $("matrixProgress");
+      if (matrixProgress) {
+        const answered = current.items.filter((question) => answers[question.id]).length;
+        matrixProgress.textContent = `${answered} of ${current.items.length} rows answered`;
       }
-      $("back").onclick = () => {
-        if (step > 0) {
-          step--;
-          draw();
-          window.scrollTo({
-            top: Math.max(0, $("question").getBoundingClientRect().top + window.scrollY - 24),
-            behavior: "smooth",
-          });
-        }
-      };
-      $("next").onclick = () => {
-        if (!canContinue()) return;
-        if (step < steps.length - 1) {
-          step++;
-          draw();
-          window.scrollTo({
-            top: Math.max(0, $("question").getBoundingClientRect().top + window.scrollY - 24),
-            behavior: "smooth",
-          });
-        } else showResults();
-      };
-      $("preview").onclick = () => {
-        answers = {
-          region: "Europe",
-          revenue: "$250M-$499M",
-          role: "Tax",
-          level: "C-Suite",
-          detection: "A person conducting scheduled review",
-          q8: "It's discussed periodically, as part of broader finance or risk updates",
-          q9: "No measurable value yet",
-          q12: "Yes",
-          q13: "In progress",
-          q16: "In progress",
-          q17: "In progress",
-          q18: "Yes",
-          q19: "Yes",
-          q20: "No",
-          q21: "No",
-          q22: "Yes",
-          q23: "Yes",
-          q26: "Live & scaling",
-          q27: "Live & scaling",
-          q28: "Live & scaling",
-          q29: "Live & scaling",
-          q30: "Live & scaling",
-          q31: "Live & scaling",
-          q34: "Do not use AI for this",
-          q35: "Do not use AI for this",
-          q36: "Use AI for parts of this",
-          q37: "Do not use AI for this",
-          q38: "Use AI for parts of this",
-          q39: "Do not use AI for this",
-          q40: "An AI agent handles this entirely",
-          q41: "Do not use AI for this",
-          q42: "Do not use AI for this",
-          q43: "An AI agent handles this entirely",
-          q44: "An AI agent handles this entirely",
-          q45: "Use AI for parts of this",
-        };
-        showResults();
-      };
-      $("edit").onclick = () => {
-        $("results").classList.remove("active");
-        $("questionnaire").classList.remove("hidden");
-        $("preview").classList.remove("hidden");
-        step = 0;
-        draw();
-        window.scrollTo(0, 0);
-      };
-      const benchmarks = {
-        detection: [
-          "A person conducting scheduled review",
-          [0.2696951065, 0.2663731955, 0.06247602124, 0.2902084392, 0.3243041554],
-        ],
-        q8: [
-          "It's discussed periodically, as part of broader finance or risk updates",
-          [0.4150009869, 0.2756195926, 0.2186660743, 0.4195831215, 0.4863318583],
-        ],
-        q9: [
-          "No measurable value yet",
-          [0.06538640974, 0.2740284125, 0, 0.05929344151, 0.04468192649],
-        ],
-        q12: ["Yes", [0.575464503, 0.5411943068, 0.9279411195, 0.5201656525, 0.5413242833]],
-        q13: ["In progress", [0.1942342799, 0.2752734829, 0, 0.204158215, 0.1678316124]],
-        q16: [
-          "In progress",
-          [0.2424391481, 0.337294316, 0.05602944025, 0.2722109533, 0.2240956026],
-        ],
-        q17: [
-          "In progress",
-          [0.1947251521, 0.2522760838, 0.05602944025, 0.1762440838, 0.2088815077],
-        ],
-        q18: ["Yes", [0.5185294118, 0.4833662253, 0.8281619214, 0.4662947938, 0.5453678966]],
-        q19: ["Yes", [0.567658215, 0.5521100989, 0.7680883207, 0.4940804598, 0.5228897393]],
-        q20: ["No", [0.1853306288, 0.1822670657, 0.05992639938, 0.211152806, 0.1678316124]],
-        q21: ["No", [0.2449320487, 0.2186112164, 0.1400736006, 0.3070554429, 0.2422557585]],
-        q22: ["Yes", [0.4158052738, 0.3928404323, 0.7598527988, 0.4557065585, 0.3472452885]],
-        q23: ["Yes", [0.5446146045, 0.5101590579, 0.815882239, 0.4766260987, 0.5414614774]],
-      };
-      const sample = {
-        detection: "A person conducting scheduled review",
-        q8: "It's discussed periodically, as part of broader finance or risk updates",
-        q9: "No measurable value yet",
-        q12: "Yes",
-        q13: "In progress",
-        q16: "In progress",
-        q17: "In progress",
-        q18: "Yes",
-        q19: "Yes",
-        q20: "No",
-        q21: "No",
-        q22: "Yes",
-        q23: "Yes",
-        ...Object.fromEntries(
-          Array.from({ length: 6 }, (_, i) => ["q" + (26 + i), "Live & scaling"]),
-        ),
-        q34: "Do not use AI for this",
-        q35: "Do not use AI for this",
-        q36: "Use AI for parts of this",
-        q37: "Do not use AI for this",
-        q38: "Use AI for parts of this",
-        q39: "Do not use AI for this",
-        q40: "An AI agent handles this entirely",
-        q41: "Do not use AI for this",
-        q42: "Do not use AI for this",
-        q43: "An AI agent handles this entirely",
-        q44: "An AI agent handles this entirely",
-        q45: "Use AI for parts of this",
-      };
-      const riskItems = [
-        {
-          test: () =>
-            [
-              "A person conducting scheduled review",
-              "An internal person noticing incidentally",
-              "An external party identifying it (auditor, tax authority, customer, or vendor)",
-            ].includes(answers.detection),
-          severity: "High",
-          title: "Reactive error detection",
-          issue:
-            "Indirect tax errors are primarily caught manually or by external parties rather than continuous automated or AI-driven monitoring, increasing audit exposure and late-filing penalties.",
-          actions: [
-            "Deploy continuous AI-based transaction monitoring to flag tax anomalies in real time.",
-            "Transition away from ad-hoc manual reviews toward automated pre-filing controls.",
-          ],
-        },
-        {
-          test: () =>
-            Array.from({ length: 8 }, (_, i) => answers["q" + (16 + i)]).some(
-              (v) => v === "No" || v === "Don't know",
-            ),
-          severity: "High",
-          title: "Governance & control blind spots",
-          issue:
-            "Critical AI governance safeguards, such as written policies, human-approval thresholds, audit logging, or EU AI Act readiness, are missing or incomplete, creating regulatory and compliance risk.",
-          actions: [
-            "Establish a written AI tax policy with defined human-in-the-loop approval thresholds and full audit logging.",
-            "Complete an EU AI Act readiness assessment and formalise vendor risk and accuracy monitoring reviews.",
-          ],
-        },
-        {
-          test: () => ["No measurable value yet", "Limited/unclear value"].includes(answers.q9),
-          severity: "Medium",
-          title: "Lack of measurable AI value",
-          issue:
-            "Despite investments or active deployments, the organisation has not yet realised measurable value from AI in indirect tax workflows, indicating misaligned use cases or adoption friction.",
-          actions: [
-            "Benchmark baseline cycle times and error rates to quantify AI impact across high-volume tax workflows.",
-            "Reallocate effort toward high-ROI use cases such as anomaly detection and data reconciliation.",
-          ],
-        },
-        {
-          test: () =>
-            Array.from({ length: 12 }, (_, i) => answers["q" + (34 + i)]).filter(
-              (v) => v === "Do not use AI for this",
-            ).length >= 4,
-          severity: "Medium",
-          title: "Fragmented AI activity coverage",
-          issue:
-            "AI agents are not yet utilised across key day-to-day compliance activities—such as regulatory monitoring, evidence gathering, and control testing—limiting end-to-end operational efficiency.",
-          actions: [
-            "Expand AI agent usage into unaddressed compliance activities like regulatory change monitoring and audit evidence gathering.",
-            "Standardise cross-system task routing and control monitoring to reduce manual handoffs.",
-          ],
-        },
-      ];
-      function showResults() {
-        $("questionnaire").classList.add("hidden");
-        $("results").classList.add("active");
-        $("preview").classList.add("hidden");
-        const matchesSample = Object.entries(sample).every(([key, val]) => answers[key] === val);
-        $("tier").textContent = matchesSample ? "Mid-low" : "—";
-        $("percentile").textContent = matchesSample ? "52nd" : "—";
-        $("percentileFill").style.width = matchesSample ? "52%" : "0%";
-        if (matchesSample) {
-          $("percentileTrack").setAttribute("aria-valuenow", "52");
-          $("percentileTrack").setAttribute("aria-valuetext", "52nd percentile");
-        } else {
-          $("percentileTrack").removeAttribute("aria-valuenow");
-          $("percentileTrack").setAttribute("aria-valuetext", "Not available");
-        }
-        document
-          .querySelectorAll(".scale span")
-          .forEach((el) =>
-            el.classList.toggle("selected", matchesSample && el.textContent === "Mid-low"),
-          );
-        $("dimensions").innerHTML = [
-          ["Operational vigilance", "D", "Foundational"],
-          ["Regulatory adaptability", "C", "Developing"],
-          ["Position defensibility", "B", "Advanced"],
-          ["Governance maturity", "B", "Advanced"],
-        ]
-          .map(
-            ([name, grade, descriptor]) =>
-              `<div class="card ${matchesSample ? `grade-${grade}` : ""}"><h3>${esc(name)}</h3><div class="rating">${matchesSample ? grade : "—"}</div>${matchesSample ? `<span class="badge">${esc(descriptor)}</span>` : ""}</div>`,
-          )
-          .join("");
-        const titles = {
-          Finance: "Finance blind spot",
-          Tax: "Tax blind spot",
-          IT: "IT blind spot",
-          "C-Suite": "C-suite blind spot",
-          "C-Minus-1": "VP / Director blind spot",
-          Manager: "Manager blind spot",
-        };
-        $("blindspots").innerHTML = [answers.role, answers.level]
-          .map(
-            (key, i) =>
-              `<article class="card"><h3>${esc(titles[key] || "Blind spot")}</h3><p>${esc((i === 0 ? roleCopy : levelCopy)[key] || "")}</p></article>`,
-          )
-          .join("");
-        let active = riskItems.filter((r) => r.test());
-        $("risk").innerHTML = active.length
-          ? active
+    }
+
+    function draw() {
+      const current = steps[step];
+      const question = current.items[0];
+      $("questionnaire").classList.toggle("matrix-mode", current.type === "matrix");
+      $("stepLabel").textContent = `Step ${step + 1} of ${steps.length}`;
+      $("remaining").textContent = `${steps.length - step - 1} remaining`;
+
+      const percent = Math.round((step / (steps.length - 1)) * 100);
+      $("progress").setAttribute("aria-valuenow", String(percent));
+      $("bar").style.width = `${percent}%`;
+
+      if (current.type === "single") {
+        $("question").innerHTML = `
+          <h2 class="question-title">${esc(question.title)}</h2>
+          <p class="hint">${esc(question.hint)}</p>
+          <div class="options" role="group" aria-label="${esc(question.title)}">
+            ${question.options
               .map(
-                (r) =>
-                  `<details class="card risk"><summary><span class="severity ${r.severity.toLowerCase()}">${r.severity} severity</span><span class="risk-title">${esc(r.title)}</span><span class="risk-chevron" aria-hidden="true">+</span></summary><div class="risk-content"><p>${esc(r.issue)}</p><strong>Recommended actions</strong><ul>${r.actions.map((a) => `<li>${esc(a)}</li>`).join("")}</ul></div></details>`,
+                (option, index) => `
+                  <button
+                    type="button"
+                    class="option"
+                    data-index="${index}"
+                    aria-pressed="${answers[question.id] === option}"
+                  >
+                    <span>${esc(option)}</span>
+                    <span class="radio" aria-hidden="true"></span>
+                  </button>
+                `,
               )
-              .join("")
-          : '<div class="card">No risks to show.</div>';
-        drawComparison();
-        window.scrollTo(0, 0);
-        $("results").focus();
+              .join("")}
+          </div>
+        `;
+
+        document.querySelectorAll(".option").forEach((button) => {
+          button.addEventListener("click", () => {
+            answers[question.id] = question.options[Number(button.dataset.index)];
+            saveSession();
+            document.querySelectorAll(".option").forEach((optionButton) => {
+              optionButton.setAttribute(
+                "aria-pressed",
+                String(optionButton === button),
+              );
+            });
+            updateNext();
+          });
+        });
+      } else {
+        const columns = question.options;
+        $("question").innerHTML = `
+          <h2 class="question-title">${esc(question.hint)}</h2>
+          <p class="matrix-help">Choose one answer for each row.</p>
+          <div class="matrix-wrap">
+            <table class="matrix">
+              <thead>
+                <tr>
+                  <th scope="col">Item</th>
+                  ${columns.map((option) => `<th scope="col">${esc(option)}</th>`).join("")}
+                </tr>
+              </thead>
+              <tbody>
+                ${current.items
+                  .map(
+                    (item, rowIndex) => `
+                      <tr>
+                        <th scope="row">${esc(item.title)}</th>
+                        ${columns
+                          .map(
+                            (option, optionIndex) => `
+                              <td>
+                                <label>
+                                  <input
+                                    type="radio"
+                                    name="${esc(item.id)}"
+                                    data-row="${rowIndex}"
+                                    data-option="${optionIndex}"
+                                    aria-label="${esc(item.title)}: ${esc(option)}"
+                                    ${answers[item.id] === option ? "checked" : ""}
+                                  />
+                                  <span class="mobile-answer">${esc(option)}</span>
+                                </label>
+                              </td>
+                            `,
+                          )
+                          .join("")}
+                      </tr>
+                    `,
+                  )
+                  .join("")}
+              </tbody>
+            </table>
+          </div>
+          <p class="matrix-progress" id="matrixProgress" aria-live="polite"></p>
+        `;
+
+        document.querySelectorAll(".matrix input").forEach((input) => {
+          input.addEventListener("change", () => {
+            const item = current.items[Number(input.dataset.row)];
+            answers[item.id] = columns[Number(input.dataset.option)];
+            saveSession();
+            updateNext();
+          });
+        });
       }
-      function drawComparison() {
-        $("cohorts").innerHTML = cohorts
-          .map(
-            (c, i) =>
-              `<button class="chip" data-i="${i}" aria-pressed="${cohort === c}">${esc(c)}</button>`,
-          )
-          .join("");
-        document.querySelectorAll(".chip").forEach(
-          (b) =>
-            (b.onclick = () => {
-              cohort = cohorts[+b.dataset.i];
-              drawComparison();
-            }),
-        );
-        $("cohortHeading").textContent = cohort;
-        const groups = [
-          {
-            start: 7,
-            title:
-              "Please indicate whether each of the following is in place at your organisation today.",
-          },
-          {
-            start: 9,
-            title:
-              "Please indicate whether each of the following governance practices is in place.",
-          },
-          {
-            start: 17,
-            title:
-              "For each step of the compliance process below, please indicate your current AI agent deployment status.",
-          },
-          {
-            start: 23,
-            title:
-              "Which of the following indirect tax compliance activities do you use AI agents for today?",
-          },
-        ];
-        $("answers").innerHTML = questions
-          .slice(4)
-          .map((q, j) => {
-            let index = j + 4,
-              group = groups.find((g) => g.start === index),
-              b = benchmarks[q.id],
-              applicable =
-                b &&
-                answers[q.id] === b[0] &&
-                (cohort !== "Peers in your tier" ||
-                  Object.entries(sample).every(([k, v]) => answers[k] === v)) &&
-                (cohort !== "Peers in your region" || answers.region === "Europe") &&
-                (cohort !== "Peers of your size" || answers.revenue === "$250M-$499M");
-            let v = applicable ? `${(b[1][cohortColumns[cohort]] * 100).toFixed(1)}%` : "—";
-            return `${group ? `<tr class="group-row"><th colspan="3" scope="rowgroup">${esc(group.title)}</th></tr>` : ""}<tr${index >= 7 ? ' class="group-item"' : ""}><td>${esc(q.title)}</td><td data-label="Your answer">${esc(answers[q.id] || "Not answered")}</td><td data-label="${esc(cohort)}">${v}</td></tr>`;
-          })
-          .join("");
-      }
+
+      $("back").disabled = step === 0;
+      updateNext();
+    }
+
+    function scrollToQuestion() {
+      const top = $("question").getBoundingClientRect().top + window.scrollY - 24;
+      window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+    }
+
+    $("back").addEventListener("click", () => {
+      if (step === 0) return;
+      step -= 1;
       draw();
-    </script>
+      requestAnimationFrame(scrollToQuestion);
+    });
+
+    $("next").addEventListener("click", () => {
+      if (!canContinue()) return;
+      if (step < steps.length - 1) {
+        step += 1;
+        draw();
+        requestAnimationFrame(scrollToQuestion);
+      } else {
+        showResults();
+      }
+    });
+
+    function calculateOverall(inputAnswers) {
+      const score = evaluativeQuestions.reduce((total, question) => {
+        const selected = inputAnswers[question.id];
+        const value = question.scores[selected];
+        if (!Number.isFinite(value)) {
+          throw new Error(`Missing score for ${question.id}: ${selected || "not answered"}`);
+        }
+        return total + value * question.weight;
+      }, 0);
+
+      let tier = "High";
+      if (score < 30) tier = "Low";
+      else if (score <= 55) tier = "Mid-low";
+      else if (score <= 70) tier = "Mid-high";
+
+      const rounded = Math.max(0, Math.min(100, Math.round(score)));
+      return { score, tier, percentile: CONFIG.percentile[rounded] };
+    }
+
+    function categoryGrade(score) {
+      return CONFIG.categoryThresholds.find((band) => score >= band.min);
+    }
+
+    function calculateCategories(inputAnswers) {
+      return Object.entries(CONFIG.categoryWeights).map(([name, weights]) => {
+        const score = Object.entries(weights).reduce((total, [questionId, weight]) => {
+          const question = evaluativeQuestions.find((item) => item.id === questionId);
+          return total + question.scores[inputAnswers[questionId]] * weight;
+        }, 0);
+        const band = categoryGrade(score);
+        return {
+          name,
+          score,
+          grade: band.grade,
+          descriptor: band.descriptor,
+          recommendation:
+            band.grade === "D" || band.grade === "E" ? CONFIG.recommendations[name] : "",
+        };
+      });
+    }
+
+    function evaluateRisks(inputAnswers) {
+      const governanceIds = ["q16", "q17", "q18", "q19", "q20", "q21", "q22", "q23"];
+      const deploymentIds = ["q26", "q27", "q28", "q29", "q30", "q31"];
+      const activityIds = [
+        "q34",
+        "q35",
+        "q36",
+        "q37",
+        "q38",
+        "q39",
+        "q40",
+        "q41",
+        "q42",
+        "q43",
+        "q44",
+        "q45",
+      ];
+
+      const tests = {
+        reactive_detection: () =>
+          /incidental|external party|scheduled review/i.test(inputAnswers.detection || ""),
+        governance_gaps: () =>
+          governanceIds.some((id) => ["No", "Don't know"].includes(inputAnswers[id])),
+        executive_sponsorship: () =>
+          inputAnswers.q12 === "No" ||
+          inputAnswers.q13 === "No" ||
+          /rarely or never|specific problem/i.test(inputAnswers.q8 || ""),
+        measurable_value: () =>
+          ["No measurable value yet", "Limited/unclear value"].includes(inputAnswers.q9),
+        stalled_automation: () =>
+          deploymentIds.filter((id) => ["Not active", "Piloting"].includes(inputAnswers[id]))
+            .length >= 2,
+        fragmented_coverage: () =>
+          activityIds.filter((id) => inputAnswers[id] === "Do not use AI for this").length >= 4,
+      };
+
+      return CONFIG.risks.filter((risk) => tests[risk.id]());
+    }
+
+    function calculateResults(inputAnswers) {
+      const requiredIds = questions.map((question) => question.id);
+      const missing = requiredIds.filter((id) => !inputAnswers[id]);
+      if (missing.length) throw new Error(`Missing answers: ${missing.join(", ")}`);
+
+      const overall = calculateOverall(inputAnswers);
+      return {
+        ...overall,
+        categories: calculateCategories(inputAnswers),
+        risks: evaluateRisks(inputAnswers),
+        blindSpots: [CONFIG.blindSpots[inputAnswers.role], CONFIG.blindSpots[inputAnswers.level]],
+      };
+    }
+
+    function ordinal(value) {
+      const mod100 = value % 100;
+      if (mod100 >= 11 && mod100 <= 13) return `${value}th`;
+      const suffix = { 1: "st", 2: "nd", 3: "rd" }[value % 10] || "th";
+      return `${value}${suffix}`;
+    }
+
+    function showResults() {
+      const result = calculateResults(answers);
+      $("questionnaire").classList.add("hidden");
+      $("results").classList.add("active");
+      $("preview").classList.add("hidden");
+
+      $("tier").textContent = result.tier;
+      $("scoreValue").textContent = `Score ${result.score.toFixed(1)} / 100`;
+      const percentileValue = result.percentile.lower * 100;
+      $("percentile").textContent = ordinal(Math.round(percentileValue));
+      $("rankText").textContent = result.percentile.text;
+      $("percentileFill").style.width = `${percentileValue}%`;
+      $("percentileTrack").setAttribute("aria-valuenow", percentileValue.toFixed(1));
+      $("percentileTrack").setAttribute(
+        "aria-valuetext",
+        `${percentileValue.toFixed(1)}th percentile`,
+      );
+      document.querySelectorAll(".scale span").forEach((element) => {
+        element.classList.toggle("selected", element.textContent === result.tier);
+      });
+
+      $("dimensions").innerHTML = result.categories
+        .map(
+          (category) => `
+            <article class="card grade-${category.grade}">
+              <h3>${esc(category.name)}</h3>
+              <div class="rating" aria-label="Grade ${category.grade}">${category.grade}</div>
+              <span class="badge">${esc(category.descriptor)}</span>
+              ${
+                category.recommendation
+                  ? `
+                    <details class="recommendation">
+                      <summary>
+                        <span>View recommended actions</span>
+                        <span class="recommendation-toggle" aria-hidden="true">+</span>
+                      </summary>
+                      <p>${esc(category.recommendation)}</p>
+                    </details>
+                  `
+                  : ""
+              }
+            </article>
+          `,
+        )
+        .join("");
+
+      $("risk").innerHTML = result.risks.length
+        ? result.risks
+            .map(
+              (risk) => `
+                <details class="card risk">
+                  <summary>
+                    <span class="severity ${risk.severity.toLowerCase()}">
+                      ${esc(risk.severity)} severity
+                    </span>
+                    <span class="risk-title">${esc(risk.title)}</span>
+                    <span class="risk-chevron" aria-hidden="true">+</span>
+                  </summary>
+                  <div class="risk-content">
+                    <p>${esc(risk.issue)}</p>
+                    <strong>Recommended actions</strong>
+                    <ul>${risk.actions.map((action) => `<li>${esc(action)}</li>`).join("")}</ul>
+                  </div>
+                </details>
+              `,
+            )
+            .join("")
+        : '<div class="card empty-state"><strong>No main risk areas were triggered.</strong><p class="note">Your answers did not meet any of the six spreadsheet risk conditions.</p></div>';
+
+      $("blindspots").innerHTML = result.blindSpots
+        .map(
+          (blindSpot) => `
+            <article class="card">
+              <h3>${esc(blindSpot.title)}</h3>
+              <p>${esc(blindSpot.copy)}</p>
+            </article>
+          `,
+        )
+        .join("");
+
+      drawComparison(result.tier);
+      window.scrollTo({ top: 0, behavior: "auto" });
+      $("results").focus();
+    }
+
+    function cohortIndex(selectedCohort, tier) {
+      if (selectedCohort === "All enterprises") return 0;
+      if (selectedCohort === "Top performers") return CONFIG.cohortColumns.High;
+      if (selectedCohort === "Peers in your tier") return CONFIG.cohortColumns[tier];
+      if (selectedCohort === "Peers in your region") return CONFIG.cohortColumns[answers.region];
+      return CONFIG.cohortColumns[answers.revenue];
+    }
+
+    function drawComparison(tier = calculateOverall(answers).tier) {
+      $("cohorts").innerHTML = cohorts
+        .map(
+          (label, index) => `
+            <button
+              type="button"
+              class="chip"
+              data-index="${index}"
+              aria-pressed="${cohort === label}"
+            >
+              ${esc(label)}
+            </button>
+          `,
+        )
+        .join("");
+
+      document.querySelectorAll(".chip").forEach((button) => {
+        button.addEventListener("click", () => {
+          cohort = cohorts[Number(button.dataset.index)];
+          drawComparison(tier);
+        });
+      });
+
+      $("cohortHeading").textContent = cohort;
+      const selectedColumn = cohortIndex(cohort, tier);
+      const groupStarts = {
+        q12: evaluativeQuestions.find((question) => question.id === "q12").hint,
+        q16: evaluativeQuestions.find((question) => question.id === "q16").hint,
+        q26: evaluativeQuestions.find((question) => question.id === "q26").hint,
+        q34: evaluativeQuestions.find((question) => question.id === "q34").hint,
+      };
+
+      $("answers").innerHTML = evaluativeQuestions
+        .map((question) => {
+          const benchmark = CONFIG.benchmarks[question.id][answers[question.id]];
+          const percentage = `${(benchmark[selectedColumn] * 100).toFixed(1)}%`;
+          const group = groupStarts[question.id]
+            ? `<tr class="group-row"><th colspan="3" scope="rowgroup">${esc(
+                groupStarts[question.id],
+              )}</th></tr>`
+            : "";
+          const grouped = ["q12", "q13", "q16", "q17", "q18", "q19", "q20", "q21", "q22", "q23", "q26", "q27", "q28", "q29", "q30", "q31", "q34", "q35", "q36", "q37", "q38", "q39", "q40", "q41", "q42", "q43", "q44", "q45"].includes(question.id);
+          return `
+            ${group}
+            <tr${grouped ? ' class="group-item"' : ""}>
+              <td>${esc(question.title)}</td>
+              <td data-label="Your answer">${esc(answers[question.id])}</td>
+              <td data-label="${esc(cohort)}">${percentage}</td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    $("edit").addEventListener("click", () => {
+      $("results").classList.remove("active");
+      $("questionnaire").classList.remove("hidden");
+      $("preview").classList.toggle("hidden", !isPreviewMode());
+      step = 0;
+      draw();
+      window.scrollTo({ top: 0, behavior: "auto" });
+    });
+
+    $("printResults").addEventListener("click", () => {
+      window.print();
+    });
+
+    $("startOver").addEventListener("click", () => {
+      answers = {};
+      step = 0;
+      cohort = cohorts[0];
+      try {
+        sessionStorage.removeItem("vertex-compops-v10");
+      } catch (error) {
+        // The questionnaire can restart without browser storage.
+      }
+      $("results").classList.remove("active");
+      $("questionnaire").classList.remove("hidden");
+      $("preview").classList.toggle("hidden", !isPreviewMode());
+      draw();
+      window.scrollTo({ top: 0, behavior: "auto" });
+    });
+
+    function isPreviewMode() {
+      const params = new URLSearchParams(window.location.search);
+      return params.has("preview") || params.get("debug") === "sample";
+    }
+
+    $("preview").hidden = !isPreviewMode();
+    $("preview").textContent = "Load sample →";
+    $("preview").addEventListener("click", () => {
+      answers = { ...CONFIG.sample };
+      saveSession();
+      showResults();
+    });
+
+    window.CompOpsV10 = Object.freeze({
+      config: CONFIG,
+      calculateOverall,
+      calculateCategories,
+      evaluateRisks,
+      calculateResults,
+      loadSample: () => ({ ...CONFIG.sample }),
+    });
+
+    draw();
+  </script>
   </body>
 </html>
