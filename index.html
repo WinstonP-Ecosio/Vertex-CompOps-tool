@@ -481,6 +481,10 @@
         line-height: 1.65;
         color: #40353e;
       }
+
+      #blindspots .card p {
+        white-space: pre-line;
+      }
       .tag {
         font-size: 11px;
         letter-spacing: 0.08em;
@@ -1074,7 +1078,7 @@
       }
       .risk-title {
         font-family: var(--font-sharp-sans);
-        font-size: 18px;
+        font-size: 21px;
         font-weight: 400;
         line-height: 1.2;
         flex: 1;
@@ -1402,7 +1406,7 @@
         font-weight: 600;
       }
       .results .risk-title {
-        font-weight: 600;
+        font-weight: 700;
       }
       .results .severity {
         font-size: 16px;
@@ -1421,7 +1425,10 @@
           font-size: 36px;
         }
       }
-      /* Replace the questionnaire's decorative border with the Vertex chevron. */
+      .severity{
+        display: none;
+      }
+      /* Vertex chevron. */
       .layout .intro::after,
       .layout.matrix-mode .intro::after {
         content: "";
@@ -4758,27 +4765,27 @@
   "blindSpots": {
     "Finance": {
       "title": "Finance blind spot",
-      "copy": "Finance is the function least convinced of AI's return—only 35% of Finance leaders report significant or transformational value (vs. 50% of Tax and 52% of IT), while 25% see limited or no measurable value yet. Before approving or cutting tax tech spend, verify whether your team is tracking hard time savings rather than relying on broad AI claims."
+      "copy": "Finance is the function least convinced of AI's return. Only 35% of finance leaders report significant or transformational value (vs. 50% of tax and 52% of IT), while 25% see limited or no measurable value yet.\n\nTo bridge this confidence gap, consider evaluating tax tech investments against hard time savings and audit readiness rather than broad AI promises."
     },
     "Tax": {
       "title": "Tax blind spot",
-      "copy": "Over half of Tax leaders (51%) report using AI agents, and 50% see significant or transformational value—yet only 35% of Finance leaders (who typically approve the spend) see that same payoff. To secure funding, anchor your business case on documented time savings and faster audit notice responses rather than technical features."
+      "copy": "Over half of tax leaders (51%) report using AI agents, and 50% see significant or transformational value, yet only 35% of finance leaders (who typically approve the spend) see that same payoff. \n\nTo secure funding, consider anchoring your business case on documented time savings and faster audit notice responses rather than technical features."
     },
     "IT": {
       "title": "IT blind spot",
-      "copy": "While 52% of IT leaders report significant or transformational value from AI in indirect tax, only 35% of Finance budget-holders agree. In addition, while 68% of top-tier IT teams scope indirect tax into major systems projects from day one, tax specialists join at requirements only 35% of the time—ensure tax rules are embedded early so late-stage rework doesn't stall go-live."
+      "copy": "While 52% of IT leaders report significant or transformational value from AI in indirect tax, only 35% of finance budget-holders agree. In addition, while 68% of top-tier IT teams scope indirect tax into major systems projects from day one, tax specialists join at requirements only 35% of the time.\n\nTo close this alignment gap, consider bringing tax specialists into project scoping from day one, embedding tax rules early so late-stage rework doesn't stall go-live."
     },
     "C-Suite": {
       "title": "C-suite blind spot",
-      "copy": "17% of C-Suite leaders believe continuous AI monitoring catches most indirect tax errors, compared to just 3% of Managers on the ground—where 37% say errors are still caught through manual scheduled reviews. Stress-test whether your actual transaction controls match leadership's view."
+      "copy": "17% of C-suite leaders believe continuous AI monitoring catches most indirect tax errors, compared to just 3% of managers on the ground, where 37% say errors are still caught through manual scheduled reviews. \n\nTo close this blindspot, consider auditing actual transaction controls against executive assumptions rather than taking automated error detection at face value."
     },
     "C-Minus-1": {
       "title": "VP / Director blind spot",
-      "copy": "At the C-Minus-1 level, only 8% report continuous AI error monitoring (half the C-Suite rate of 17%), while 35% rely on built-in ERP rule controls. Your biggest leverage point is bridging executive expectations with operational reality—especially since fewer than 45% of self-described 'AI agent' workflows actually run end-to-end without human intervention."
+      "copy": "At the C-minus-1 level, only 8% report continuous AI error monitoring (half the C-suite rate of 17%), while 35% rely on built-in ERP rule controls. \n\nTo align leadership expectations with operational reality, consider auditing where human touchpoints remain necessary, as fewer than 45% of self-described 'AI agent' workflows currently run end-to-end without intervention."
     },
     "Manager": {
       "title": "Manager blind spot",
-      "copy": "Only 3% of Managers report continuous AI error monitoring on the ground (compared to 17% of C-Suite leaders), with 37% relying on scheduled manual reviews. Because leadership often assumes automation is further along than it is, documenting manual review hours and rework rates is the fastest way to justify better tooling."
+      "copy": "Only 3% of managers report continuous AI error monitoring on the ground (compared to 17% of C-suite leaders), with 37% relying on scheduled manual reviews. \n\nTo build a stronger case for better tooling, consider quantifying manual review hours and rework rates rather than assuming leadership recognises how much manual effort still underpins compliance."
     }
   },
   "risks": [
